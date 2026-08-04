@@ -1,7 +1,14 @@
 RewriteEngine On
+
+# Redirect www to non-www
 RewriteCond %{HTTP_HOST} ^www\.jtaccountancy\.co\.uk$ [NC]
 RewriteRule ^(.*)$ https://jtaccountancy.co.uk/$1 [R=301,L]
 
+# Redirect index.html and subfolder/index.html to clean URL (prevents duplicate crawling)
+RewriteCond %{THE_REQUEST} ^[A-Z]{3,9}\ /([^/]+/)*index\.html\ HTTP/ [NC]
+RewriteRule ^(([^/]+/)*)index\.html$ /$1 [R=301,L]
+
+# Custom page redirects
 Redirect 301 /ourservices /services/
 Redirect 301 /aboutus /about/
 Redirect 301 /contactus /contact/

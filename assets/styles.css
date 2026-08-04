@@ -640,7 +640,7 @@ h3 {
 .card-media {
   overflow: hidden;
   margin: -26px -26px 22px;
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 4 / 3;
   background: #e9f0f1;
   border-radius: var(--radius) var(--radius) 0 0;
 }
@@ -657,39 +657,39 @@ h3 {
 }
 
 .service-card-limited-company-accounts .card-media img {
-  object-position: center 35%;
+  object-position: center 48%;
 }
 
 .service-card-sole-trader-accounts .card-media img {
-  object-position: center 60%;
+  object-position: center 58%;
 }
 
 .service-card-management-accounts .card-media img {
-  object-position: center 45%;
+  object-position: center 38%;
 }
 
 .service-card-bookkeeping .card-media img {
-  object-position: center 60%;
+  object-position: center 50%;
 }
 
 .service-card-vat-returns .card-media img {
-  object-position: center 35%;
+  object-position: center 50%;
 }
 
 .service-card-payroll .card-media img {
-  object-position: center 35%;
+  object-position: center 32%;
 }
 
 .service-card-personal-tax-returns .card-media img {
-  object-position: center 45%;
+  object-position: center 42%;
 }
 
 .service-card-company-tax-returns .card-media img {
-  object-position: center 65%;
+  object-position: center 58%;
 }
 
 .service-card-partnership-accounts .card-media img {
-  object-position: center 40%;
+  object-position: center 34%;
 }
 
 .service-card-company-formations .card-media img {
@@ -697,7 +697,7 @@ h3 {
 }
 
 .service-card-cis-returns .card-media img {
-  object-position: center 40%;
+  object-position: center 42%;
 }
 
 .service-card-tax-planning .card-media img {
