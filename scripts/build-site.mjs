@@ -670,8 +670,10 @@ function layout({ title, description, pathName, body, schema = [], socialImage =
 function serviceCards(items = services) {
   return `<div class="grid cards-3">${items.map((service) => `
     <article class="card service-card service-card-${esc(service.slug)}">
-      <div class="card-media"><img src="${esc(service.image)}" alt="${esc(serviceImageAlt(service))}"${imageAttrs(service.image)} loading="lazy" decoding="async"></div>
-      <h3>${esc(service.title)}</h3>
+      <a class="card-media card-media-link" href="/services/${service.slug}/" aria-label="View ${esc(service.title)}">
+        <img src="${esc(service.image)}" alt="${esc(serviceImageAlt(service))}"${imageAttrs(service.image)} loading="lazy" decoding="async">
+      </a>
+      <h3><a class="card-title-link" href="/services/${service.slug}/">${esc(service.title)}</a></h3>
       <p>${esc(service.summary)}</p>
       <a class="text-link" href="/services/${service.slug}/">View service <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
     </article>`).join("")}</div>`;
