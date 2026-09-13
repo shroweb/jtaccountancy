@@ -4,11 +4,22 @@ import { fileURLToPath } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const siteUrl = "https://jtaccountancy.co.uk";
+const siteUpdated = "2026-09-13";
 const phone = "01482 957317";
 const email = "jordan@jtaccountancy.co.uk";
 const address = "66 Bond Street, Hull, HU1 3EN";
 const googleMapsUrl = "https://www.google.com/maps/place/JT+Accountancy+Services+Limited/data=!4m2!3m1!1s0x0:0x4c7b94c6f526f020";
 const googleMapEmbedUrl = "https://www.google.com/maps?q=JT%20Accountancy%20Services%20Limited%2066%20Bond%20Street%20Hull%20HU1%203EN&output=embed";
+const googleBusinessProfileUrl = googleMapsUrl;
+const jordan = {
+  "@type": "Person",
+  "@id": `${siteUrl}/about/#jordan-taylor`,
+  name: "Jordan Taylor",
+  jobTitle: "Founder and Accountant",
+  description: "Founder of JT Accountancy with more than a decade of experience in accountancy practice.",
+  worksFor: { "@id": `${siteUrl}/#business` },
+  url: `${siteUrl}/about/`
+};
 const openingHours = [
   ["Monday", "8:30 AM - 5:00 PM"],
   ["Tuesday", "8:30 AM - 5:00 PM"],
@@ -167,6 +178,8 @@ const locations = [
     slug: "accountants-hull",
     title: "We serve Hull",
     place: "Hull",
+    localDetails: ["City-centre appointments are available at the Bond Street office.", "Support is available to traders around Hull's city centre, industrial estates and surrounding neighbourhoods.", "Clients can deliver records in person or work remotely."],
+    localFaq: ["Where is the Hull office?", "JT Accountancy is based at 66 Bond Street in Hull city centre. Arrange a time before visiting so the right team member is available."],
     summary: "Local accountancy, tax and bookkeeping support for sole traders, limited companies and small employers across Hull.",
     angle: "Hull businesses often need a mix of year-end compliance, VAT, payroll and practical advice that fits around day-to-day trading. JT Accountancy provides direct support from a Hull-based accountant who keeps communication clear and deadlines visible."
   },
@@ -174,6 +187,8 @@ const locations = [
     slug: "accountants-kirk-ella",
     title: "We serve Kirk Ella",
     place: "Kirk Ella",
+    localDetails: ["Kirk Ella is a short journey from the Bond Street office via the A164 and A63.", "Support suits consultants, landlords, directors and family businesses based in the village.", "Meetings can be held in Hull or handled remotely."],
+    localFaq: ["Do you meet clients from Kirk Ella in person?", "Yes. Kirk Ella clients can arrange a meeting at the Hull office or send records securely and work remotely."],
     summary: "Friendly accounting support for businesses and individuals in Kirk Ella and the surrounding villages.",
     angle: "JT Accountancy supports Kirk Ella directors, landlords, consultants, sole traders and family businesses that want a Hull accountant with clear communication and practical tax advice."
   },
@@ -181,6 +196,8 @@ const locations = [
     slug: "accountants-beverley",
     title: "We serve Beverley",
     place: "Beverley",
+    localDetails: ["Beverley clients can reach the Hull office directly via the A1079.", "The service covers established independents, new ventures, landlords and owner-managed companies.", "Cloud bookkeeping and remote document exchange reduce unnecessary journeys."],
+    localFaq: ["Can Beverley businesses use JT Accountancy remotely?", "Yes. Calls, cloud records and secure document exchange allow most work to be completed remotely, with Hull office meetings available when useful."],
     summary: "Accounts, self assessment, VAT and payroll services for small businesses around Beverley.",
     angle: "For Beverley business owners, the focus is simple: tidy records, accurate returns and useful advice before decisions become urgent. JT Accountancy supports both established businesses and new ventures."
   },
@@ -188,6 +205,8 @@ const locations = [
     slug: "accountants-cottingham",
     title: "We serve Cottingham",
     place: "Cottingham",
+    localDetails: ["Cottingham is close to the Hull office via Beverley Road.", "Support is available for local contractors, landlords, sole traders and limited companies.", "Records can be dropped at Bond Street by appointment or shared remotely."],
+    localFaq: ["How do Cottingham clients send their records?", "Records can be brought to the Bond Street office by appointment or shared remotely using the agreed bookkeeping and document process."],
     summary: "Personal tax, bookkeeping and company accounts support for clients in Cottingham.",
     angle: "Cottingham clients can access flexible accountancy support without the formality of a large firm. The service is built around clear answers, reliable filing and practical tax planning."
   },
@@ -195,6 +214,8 @@ const locations = [
     slug: "accountants-hessle",
     title: "We serve Hessle",
     place: "Hessle",
+    localDetails: ["Hessle clients have a straightforward route to the Hull office via the A63.", "JT Accountancy supports local professional services, landlords, trades and owner-managed companies.", "Meetings are available in Hull, while routine filings can be handled remotely."],
+    localFaq: ["Is the office convenient from Hessle?", "The Bond Street office is in central Hull and can be reached from Hessle via the A63. Remote appointments are also available."],
     summary: "Accounts, bookkeeping, VAT and tax return support for small businesses and individuals in Hessle.",
     angle: "JT Accountancy supports Hessle business owners, directors, landlords and self-employed clients who want clear advice, tidy records and dependable filing support from a Hull-based practice."
   },
@@ -202,6 +223,8 @@ const locations = [
     slug: "accountants-anlaby",
     title: "We serve Anlaby",
     place: "Anlaby",
+    localDetails: ["Anlaby is within easy reach of the Hull office through west Hull.", "The team supports new businesses, established companies, sole traders and personal tax clients.", "Clients can choose office appointments, calls or remote record sharing."],
+    localFaq: ["Do you support new businesses in Anlaby?", "Yes. JT Accountancy can help Anlaby start-ups choose a structure, set up bookkeeping and understand their first filing deadlines."],
     summary: "Accounts, bookkeeping, payroll and tax return support for small businesses and individuals in Anlaby.",
     angle: "Anlaby clients can work with JT Accountancy for year-end accounts, self assessment, payroll, VAT and bookkeeping without needing a large firm. Support is available from the Hull office or remotely."
   },
@@ -209,6 +232,8 @@ const locations = [
     slug: "accountants-willerby",
     title: "We serve Willerby",
     place: "Willerby",
+    localDetails: ["Willerby clients can reach the office via west Hull and the A164 corridor.", "Support is suited to directors, consultants, landlords, employers and self-employed people.", "Regular bookkeeping, VAT and payroll work can be managed remotely."],
+    localFaq: ["Can you take over from my current accountant in Willerby?", "Yes. Jordan can explain the process and request professional clearance from your previous accountant once you decide to move."],
     summary: "Friendly accountancy and tax support for directors, sole traders, landlords and employers in Willerby.",
     angle: "JT Accountancy supports Willerby clients who want practical help with accounts, tax returns, payroll, VAT and record keeping, with clear communication from Jordan and the team."
   },
@@ -216,6 +241,8 @@ const locations = [
     slug: "accountants-kingswood",
     title: "We serve Kingswood",
     place: "Kingswood",
+    localDetails: ["Kingswood clients are connected to central Hull via Beverley Road.", "JT Accountancy works with retailers, contractors, landlords and small employers in the area.", "Digital records make it easy to combine remote support with office meetings when needed."],
+    localFaq: ["Can you handle payroll and VAT for a Kingswood business?", "Yes. Payroll, VAT returns and bookkeeping can be coordinated with annual accounts so deadlines and records stay joined up."],
     summary: "Local accounts, VAT, payroll, bookkeeping and self assessment support for clients in Kingswood.",
     angle: "For Kingswood business owners and individuals, JT Accountancy provides straightforward accounting support from Hull, helping clients keep records tidy and deadlines under control."
   },
@@ -223,6 +250,8 @@ const locations = [
     slug: "accountants-east-yorkshire",
     title: "We serve East Yorkshire",
     place: "East Yorkshire",
+    localDetails: ["Remote support is available throughout East Yorkshire, backed by the Hull office.", "The practice works with rural businesses, market-town independents, landlords and owner-managed companies.", "Calls and digital records keep routine work moving without frequent travel."],
+    localFaq: ["Do I need to travel to Hull from elsewhere in East Yorkshire?", "No. Most records and meetings can be handled remotely, although appointments at the Bond Street office are available."],
     summary: "Accountancy services for small businesses and self-employed clients throughout East Yorkshire.",
     angle: "JT Accountancy works with clients across East Yorkshire, supporting businesses that need dependable compliance and a responsive point of contact throughout the year."
   }
@@ -230,9 +259,54 @@ const locations = [
 
 const blogPosts = [
   {
+    slug: "self-employed-records-checklist",
+    title: "What records should a self-employed person keep?",
+    seoTitle: "Self-Employed Records Checklist",
+    date: "2026-09-13",
+    modified: "2026-09-13",
+    category: "Record keeping",
+    summary: "A practical checklist of the income, expense and supporting records self-employed people should keep for Self Assessment.",
+    image: "/assets/jt-planning-meeting.jpeg",
+    fact: { title: "Keep the evidence", text: "Good records support the figures on your tax return and make questions from HMRC easier to answer." },
+    sidebar: { title: "Records piling up?", text: "JT Accountancy can organise your bookkeeping and prepare your Self Assessment return.", button: "Ask about your records" },
+    sources: {
+      text: "This checklist is based on current GOV.UK guidance for self-employed business records. Retention periods and requirements can vary with your circumstances.",
+      links: [
+        { label: "GOV.UK: what records to keep", href: "https://www.gov.uk/self-employed-records/what-records-to-keep" },
+        { label: "GOV.UK: how long to keep records", href: "https://www.gov.uk/self-employed-records/how-long-to-keep-your-records" }
+      ]
+    },
+    body: `
+      <p><strong>Self-employed people need accurate records of business income and expenses so their profit or loss can be calculated for Self Assessment.</strong> You do not normally send the underlying records with the return, but HMRC can ask to see them.</p>
+      <h2>Your basic records checklist</h2>
+      <ul class="feature-list">
+        <li>Sales invoices, till records and other evidence of business income.</li>
+        <li>Purchase invoices and receipts for business expenses.</li>
+        <li>Business bank statements and records that identify each transaction.</li>
+        <li>VAT records if the business is VAT registered.</li>
+        <li>PAYE and payroll records if you employ people.</li>
+        <li>Details of relevant personal income needed for the tax return.</li>
+      </ul>
+      <h2>Keep proof, not just totals</h2>
+      <p>A spreadsheet or bookkeeping report explains the total, but the supporting invoice, receipt or bank record helps demonstrate where the figure came from. Keep business and personal transactions clearly identifiable and reconcile the records regularly.</p>
+      <h2>How long should records be kept?</h2>
+      <p>For self-employed business records, GOV.UK says records generally need to be kept for at least five years after the 31 January submission deadline for the relevant tax year. Different rules can apply to late returns or missing records, so check the current official guidance for your position.</p>
+      <h2>A simple monthly routine</h2>
+      <ul class="check-list">
+        <li>Upload receipts and invoices while they are still easy to identify.</li>
+        <li>Reconcile the bank account and investigate unexplained transactions.</li>
+        <li>Separate personal spending and note any mixed-use business proportion.</li>
+        <li>Check that sales records match money received.</li>
+      </ul>
+      <p>Organised records make the year-end accounts and tax return quicker, reduce avoidable queries and give you a clearer picture of how the business is performing.</p>
+    `
+  },
+  {
     slug: "can-you-employ-your-children-and-claim-tax-relief",
     title: "Can you employ your children and claim tax relief?",
     date: "2026-05-13",
+    modified: "2026-09-13",
+    seoTitle: "Employing Your Children: UK Tax Relief Guide",
     category: "Tax planning",
     summary: "Yes, but the work must be genuine, the pay must be reasonable and child employment rules still apply.",
     image: "/assets/jt.jpg",
@@ -251,9 +325,11 @@ const blogPosts = [
     slug: "holding-companies-for-tax-efficiency",
     title: "Holding companies for tax efficiency",
     date: "2026-04-29",
+    modified: "2026-09-13",
+    seoTitle: "Holding Companies and UK Tax Efficiency",
     category: "Tax planning",
     summary: "In the UK, using a holding company structure can be a powerful way to manage profits, protect assets, and reduce personal tax exposure.",
-    image: "https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&w=900&q=80",
+    image: "/assets/jt-tax-planning.jpeg",
     fact: { title: "Smart planning", text: "Floating dividends to a holding company tax-free helps reinvest into other ventures and protect business assets." },
     sidebar: { title: "Scaling up?", text: "If you're building multiple income streams, a holding company could be a strategy worth understanding.", button: "Discuss structures" },
     sources: {
@@ -283,9 +359,11 @@ const blogPosts = [
     slug: "making-tax-digital-for-sole-traders-and-landlords",
     title: "Making Tax Digital for sole traders and landlords",
     date: "2026-04-23",
+    modified: "2026-09-13",
+    seoTitle: "Making Tax Digital for Sole Traders and Landlords",
     category: "Tax compliance",
     summary: "If you’re a sole trader or landlord with turnover of £50,000 or more, the way you file your tax return is changing from 6 April 2026.",
-    image: "https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=900&q=80",
+    image: "/assets/jt-desk-work.jpeg",
     fact: { title: "MTD 2026", text: "Starting April 2026, quarterly updates and digital-only filing will be mandatory for sole traders and landlords over £50k turnover." },
     sidebar: { title: "Unsure about MTD?", text: "Don't wait until the deadline. Speak to us about MTD-compliant software and how to prepare.", button: "Ask about MTD" },
     sources: {
@@ -384,6 +462,30 @@ const initials = (name) => name.split(/\s+/).filter(Boolean).slice(0, 2).map((pa
 const serviceImageAlt = (service) => `JT Accountancy team supporting ${service.title.toLowerCase()} clients in Hull`;
 const absoluteImage = (src) => src.startsWith("http") ? src : `${siteUrl}${src}`;
 const siteImage = `${siteUrl}/assets/jt-bond-street-team.jpeg`;
+const imageDimensions = {
+  "/assets/logo.webp": [674, 674],
+  "/assets/google.png": [960, 981],
+  "/assets/hull-jt-accountancy.jpg": [1600, 1066],
+  "/assets/jordan.jpg": [1440, 1440],
+  "/assets/jt.jpg": [1170, 1157],
+  "/assets/jt3.jpg": [1440, 1920],
+  "/assets/jt-accounts-work.jpeg": [2048, 1366],
+  "/assets/jt-bond-street-team.jpeg": [1366, 2048],
+  "/assets/jt-branded-office.jpeg": [1366, 2048],
+  "/assets/jt-client-support.jpeg": [1366, 2048],
+  "/assets/jt-company-tax.jpeg": [2048, 1366],
+  "/assets/jt-desk-work.jpeg": [2048, 1366],
+  "/assets/jt-jordan-desk.jpeg": [1366, 2048],
+  "/assets/jt-office-admin.jpeg": [1366, 2048],
+  "/assets/jt-office-director.jpeg": [1366, 2048],
+  "/assets/jt-phone-call.jpeg": [1366, 2048],
+  "/assets/jt-planning-meeting.jpeg": [1366, 2048],
+  "/assets/jt-tax-planning.jpeg": [1366, 2048]
+};
+const imageAttrs = (src) => {
+  const dimensions = imageDimensions[src];
+  return dimensions ? ` width="${dimensions[0]}" height="${dimensions[1]}"` : "";
+};
 
 function metaDescription(text) {
   const clean = String(text).replace(/\s+/g, " ").trim();
@@ -427,35 +529,20 @@ function faqSchema(faqs) {
 
 function localBusinessSchema(location) {
   return {
-    "@type": ["LocalBusiness", "AccountingService"],
-    "@id": `${siteUrl}/locations/${location.slug}/#business`,
-    name: `JT Accountancy - ${location.place}`,
+    "@type": "Service",
+    "@id": `${siteUrl}/locations/${location.slug}/#local-accountancy-service`,
+    name: `Accountancy services in ${location.place}`,
     url: url(`/locations/${location.slug}/`),
-    telephone: phone,
-    email,
-    image: `${siteUrl}/assets/logo.webp`,
-    priceRange: "GBP",
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: "66 Bond Street",
-      addressLocality: "Hull",
-      postalCode: "HU1 3EN",
-      addressCountry: "GB"
-    },
+    serviceType: "Accountancy and tax services",
     areaServed: {
       "@type": "Place",
       name: location.place
     },
-    parentOrganization: {
-      "@type": ["LocalBusiness", "AccountingService"],
-      name: "JT Accountancy",
-      url: siteUrl
-    },
-    openingHoursSpecification
+    provider: { "@id": `${siteUrl}/#business` }
   };
 }
 
-function layout({ title, description, pathName, body, schema = [] }) {
+function layout({ title, description, pathName, body, schema = [], socialImage = siteImage, socialType = "website" }) {
   const current = pathName.split("/")[1];
   const pageDescription = metaDescription(description);
   const schemas = {
@@ -470,6 +557,8 @@ function layout({ title, description, pathName, body, schema = [] }) {
       email,
       image: `${siteUrl}/assets/logo.webp`,
       logo: `${siteUrl}/assets/logo.webp`,
+      hasMap: googleBusinessProfileUrl,
+      sameAs: [googleBusinessProfileUrl],
       address: {
         "@type": "PostalAddress",
         streetAddress: "66 Bond Street",
@@ -478,7 +567,7 @@ function layout({ title, description, pathName, body, schema = [] }) {
         addressCountry: "GB"
       },
       areaServed: ["Hull", "Kirk Ella", "Beverley", "Cottingham", "Hessle", "Anlaby", "Willerby", "Kingswood", "East Yorkshire"],
-      founder: "Jordan Taylor",
+      founder: { "@id": jordan["@id"] },
       priceRange: "GBP",
       openingHoursSpecification
     },
@@ -489,6 +578,7 @@ function layout({ title, description, pathName, body, schema = [] }) {
       url: siteUrl,
       publisher: { "@id": `${siteUrl}/#business` }
     },
+    jordan,
     ...schema
     ]
   };
@@ -507,13 +597,14 @@ function layout({ title, description, pathName, body, schema = [] }) {
   <meta name="theme-color" content="#214760">
   <meta property="og:title" content="${esc(title)}">
   <meta property="og:description" content="${esc(pageDescription)}">
-  <meta property="og:type" content="website">
+  <meta property="og:type" content="${socialType}">
   <meta property="og:url" content="${url(pathName)}">
-  <meta property="og:image" content="${siteImage}">
+  <meta property="og:image" content="${absoluteImage(socialImage)}">
+  <meta property="og:image:alt" content="${esc(title)}">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="${esc(title)}">
   <meta name="twitter:description" content="${esc(pageDescription)}">
-  <meta name="twitter:image" content="${siteImage}">
+  <meta name="twitter:image" content="${absoluteImage(socialImage)}">
   <link rel="stylesheet" href="/assets/icons.css">
   <link rel="stylesheet" href="/assets/styles.css">
   <script type="application/ld+json">${JSON.stringify(schemas)}</script>
@@ -530,7 +621,7 @@ function layout({ title, description, pathName, body, schema = [] }) {
   <header class="site-header">
     <div class="header-inner">
       <a class="brand" href="/" aria-label="JT Accountancy home">
-        <img class="brand-logo" src="/assets/logo.webp" alt="JT Accountancy">
+        <img class="brand-logo" src="/assets/logo.webp" alt="JT Accountancy"${imageAttrs("/assets/logo.webp")}>
       </a>
       <button class="nav-toggle" type="button" aria-label="Open navigation" aria-expanded="false" data-nav-toggle>
         <span></span><span></span><span></span>
@@ -579,7 +670,7 @@ function layout({ title, description, pathName, body, schema = [] }) {
 function serviceCards(items = services) {
   return `<div class="grid cards-3">${items.map((service) => `
     <article class="card service-card service-card-${esc(service.slug)}">
-      <div class="card-media"><img src="${esc(service.image)}" alt="${esc(serviceImageAlt(service))}"></div>
+      <div class="card-media"><img src="${esc(service.image)}" alt="${esc(serviceImageAlt(service))}"${imageAttrs(service.image)} loading="lazy" decoding="async"></div>
       <h3>${esc(service.title)}</h3>
       <p>${esc(service.summary)}</p>
       <a class="text-link" href="/services/${service.slug}/">View service <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
@@ -596,7 +687,7 @@ function locationCards() {
     </a>`).join("")}</div>`;
 }
 
-function blogCards() {
+function blogCards(limit = 3) {
   const formatDate = (dateStr) => {
     const date = new Date(dateStr);
     return date.toLocaleDateString("en-US", {
@@ -606,9 +697,9 @@ function blogCards() {
     });
   };
 
-  return `<div class="grid cards-3 blog-card-grid">${blogPosts.slice(0, 3).map((post) => `
+  return `<div class="grid cards-3 blog-card-grid">${blogPosts.slice(0, limit).map((post) => `
     <article class="card service-card blog-card">
-      <div class="card-media"><img src="${esc(post.image)}" alt="${esc(post.title)}"></div>
+      <div class="card-media"><img src="${esc(post.image)}" alt="${esc(post.title)}"${imageAttrs(post.image)} loading="lazy" decoding="async"></div>
       <p class="eyebrow">${esc(post.category)}</p>
       <h3>${esc(post.title)}</h3>
       <p class="muted blog-date">${formatDate(post.date)}</p>
@@ -845,15 +936,15 @@ const home = layout({
   body: `<section class="hero">
     <div class="hero-inner">
       <div>
-        <h1>Welcome to JT Accountancy</h1>
+        <h1>Accountants in Hull for small businesses and individuals</h1>
         <p class="hero-subtitle">Certified accountants with a straight-talking approach.</p>
-        <p class="hero-copy">At JT Accountancy, we provide clear, reliable, and tax-efficient advice tailored to your business. We believe accounting should be straightforward, which is why we explain things in plain English without the confusing accountancy jargon.</p>
+        <p class="hero-copy">JT Accountancy provides limited company accounts, sole trader accounts, tax returns, bookkeeping, VAT and payroll support across Hull and East Yorkshire. Jordan Taylor and the team explain the numbers in plain English and keep your key filing dates visible.</p>
         <div class="hero-actions">
           <a class="button" href="/contact/"><i class="fa-regular fa-calendar-check" aria-hidden="true"></i> Book a free initial chat</a>
           <a class="button secondary" href="/services/"><i class="fa-solid fa-list-check" aria-hidden="true"></i> Explore services</a>
         </div>
         <a class="hero-rating" href="${googleMapsUrl}" target="_blank" rel="noopener" aria-label="View JT Accountancy Google reviews">
-          <span class="google-mark" aria-hidden="true"><img src="/assets/google.png" alt=""></span>
+          <span class="google-mark" aria-hidden="true"><img src="/assets/google.png" alt=""${imageAttrs("/assets/google.png")}></span>
           <strong>5.0</strong>
           <span class="google-stars" aria-hidden="true">${starIcons}</span>
           <span>66 Google reviews</span>
@@ -891,7 +982,7 @@ const home = layout({
         <p>Over the last few years, Jordan has grown the practice to a team of 8 talented, hard working professionals. Clients deal directly with Jordan and the team for accurate work, clear replies and no last-minute rush around deadlines.</p>
         <div class="section-actions"><a class="button" href="/about/"><i class="fa-solid fa-user-tie" aria-hidden="true"></i> Meet JT Accountancy</a></div>
       </div>
-      <div class="portrait"><img src="/assets/jt-jordan-desk.jpeg" alt="Jordan Taylor working at the JT Accountancy office in Hull"></div>
+      <div class="portrait"><img src="/assets/jt-jordan-desk.jpeg" alt="Jordan Taylor working at the JT Accountancy office in Hull"${imageAttrs("/assets/jt-jordan-desk.jpeg")} loading="lazy" decoding="async"></div>
     </div>
   </section>
   <section class="section navy reviews-section">
@@ -902,14 +993,14 @@ const home = layout({
           <h2>What our clients say.</h2>
         </div>
         <a class="google-rating" href="${googleMapsUrl}" target="_blank" rel="noopener" aria-label="View JT Accountancy Google reviews">
-          <span class="google-mark" aria-hidden="true"><img src="/assets/google.png" alt=""></span>
+          <span class="google-mark" aria-hidden="true"><img src="/assets/google.png" alt=""${imageAttrs("/assets/google.png")}></span>
           <span class="google-score">5.0</span>
           <span class="google-stars" aria-hidden="true">${starIcons}</span>
           <span class="google-review-count">66 Google reviews</span>
         </a>
       </div>
       <div class="quote-grid">
-        ${testimonials.slice(0, 6).map((item) => `<figure class="quote"><div class="stars" aria-label="5 star review">${starIcons}</div><blockquote>${esc(item.quote)}</blockquote><figcaption><span class="review-avatar"><img src="/assets/google.png" alt="Google" style="width: 24px; height: 24px;"></span><span><cite>${esc(item.name)}</cite><small>Google Review</small></span></figcaption></figure>`).join("")}
+        ${testimonials.slice(0, 6).map((item) => `<figure class="quote"><div class="stars" aria-label="5 star review">${starIcons}</div><blockquote>${esc(item.quote)}</blockquote><figcaption><span class="review-avatar"><img src="/assets/google.png" alt="Google" width="24" height="24"></span><span><cite>${esc(item.name)}</cite><small>Google Review</small></span></figcaption></figure>`).join("")}
       </div>
       <div class="section-actions review-actions">
         <a class="button secondary" href="${googleMapsUrl}" target="_blank" rel="noopener"><i class="fa-brands fa-google" aria-hidden="true"></i> Read all Google reviews <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
@@ -947,11 +1038,12 @@ const about = layout({
   })}
   <section class="section">
     <div class="section-inner split">
-      <div class="prose">
+      <div class="prose" id="jordan-taylor">
         <p class="eyebrow">The practice</p>
         <h2>Clear accounts, plain English replies and no deadline drama.</h2>
         <p>JT Accountancy was founded in June 2022 by Jordan Taylor, a local certified accountant with over a decade of experience in practice. The firm has grown into a team of 8, working with clients who want accurate accounts, straightforward tax advice and someone sensible to call when questions come up.</p>
         <p>The approach is simple: understand what you need, explain the next step, then keep the work moving. No mystery, no unnecessary jargon, and no leaving everything until the last minute.</p>
+        <p><strong>Professional background:</strong> Jordan is a certified accountant with more than a decade of accountancy-practice experience. Tax guidance on this site is reviewed against official HMRC and GOV.UK information before publication.</p>
         <div class="about-points">
           <div><strong>Direct</strong><span>Speak to Jordan and the team, not a faceless helpdesk.</span></div>
           <div><strong>Practical</strong><span>Advice is based around what needs doing now and what can wait.</span></div>
@@ -966,7 +1058,7 @@ const about = layout({
           <li>Individuals with rental income, side income or other <a href="/services/personal-tax-returns/">self assessment</a> needs.</li>
         </ul>
       </div>
-      <div class="portrait"><img src="/assets/jt-office-director.jpeg" alt="Jordan Taylor at the JT Accountancy office in Hull"></div>
+      <div class="portrait"><img src="/assets/jt-office-director.jpeg" alt="Jordan Taylor at the JT Accountancy office in Hull"${imageAttrs("/assets/jt-office-director.jpeg")} loading="lazy" decoding="async"></div>
     </div>
   </section>
   <section class="section alt">
@@ -980,7 +1072,7 @@ const about = layout({
       </div>
       <div class="office-feature">
         <div class="office-image">
-          <img src="/assets/jt-bond-street-team.jpeg" alt="JT Accountancy team outside the Bond Street office in Hull">
+          <img src="/assets/jt-bond-street-team.jpeg" alt="JT Accountancy team outside the Bond Street office in Hull"${imageAttrs("/assets/jt-bond-street-team.jpeg")} loading="lazy" decoding="async">
         </div>
         <div class="office-copy">
           <p class="eyebrow">Visit or work remotely</p>
@@ -1066,7 +1158,7 @@ const blogIndex = layout({
         </div>
         <p>No filler. Just useful answers to the questions clients ask around accounts, tax returns, payroll and planning.</p>
       </div>
-      ${blogCards()}
+      ${blogCards(blogPosts.length)}
     </div>
   </section>
   ${cta()}`
@@ -1080,7 +1172,7 @@ const contact = layout({
   <section class="section alt contact-main-section">
     <div class="section-inner contact-grid">
       <div class="card">
-        <div class="contact-photo"><img src="/assets/jt-phone-call.jpeg" alt="JT Accountancy team member speaking with a client by phone"></div>
+        <div class="contact-photo"><img src="/assets/jt-phone-call.jpeg" alt="JT Accountancy team member speaking with a client by phone"${imageAttrs("/assets/jt-phone-call.jpeg")} loading="lazy" decoding="async"></div>
         <p class="eyebrow">Send a message</p>
         <h2>Tell us what you need help with.</h2>
         <p>Share what you need help with, whether it is a tax return, limited company accounts, payroll, VAT, bookkeeping or a new business setup.</p>
@@ -1133,8 +1225,9 @@ function servicePage(service) {
   const faq = serviceFaqs(service);
   return layout({
     title: `${service.title} in Hull | JT Accountancy`,
-    description: `${service.title} in Hull from JT Accountancy, with clear support from Jordan Taylor for small businesses and individuals.`,
+    description: `${service.summary} Speak directly to JT Accountancy in Hull for clear advice and reliable deadline support.`,
     pathName: `/services/${service.slug}/`,
+    socialImage: service.image,
     schema: [
       {
         "@type": "Service",
@@ -1208,18 +1301,20 @@ function servicePage(service) {
 
 function blogPage(post) {
   return layout({
-    title: `${post.title} | JT Accountancy`,
+    title: `${post.seoTitle || post.title} | JT Accountancy`,
     description: `${post.summary} Read practical tax and accountancy guidance from JT Accountancy in Hull.`,
     pathName: `/blog/${post.slug}/`,
+    socialImage: post.image,
+    socialType: "article",
     schema: [{
       "@type": "BlogPosting",
       "@id": `${siteUrl}/blog/${post.slug}/#article`,
       headline: post.title,
       description: post.summary,
       datePublished: post.date,
-      dateModified: post.date,
+      dateModified: post.modified || post.date,
       mainEntityOfPage: url(`/blog/${post.slug}/`),
-      author: { "@id": `${siteUrl}/#business` },
+      author: { "@id": jordan["@id"] },
       publisher: {
         "@type": "Organization",
         "@id": `${siteUrl}/#publisher`,
@@ -1241,7 +1336,11 @@ function blogPage(post) {
     <section class="section">
       <div class="section-inner content-grid">
         <article class="prose blog-post">
-          <img class="blog-hero-image" src="${esc(post.image)}" alt="${esc(`${post.title} article from JT Accountancy`)}">
+          <img class="blog-hero-image" src="${esc(post.image)}" alt="${esc(`${post.title} article from JT Accountancy`)}"${imageAttrs(post.image)} fetchpriority="high" decoding="async">
+          <div class="article-byline">
+            <p><strong>Written by <a href="/about/#jordan-taylor">Jordan Taylor</a></strong>, founder and accountant at JT Accountancy with more than a decade of experience in practice.</p>
+            <p>Published <time datetime="${post.date}">${post.date}</time> · Reviewed <time datetime="${post.modified || post.date}">${post.modified || post.date}</time></p>
+          </div>
           ${post.body}
           <div class="card source-note">
             <h3>Related accountancy help</h3>
@@ -1253,6 +1352,10 @@ function blogPage(post) {
             <h3>Useful sources</h3>
             <p>${esc(post.sources.text)}</p>
             ${post.sources.links.map((link) => `<a class="text-link" href="${link.href}" target="_blank" rel="noopener">${esc(link.label)} <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>`).join("")}
+          </div>
+          <div class="card source-note">
+            <h3>How this guidance is prepared</h3>
+            <p>JT Accountancy reviews tax articles against current official guidance and records the latest review date above. Articles provide general information, not advice for an individual tax position.</p>
           </div>
         </article>
         <aside class="sidebar">
@@ -1281,6 +1384,7 @@ function locationPage(location) {
     pathName: `/locations/${location.slug}/`,
     schema: [
       localBusinessSchema(location),
+      faqSchema([location.localFaq]),
       breadcrumbSchema([{ label: "Locations", href: "/locations/" }, { label: seoTitle, href: `/locations/${location.slug}/` }])
     ],
     body: `${pageHero({
@@ -1299,8 +1403,14 @@ function locationPage(location) {
           <h2>Services available locally</h2>
           ${localServiceLinks(location.place)}
           <ul class="feature-list">${services.slice(0, 8).map((service) => `<li><a href="/services/${service.slug}/">${esc(service.title)}</a> - ${esc(service.summary)}</li>`).join("")}</ul>
+          <h2>Working with clients in ${esc(location.place)}</h2>
+          <ul class="feature-list">${location.localDetails.map((detail) => `<li>${esc(detail)}</li>`).join("")}</ul>
           <h2>A clear process</h2>
           <p>Start by calling or emailing Jordan with the basics. JT Accountancy will confirm what records are needed and how the work can be handled.</p>
+          <div class="service-faq">
+            <h2>${esc(location.localFaq[0])}</h2>
+            <p>${esc(location.localFaq[1])}</p>
+          </div>
         </article>
         <aside class="sidebar">
           <div class="fact-box">
@@ -1349,7 +1459,8 @@ const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${pages.map(([file]) => {
   const pathName = file.replace(/index\.html$/, "");
-  return `  <url><loc>${url(pathName)}</loc></url>`;
+  const post = blogPosts.find((item) => pathName === `/blog/${item.slug}/`);
+  return `  <url><loc>${url(pathName)}</loc><lastmod>${post?.modified || siteUpdated}</lastmod></url>`;
 }).join("\n")}
 </urlset>
 `;
