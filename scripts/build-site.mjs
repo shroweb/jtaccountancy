@@ -1,10 +1,14 @@
 import { mkdir, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { pageAreas, pageServices, pairCopy, pairExtras } from "./area-service-data.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const siteUrl = "https://jtaccountancy.co.uk";
-const siteUpdated = "2026-09-13";
+const siteUpdated = "2026-09-25";
+const companyNumber = "14191257";
+const companiesHouseUrl = "https://find-and-update.company-information.service.gov.uk/company/14191257";
+const jordanLinkedInUrl = "https://uk.linkedin.com/in/jordan-taylor-8251b1152";
 const phone = "01482 957317";
 const email = "jordan@jtaccountancy.co.uk";
 const address = "66 Bond Street, Hull, HU1 3EN";
@@ -18,8 +22,10 @@ const jordan = {
   jobTitle: "Founder and Accountant",
   description: "Founder of JT Accountancy with more than a decade of experience in accountancy practice.",
   worksFor: { "@id": `${siteUrl}/#business` },
-  url: `${siteUrl}/about/`
+  url: `${siteUrl}/about/`,
+  sameAs: [jordanLinkedInUrl]
 };
+const googleRating = { value: "5.0", count: 85 };
 const openingHours = [
   ["Monday", "8:30 AM - 5:00 PM"],
   ["Tuesday", "8:30 AM - 5:00 PM"],
@@ -131,7 +137,7 @@ const services = [
     title: "CIS Returns",
     summary: "Construction Industry Scheme return support for contractors and subcontractors.",
     keywords: "CIS returns Hull, construction accountant Hull",
-    image: "/assets/jt-office-admin.jpeg",
+    image: "/assets/jt-team-laptop.jpeg",
     includes: ["Monthly CIS return preparation", "Subcontractor verification guidance", "Deduction statements", "CIS record checks", "Tax return coordination"],
     audience: "Construction businesses that need CIS handled accurately month by month."
   },
@@ -173,10 +179,74 @@ const serviceInternalLinks = {
   ]
 };
 
+const serviceH1BySlug = {
+  "personal-tax-returns": "Self Assessment and Personal Tax Returns"
+};
+
+const serviceSeoTitleBySlug = {
+  "personal-tax-returns": "Self Assessment Tax Returns in Hull | JT Accountancy",
+  bookkeeping: "Bookkeeping Services in Hull | JT Accountancy",
+  "vat-returns": "VAT Return Services in Hull | JT Accountancy",
+  payroll: "Payroll Services in Hull for Small Employers | JT Accountancy",
+  "cis-returns": "CIS Return Services in Hull | JT Accountancy",
+  "tax-planning": "Business and Personal Tax Planning in Hull | JT Accountancy"
+};
+
+const blogRelatedServices = {
+  "small-business-payroll-guide": [["Payroll services", "/services/payroll/"], ["Bookkeeping services", "/services/bookkeeping/"], ["Limited company accounts", "/services/limited-company-accounts/"]],
+  "vat-schemes-explained": [["VAT returns", "/services/vat-returns/"], ["Bookkeeping services", "/services/bookkeeping/"], ["Management accounts", "/services/management-accounts/"]],
+  "landlord-tax-and-records-guide": [["Personal tax returns", "/services/personal-tax-returns/"], ["Tax planning", "/services/tax-planning/"], ["Bookkeeping services", "/services/bookkeeping/"]],
+  "contractor-accountant-guide": [["CIS returns", "/services/cis-returns/"], ["Limited company accounts", "/services/limited-company-accounts/"], ["Sole trader accounts", "/services/sole-trader-accounts/"]],
+  "limited-company-formation-checklist-hull": [["Company formations", "/services/company-formations/"], ["Limited company accounts", "/services/limited-company-accounts/"], ["VAT returns", "/services/vat-returns/"]],
+  "chartered-accountant-vs-accountant": [["Limited company accounts", "/services/limited-company-accounts/"], ["Sole trader accounts", "/services/sole-trader-accounts/"], ["Tax planning", "/services/tax-planning/"]],
+  "how-long-to-keep-business-records": [["Bookkeeping services", "/services/bookkeeping/"], ["Sole trader accounts", "/services/sole-trader-accounts/"], ["Limited company accounts", "/services/limited-company-accounts/"]],
+  "self-employment-tax-with-a-full-time-job": [["Self Assessment tax returns", "/services/personal-tax-returns/"], ["Sole trader accounts", "/services/sole-trader-accounts/"], ["Tax planning", "/services/tax-planning/"]],
+  "self-assessment-deadlines-and-penalties": [["Personal tax returns", "/services/personal-tax-returns/"], ["Sole trader accounts", "/services/sole-trader-accounts/"], ["Tax planning", "/services/tax-planning/"]],
+  "when-do-you-need-to-register-for-vat": [["VAT returns", "/services/vat-returns/"], ["Bookkeeping services", "/services/bookkeeping/"], ["Management accounts", "/services/management-accounts/"]],
+  "sole-trader-or-limited-company": [["Sole trader accounts", "/services/sole-trader-accounts/"], ["Limited company accounts", "/services/limited-company-accounts/"], ["Company formations", "/services/company-formations/"]],
+  "how-much-does-an-accountant-cost-in-hull": [["Limited company accounts", "/services/limited-company-accounts/"], ["Sole trader accounts", "/services/sole-trader-accounts/"], ["Bookkeeping services", "/services/bookkeeping/"]],
+  "self-employed-records-checklist": [["Bookkeeping services", "/services/bookkeeping/"], ["Sole trader accounts", "/services/sole-trader-accounts/"], ["Personal tax returns", "/services/personal-tax-returns/"]],
+  "employing-your-children-tax-relief": [["Payroll services", "/services/payroll/"], ["Tax planning", "/services/tax-planning/"], ["Personal tax returns", "/services/personal-tax-returns/"]],
+  "holding-companies-for-tax-efficiency": [["Tax planning", "/services/tax-planning/"], ["Limited company accounts", "/services/limited-company-accounts/"], ["Company tax returns", "/services/company-tax-returns/"]],
+  "making-tax-digital-income-tax": [["Bookkeeping services", "/services/bookkeeping/"], ["Sole trader accounts", "/services/sole-trader-accounts/"], ["Personal tax returns", "/services/personal-tax-returns/"]]
+};
+
+const serviceRelatedGuides = {
+  bookkeeping: [["Self-employed records checklist", "/blog/self-employed-records-checklist/"], ["How long to keep business records", "/blog/how-long-to-keep-business-records/"], ["Making Tax Digital guide", "/blog/making-tax-digital-income-tax/"]],
+  "sole-trader-accounts": [["Self-employed records checklist", "/blog/self-employed-records-checklist/"], ["How long to keep business records", "/blog/how-long-to-keep-business-records/"], ["Making Tax Digital guide", "/blog/making-tax-digital-income-tax/"]],
+  "personal-tax-returns": [["Self-employed records checklist", "/blog/self-employed-records-checklist/"], ["Employing your children and tax relief", "/blog/employing-your-children-tax-relief/"], ["Self-employment tax with a full-time job", "/blog/self-employment-tax-with-a-full-time-job/"]],
+  "tax-planning": [["Holding companies and tax efficiency", "/blog/holding-companies-for-tax-efficiency/"], ["Employing your children and tax relief", "/blog/employing-your-children-tax-relief/"], ["Self-employment tax with a full-time job", "/blog/self-employment-tax-with-a-full-time-job/"]],
+  "limited-company-accounts": [["Holding companies and tax efficiency", "/blog/holding-companies-for-tax-efficiency/"], ["How long to keep business records", "/blog/how-long-to-keep-business-records/"]]
+};
+
+[
+  ["vat-returns", "When do you need to register for VAT?", "/blog/when-do-you-need-to-register-for-vat/"],
+  ["bookkeeping", "When do you need to register for VAT?", "/blog/when-do-you-need-to-register-for-vat/"],
+  ["bookkeeping", "How much does an accountant cost in Hull?", "/blog/how-much-does-an-accountant-cost-in-hull/"],
+  ["sole-trader-accounts", "Sole trader or limited company?", "/blog/sole-trader-or-limited-company/"],
+  ["sole-trader-accounts", "Self Assessment deadlines and penalties", "/blog/self-assessment-deadlines-and-penalties/"],
+  ["personal-tax-returns", "Self Assessment deadlines and penalties", "/blog/self-assessment-deadlines-and-penalties/"],
+  ["limited-company-accounts", "Sole trader or limited company?", "/blog/sole-trader-or-limited-company/"],
+  ["limited-company-accounts", "How much does an accountant cost in Hull?", "/blog/how-much-does-an-accountant-cost-in-hull/"],
+  ["company-formations", "Sole trader or limited company?", "/blog/sole-trader-or-limited-company/"],
+  ["limited-company-accounts", "Chartered accountant vs accountant", "/blog/chartered-accountant-vs-accountant/"],
+  ["sole-trader-accounts", "Chartered accountant vs accountant", "/blog/chartered-accountant-vs-accountant/"],
+  ["tax-planning", "Chartered accountant vs accountant", "/blog/chartered-accountant-vs-accountant/"],
+  ["company-formations", "Limited company formation checklist", "/blog/limited-company-formation-checklist-hull/"],
+  ["limited-company-accounts", "Limited company formation checklist", "/blog/limited-company-formation-checklist-hull/"],
+  ["payroll", "Running payroll for a small business", "/blog/small-business-payroll-guide/"],
+  ["vat-returns", "VAT schemes explained", "/blog/vat-schemes-explained/"],
+  ["bookkeeping", "VAT schemes explained", "/blog/vat-schemes-explained/"],
+  ["personal-tax-returns", "Landlord tax and records guide", "/blog/landlord-tax-and-records-guide/"],
+  ["tax-planning", "Landlord tax and records guide", "/blog/landlord-tax-and-records-guide/"],
+  ["cis-returns", "Contractor accountant guide", "/blog/contractor-accountant-guide/"],
+  ["sole-trader-accounts", "Contractor accountant guide", "/blog/contractor-accountant-guide/"]
+].forEach(([slug, label, href]) => { (serviceRelatedGuides[slug] ||= []).push([label, href]); });
+
 const locations = [
   {
     slug: "accountants-hull",
-    title: "We serve Hull",
+    title: "Accountants in Hull",
     place: "Hull",
     localDetails: ["City-centre appointments are available at the Bond Street office.", "Support is available to traders around Hull's city centre, industrial estates and surrounding neighbourhoods.", "Clients can deliver records in person or work remotely."],
     localFaq: ["Where is the Hull office?", "JT Accountancy is based at 66 Bond Street in Hull city centre. Arrange a time before visiting so the right team member is available."],
@@ -185,7 +255,7 @@ const locations = [
   },
   {
     slug: "accountants-kirk-ella",
-    title: "We serve Kirk Ella",
+    title: "Accountants in Kirk Ella",
     place: "Kirk Ella",
     localDetails: ["Kirk Ella is a short journey from the Bond Street office via the A164 and A63.", "Support suits consultants, landlords, directors and family businesses based in the village.", "Meetings can be held in Hull or handled remotely."],
     localFaq: ["Do you meet clients from Kirk Ella in person?", "Yes. Kirk Ella clients can arrange a meeting at the Hull office or send records securely and work remotely."],
@@ -194,7 +264,7 @@ const locations = [
   },
   {
     slug: "accountants-beverley",
-    title: "We serve Beverley",
+    title: "Accountants in Beverley",
     place: "Beverley",
     localDetails: ["Beverley clients can reach the Hull office directly via the A1079.", "The service covers established independents, new ventures, landlords and owner-managed companies.", "Cloud bookkeeping and remote document exchange reduce unnecessary journeys."],
     localFaq: ["Can Beverley businesses use JT Accountancy remotely?", "Yes. Calls, cloud records and secure document exchange allow most work to be completed remotely, with Hull office meetings available when useful."],
@@ -203,7 +273,7 @@ const locations = [
   },
   {
     slug: "accountants-cottingham",
-    title: "We serve Cottingham",
+    title: "Accountants in Cottingham",
     place: "Cottingham",
     localDetails: ["Cottingham is close to the Hull office via Beverley Road.", "Support is available for local contractors, landlords, sole traders and limited companies.", "Records can be dropped at Bond Street by appointment or shared remotely."],
     localFaq: ["How do Cottingham clients send their records?", "Records can be brought to the Bond Street office by appointment or shared remotely using the agreed bookkeeping and document process."],
@@ -212,7 +282,7 @@ const locations = [
   },
   {
     slug: "accountants-hessle",
-    title: "We serve Hessle",
+    title: "Accountants in Hessle",
     place: "Hessle",
     localDetails: ["Hessle clients have a straightforward route to the Hull office via the A63.", "JT Accountancy supports local professional services, landlords, trades and owner-managed companies.", "Meetings are available in Hull, while routine filings can be handled remotely."],
     localFaq: ["Is the office convenient from Hessle?", "The Bond Street office is in central Hull and can be reached from Hessle via the A63. Remote appointments are also available."],
@@ -221,7 +291,7 @@ const locations = [
   },
   {
     slug: "accountants-anlaby",
-    title: "We serve Anlaby",
+    title: "Accountants in Anlaby",
     place: "Anlaby",
     localDetails: ["Anlaby is within easy reach of the Hull office through west Hull.", "The team supports new businesses, established companies, sole traders and personal tax clients.", "Clients can choose office appointments, calls or remote record sharing."],
     localFaq: ["Do you support new businesses in Anlaby?", "Yes. JT Accountancy can help Anlaby start-ups choose a structure, set up bookkeeping and understand their first filing deadlines."],
@@ -230,7 +300,7 @@ const locations = [
   },
   {
     slug: "accountants-willerby",
-    title: "We serve Willerby",
+    title: "Accountants in Willerby",
     place: "Willerby",
     localDetails: ["Willerby clients can reach the office via west Hull and the A164 corridor.", "Support is suited to directors, consultants, landlords, employers and self-employed people.", "Regular bookkeeping, VAT and payroll work can be managed remotely."],
     localFaq: ["Can you take over from my current accountant in Willerby?", "Yes. Jordan can explain the process and request professional clearance from your previous accountant once you decide to move."],
@@ -239,7 +309,7 @@ const locations = [
   },
   {
     slug: "accountants-kingswood",
-    title: "We serve Kingswood",
+    title: "Accountants in Kingswood",
     place: "Kingswood",
     localDetails: ["Kingswood clients are connected to central Hull via Beverley Road.", "JT Accountancy works with retailers, contractors, landlords and small employers in the area.", "Digital records make it easy to combine remote support with office meetings when needed."],
     localFaq: ["Can you handle payroll and VAT for a Kingswood business?", "Yes. Payroll, VAT returns and bookkeeping can be coordinated with annual accounts so deadlines and records stay joined up."],
@@ -248,7 +318,7 @@ const locations = [
   },
   {
     slug: "accountants-east-yorkshire",
-    title: "We serve East Yorkshire",
+    title: "Accountants in East Yorkshire",
     place: "East Yorkshire",
     localDetails: ["Remote support is available throughout East Yorkshire, backed by the Hull office.", "The practice works with rural businesses, market-town independents, landlords and owner-managed companies.", "Calls and digital records keep routine work moving without frequent travel."],
     localFaq: ["Do I need to travel to Hull from elsewhere in East Yorkshire?", "No. Most records and meetings can be handled remotely, although appointments at the Bond Street office are available."],
@@ -257,7 +327,792 @@ const locations = [
   }
 ];
 
+const locationGeo = {
+  "accountants-hull": [53.7457, -0.3367],
+  "accountants-kirk-ella": [53.7357, -0.4410],
+  "accountants-beverley": [53.8419, -0.4351],
+  "accountants-cottingham": [53.7814, -0.4073],
+  "accountants-hessle": [53.7176, -0.4402],
+  "accountants-anlaby": [53.7324, -0.4304],
+  "accountants-willerby": [53.7627, -0.4380],
+  "accountants-kingswood": [53.8036, -0.3018],
+  "accountants-east-yorkshire": [53.9000, -0.5000]
+};
+
+const locationNearby = {
+  "accountants-hull": ["accountants-kingswood", "accountants-cottingham", "accountants-anlaby", "accountants-hessle"],
+  "accountants-kirk-ella": ["accountants-anlaby", "accountants-hessle", "accountants-willerby", "accountants-hull"],
+  "accountants-beverley": ["accountants-cottingham", "accountants-kingswood", "accountants-east-yorkshire", "accountants-hull"],
+  "accountants-cottingham": ["accountants-willerby", "accountants-beverley", "accountants-kingswood", "accountants-hull"],
+  "accountants-hessle": ["accountants-anlaby", "accountants-kirk-ella", "accountants-hull", "accountants-east-yorkshire"],
+  "accountants-anlaby": ["accountants-kirk-ella", "accountants-hessle", "accountants-willerby", "accountants-hull"],
+  "accountants-willerby": ["accountants-kirk-ella", "accountants-cottingham", "accountants-anlaby", "accountants-hull"],
+  "accountants-kingswood": ["accountants-hull", "accountants-cottingham", "accountants-beverley", "accountants-east-yorkshire"],
+  "accountants-east-yorkshire": ["accountants-beverley", "accountants-hessle", "accountants-hull", "accountants-cottingham"]
+};
+
+const locationContext = {
+  "accountants-hull": [
+    "The Bond Street office sits in the city centre close to Albion Street and Hull New Theatre, which makes it easy to reach on foot from the Old Town, the Fruit Market and the rest of the centre.",
+    "Typical work here includes independent shops and hospitality, creative and professional services, tradespeople, port-linked suppliers and landlords with city rental property."
+  ],
+  "accountants-kirk-ella": [
+    "Kirk Ella is a village on the western edge of Hull, close to the A164 and A63, and many local clients commute into the city or run businesses from home.",
+    "Typical work includes company directors, contractors, landlords and family-run businesses that want accounts and tax handled without a long trip into the office."
+  ],
+  "accountants-beverley": [
+    "Beverley is a historic market town known for its Minster, Saturday Market and the Flemingate shopping area, with a strong mix of independent traders.",
+    "Typical work includes independent retailers, hospitality, professional and creative businesses, landlords and owner-managed companies across the town and surrounding villages."
+  ],
+  "accountants-cottingham": [
+    "Cottingham is a large village north-west of Hull with its own centre around King Street and Hallgate, and it is well connected to Hull and Beverley.",
+    "Typical work includes local independents, contractors, healthcare and professional staff with extra income, landlords and small limited companies."
+  ],
+  "accountants-hessle": [
+    "Hessle sits beside the Humber Bridge and the foreshore, with a town centre around Hessle Square and good road links to Hull and the A63.",
+    "Typical work includes local trades, independents around the square, professional practices, landlords and self-employed people who live in the town."
+  ],
+  "accountants-anlaby": [
+    "Anlaby lies along the Anlaby Road corridor between Hull and Hessle, and is well placed for businesses that serve both areas.",
+    "Typical work includes start-ups, trades, small retailers, landlords and people who need a personal tax return handled alongside a small business."
+  ],
+  "accountants-willerby": [
+    "Willerby is a busy suburb west of Hull with shops around Willerby Square and quick access to the A164 and the Humber Bridge.",
+    "Typical work includes directors, consultants, landlords, small employers and self-employed professionals who live or work in the area."
+  ],
+  "accountants-kingswood": [
+    "Kingswood is a large residential and retail area north of Hull, centred on Kingswood Retail Park, with good links back into the city via Beverley Road.",
+    "Typical work includes retailers, contractors, small employers, landlords and sole traders who run their business locally."
+  ],
+  "accountants-east-yorkshire": [
+    "East Yorkshire covers market towns such as Driffield, Pocklington and Howden, the Wolds and the coast around Hornsea and Withernsea.",
+    "Typical work includes farms and rural businesses, holiday lets, independent traders and self-employed people who prefer to work remotely with a Hull-based accountant."
+  ]
+};
+
+const locationServiceSlugs = ["limited-company-accounts", "sole-trader-accounts", "personal-tax-returns", "bookkeeping", "vat-returns", "payroll"];
+
 const blogPosts = [
+  {
+    slug: "small-business-payroll-guide",
+    title: "Running payroll for a small business: what each pay run involves",
+    seoTitle: "Payroll for Small Businesses: What to Do",
+    date: "2026-11-09",
+    modified: "2026-11-09",
+    category: "Payroll",
+    summary: "A plain-English guide to setting up and running payroll for a small employer, from registering with HMRC to RTI, pensions and year-end forms.",
+    image: "/assets/jt-phone-call.jpeg",
+    fact: { title: "Payroll runs on deadlines", text: "Pay, report to HMRC and pay HMRC on time, every period, or penalties can follow." },
+    sidebar: { title: "Want payroll off your plate?", text: "JT Accountancy can run your payroll, submit it to HMRC and handle pensions, starters and leavers.", button: "Talk about payroll" },
+    sources: {
+      text: "This guide reflects GOV.UK guidance for employers. Rates, thresholds and deadlines change, so check the current figures before you rely on them.",
+      links: [
+        { label: "GOV.UK: running payroll", href: "https://www.gov.uk/running-payroll" },
+        { label: "GOV.UK: register as an employer", href: "https://www.gov.uk/register-employer" },
+        { label: "GOV.UK: workplace pensions, what you must do as an employer", href: "https://www.gov.uk/workplace-pensions/what-you-must-do-as-an-employer" }
+      ]
+    },
+    body: `
+      <p><strong>Running payroll means paying your staff correctly, reporting each payment to HMRC on or before payday and paying over the tax and National Insurance you owe.</strong> It is not complicated once it is set up, but each step has a deadline, and mistakes tend to show up in your employees' payslips first.</p>
+      <h2>Before your first pay run</h2>
+      <ul class="feature-list">
+        <li><strong>Register as an employer with HMRC</strong> so you have a PAYE scheme and the references you need. This must be done before the first payday.</li>
+        <li><strong>Check each employee's right to work</strong> in the UK and keep a record of the checks.</li>
+        <li><strong>Collect starter details</strong> such as name, address, National Insurance number, date of birth and any starter information needed to work out their tax code.</li>
+        <li><strong>Choose payroll software</strong> that can send reports to HMRC, or hand the whole job to an accountant.</li>
+      </ul>
+      <h2>What every pay run involves</h2>
+      <ul class="check-list">
+        <li>Work out gross pay, including any overtime, bonuses or statutory payments.</li>
+        <li>Deduct Income Tax and employee National Insurance using each person's tax code.</li>
+        <li>Work out employer National Insurance and any pension contributions.</li>
+        <li>Send a Full Payment Submission to HMRC on or before payday, using Real Time Information (RTI).</li>
+        <li>Give each employee a payslip showing their pay and deductions.</li>
+        <li>Pay HMRC what you owe by the deadline, which is normally the 22nd of the following tax month if you pay electronically.</li>
+      </ul>
+      <h2>Workplace pensions</h2>
+      <p>Employers must enrol eligible staff into a workplace pension and pay in contributions. Eligibility depends on age and earnings, so each employee needs assessing when they start and again as their earnings or circumstances change. You also have ongoing duties to pass contributions to the provider on time and to keep records.</p>
+      <h2>Starters and leavers</h2>
+      <p>When someone starts, you collect their details and set up their pay and tax code. When someone leaves, you give them a P45 and report the leaving date in your next submission. Getting these wrong is a common cause of incorrect tax codes and employee queries.</p>
+      <h2>Year-end tasks</h2>
+      <ul class="feature-list">
+        <li>Make a final submission for the tax year and confirm your figures with HMRC.</li>
+        <li>Give each employee a P60 by 31 May.</li>
+        <li>Report any expenses and benefits you provided, if they apply to your staff.</li>
+        <li>Check your tax code notices and start the new tax year with the correct rates.</li>
+      </ul>
+      <h2>Directors-only and very small payrolls</h2>
+      <p>A limited company with only a director may still need payroll, particularly if the director takes a salary. The rules for paying yourself differ from the rules for paying staff, so it is worth asking before you decide how to run it. Our guide to <a href="/blog/sole-trader-or-limited-company/">sole trader or limited company</a> explains how the structure affects pay.</p>
+      <h2>When to hand payroll to an accountant</h2>
+      <p>Many small employers hand payroll over once they have more than a couple of staff, or when pensions, statutory pay or starters and leavers start taking up time. A good payroll service runs each period to your pay dates, submits to HMRC, handles pensions and tells you what to pay and when. If you are in Hull or East Yorkshire, see our <a href="/services/payroll/">payroll service</a> or <a href="/contact/">get in touch</a>.</p>
+    `
+  },
+  {
+    slug: "vat-schemes-explained",
+    title: "VAT schemes explained: standard, flat rate, cash accounting and annual",
+    seoTitle: "VAT Schemes Explained",
+    date: "2026-11-06",
+    modified: "2026-11-06",
+    category: "VAT",
+    summary: "How the main UK VAT schemes work, who can use them and what to weigh up before choosing between standard accounting, flat rate, cash accounting and annual accounting.",
+    image: "/assets/jt-client-support.jpeg",
+    fact: { title: "The scheme changes the cash flow", text: "The same business can pay VAT at different times, or different amounts, depending on the scheme it uses." },
+    sidebar: { title: "Unsure which scheme fits?", text: "JT Accountancy can compare the schemes for your sales and costs and handle the returns.", button: "Talk about VAT" },
+    sources: {
+      text: "Eligibility limits, percentages and deadlines change, so check the current figures on GOV.UK before applying to use a scheme.",
+      links: [
+        { label: "GOV.UK: VAT Flat Rate Scheme", href: "https://www.gov.uk/vat-flat-rate-scheme" },
+        { label: "GOV.UK: VAT Cash Accounting Scheme", href: "https://www.gov.uk/vat-cash-accounting-scheme" },
+        { label: "GOV.UK: VAT Annual Accounting Scheme", href: "https://www.gov.uk/vat-annual-accounting-scheme" }
+      ]
+    },
+    body: `
+      <p><strong>Most VAT-registered businesses use standard accounting, but three optional schemes can simplify returns or help cash flow if you qualify.</strong> The right one depends on how you invoice, how you are paid and how much VAT you pay on your own costs.</p>
+      <h2>Standard VAT accounting</h2>
+      <p>You charge VAT on your sales, reclaim VAT on your purchases and pay HMRC the difference, normally quarterly. You account for VAT based on invoice dates, even if the customer has not paid yet. It is the default, it works for almost every business and it is the most accurate reflection of the VAT you actually owe.</p>
+      <h2>Flat Rate Scheme</h2>
+      <p>Under the Flat Rate Scheme you pay HMRC a fixed percentage of your VAT-inclusive turnover. The percentage depends on your trade sector, and you generally cannot reclaim VAT on purchases except for certain large capital items. It can simplify record keeping, and it can save money if you have few VAT-bearing costs. It can cost more if you buy a lot of VAT-rated goods and services. There is a turnover limit for joining and a lower limit for staying in, so check the current figures.</p>
+      <h2>Cash Accounting Scheme</h2>
+      <p>With cash accounting you pay VAT when your customer pays you, and you reclaim VAT when you pay your supplier. That helps if your customers pay late, because you do not pay VAT to HMRC on money you have not yet received. It also means you cannot reclaim VAT on a purchase until you have paid for it. There is an eligibility limit, so check the current threshold.</p>
+      <h2>Annual Accounting Scheme</h2>
+      <p>You submit one VAT return a year and make interim payments during the year, instead of four quarterly returns. This can reduce admin and make your payments predictable. It can be harder if your trading is uneven, because your interim payments are based on earlier figures rather than what you are actually earning now.</p>
+      <h2>How to compare</h2>
+      <ul class="check-list">
+        <li>Do your customers pay on time, or late? Cash accounting helps with late payers.</li>
+        <li>Do you have significant VAT on costs? That usually points away from the Flat Rate Scheme.</li>
+        <li>Would a fixed monthly payment help you budget? That favours annual accounting.</li>
+        <li>How much time do you spend on VAT records? Simpler schemes cut the admin.</li>
+      </ul>
+      <h2>Making Tax Digital still applies</h2>
+      <p>Whichever scheme you use, VAT-registered businesses must keep digital records and file returns through Making Tax Digital compatible software. If you are not yet registered, our guide on <a href="/blog/when-do-you-need-to-register-for-vat/">when you need to register for VAT</a> explains the threshold.</p>
+      <h2>Changing schemes</h2>
+      <p>You can apply to join or leave most schemes, but there are conditions and timing rules. It is worth running the numbers before you switch, rather than after, and reviewing the choice once a year as your business changes. For help comparing schemes or preparing returns in Hull, see our <a href="/services/vat-returns/">VAT returns service</a>.</p>
+    `
+  },
+  {
+    slug: "landlord-tax-and-records-guide",
+    title: "Landlord tax in the UK: what to report and which records to keep",
+    seoTitle: "Landlord Tax and Records Guide",
+    date: "2026-11-04",
+    modified: "2026-11-04",
+    category: "Landlords",
+    summary: "What landlords need to report on a Self Assessment return, which expenses are allowable, how mortgage interest relief works and the records to keep.",
+    image: "/assets/jordan.jpg",
+    fact: { title: "Keep property records separate", text: "Clear rental records make the return quicker and easier to defend if HMRC asks questions." },
+    sidebar: { title: "Rental income to report?", text: "JT Accountancy can prepare your landlord Self Assessment return and keep your records organised.", button: "Ask about landlord tax" },
+    sources: {
+      text: "This is general information based on GOV.UK guidance. Landlord tax rules change, so check the current position or ask us about your own situation.",
+      links: [
+        { label: "GOV.UK: renting out a property", href: "https://www.gov.uk/renting-out-a-property" },
+        { label: "GOV.UK: Self Assessment tax returns", href: "https://www.gov.uk/self-assessment-tax-returns" }
+      ]
+    },
+    body: `
+      <p><strong>If you receive rent from a property, you normally need to report that income to HMRC, usually through a Self Assessment return, and pay tax on the profit after allowable expenses.</strong> There are some allowances and reliefs, but also some restrictions that catch landlords out.</p>
+      <h2>Who needs to report rental income</h2>
+      <p>Whether you have one buy-to-let or a small portfolio, rental income counts as taxable income. Whether you need to file a Self Assessment return depends on how much you earn from property and from other sources. If you are not sure, check GOV.UK or ask your accountant, and register before the deadline if you need to.</p>
+      <h2>Allowable expenses</h2>
+      <p>You can generally deduct the day-to-day costs of running the property. Common examples include:</p>
+      <ul class="feature-list">
+        <li>Letting agent and management fees.</li>
+        <li>Repairs and maintenance, but not improvements.</li>
+        <li>Landlord insurance and ground rent.</li>
+        <li>Utilities and council tax, if you pay them rather than the tenant.</li>
+        <li>Accountancy fees and legal fees for letting the property.</li>
+      </ul>
+      <p>Costs that improve the property, such as an extension, are capital costs and are treated differently from repairs.</p>
+      <h2>The property allowance</h2>
+      <p>There is a property allowance that lets you deduct a fixed amount from your rental income instead of claiming your actual expenses. It can help landlords with small rental income and few costs. You usually cannot use both the allowance and actual expenses, so it is worth comparing the two.</p>
+      <h2>Mortgage interest</h2>
+      <p>For individual landlords, mortgage interest is not deducted as an expense. Instead, you receive a tax reduction based on a basic rate percentage of your finance costs. This can mean a higher tax bill than you expect, especially for higher-rate taxpayers, so it matters when you plan your borrowing and ownership structure.</p>
+      <h2>Records to keep</h2>
+      <ul class="check-list">
+        <li>Tenancy agreements and rent statements.</li>
+        <li>Invoices and receipts for repairs, insurance and other costs.</li>
+        <li>Mortgage statements showing interest paid.</li>
+        <li>Letting agent statements and fee invoices.</li>
+        <li>Dates of purchase, major works and any sale, for capital gains purposes.</li>
+      </ul>
+      <p>Our guide to <a href="/blog/self-employed-records-checklist/">keeping records</a> explains the general principles, and they apply equally to rental income.</p>
+      <h2>Making Tax Digital for landlords</h2>
+      <p>Making Tax Digital for Income Tax applies in stages to landlords and sole traders with qualifying income above set levels, starting with higher incomes. Read our <a href="/blog/making-tax-digital-income-tax/">Making Tax Digital guide</a> to see when you may be affected.</p>
+      <h2>Selling a property</h2>
+      <p>Selling a UK residential property that is not your main home can create a Capital Gains Tax liability, and there are time limits for reporting and paying. Speak to an accountant before you sell so you can plan for the tax and keep the right records. For help with landlord returns in Hull and East Yorkshire, see our <a href="/services/personal-tax-returns/">personal tax returns service</a>.</p>
+    `
+  },
+  {
+    slug: "contractor-accountant-guide",
+    title: "Contractor accountant guide: CIS, limited company or umbrella?",
+    seoTitle: "Contractor Accountant Guide: CIS and Ltd",
+    date: "2026-11-02",
+    modified: "2026-11-02",
+    category: "Contractors",
+    summary: "How the Construction Industry Scheme works, how limited company and umbrella contractors differ and what to ask a contractor accountant.",
+    image: "/assets/jt-branded-office.jpeg",
+    fact: { title: "Your status decides your paperwork", text: "CIS subcontractor, limited company contractor and umbrella employee each have different tax rules and deadlines." },
+    sidebar: { title: "Working as a contractor?", text: "JT Accountancy can handle CIS returns, contractor accounts and your tax so deadlines stay covered.", button: "Ask about contractor accounting" },
+    sources: {
+      text: "CIS rates, IR35 rules and deadlines change, so check the current guidance on GOV.UK or ask us about your own contracts.",
+      links: [
+        { label: "GOV.UK: what is the Construction Industry Scheme", href: "https://www.gov.uk/what-is-the-construction-industry-scheme" },
+        { label: "GOV.UK: understanding off-payroll working (IR35)", href: "https://www.gov.uk/guidance/understanding-off-payroll-working-ir35" }
+      ]
+    },
+    body: `
+      <p><strong>Contractors can work as CIS subcontractors, through their own limited company or via an umbrella company, and each route has different tax, paperwork and risk.</strong> The right answer depends on the type of work you do and how your contracts are structured.</p>
+      <h2>Construction work and the CIS</h2>
+      <p>The Construction Industry Scheme applies to payments between contractors and subcontractors for construction work. If you work as a subcontractor, the contractor normally deducts money from your payments and passes it to HMRC as an advance towards your tax and National Insurance. The standard deduction for a registered subcontractor is lower than for one who has not registered, so registering matters.</p>
+      <h2>CIS for subcontractors</h2>
+      <ul class="feature-list">
+        <li>Register with HMRC for CIS so you are deducted at the lower rate.</li>
+        <li>Keep the monthly deduction statements the contractor gives you.</li>
+        <li>Report your income and the deductions on your Self Assessment return, and claim back any overpaid tax.</li>
+        <li>Consider whether you qualify for gross payment status, which means no deductions at source, subject to HMRC tests.</li>
+      </ul>
+      <h2>CIS for contractors who hire subcontractors</h2>
+      <p>If you pay subcontractors, you must register as a contractor, verify each subcontractor with HMRC, make the correct deductions and file a monthly CIS return. The return is due shortly after each tax month ends, and late returns can bring penalties. Our <a href="/services/cis-returns/">CIS returns service</a> covers the monthly process.</p>
+      <h2>Limited company contractors</h2>
+      <p>Many contractors outside construction work through their own limited company. The company invoices the client, pays Corporation Tax on its profit and pays the director through salary and dividends. It can offer flexibility on how you draw income, but it comes with company accounts, filing deadlines and responsibility for the company's affairs. Our guide to <a href="/blog/sole-trader-or-limited-company/">sole trader or limited company</a> covers the trade-offs.</p>
+      <h2>IR35 and status</h2>
+      <p>The off-payroll working rules, often called IR35, look at whether you would be an employee if you were engaged directly. Depending on the client, either the client or your own company is responsible for deciding your status. If you are caught by the rules, tax and National Insurance are calculated much like employment. Take the status question seriously and get advice on your contracts.</p>
+      <h2>Umbrella companies</h2>
+      <p>An umbrella company employs you and pays you through PAYE. It handles the admin, but takes a fee, and you are taxed as an employee. It is often used when working through an agency, or where limited company work is not suitable.</p>
+      <h2>What to ask a contractor accountant</h2>
+      <ul class="check-list">
+        <li>Do they handle both CIS and limited company contractor work?</li>
+        <li>Will they track your deadlines, including CIS returns, accounts and Self Assessment?</li>
+        <li>Can they review your contracts for status risk, or point you to someone who can?</li>
+        <li>Will they explain how much to set aside for tax each month?</li>
+      </ul>
+      <p>If you work as a contractor in Hull or East Yorkshire, <a href="/contact/">get in touch</a> and we can talk through which route and which deadlines apply to you.</p>
+    `
+  },
+  {
+    slug: "limited-company-formation-checklist-hull",
+    title: "Setting up a limited company in Hull: a 2026 checklist",
+    seoTitle: "Limited Company Formation Checklist Hull",
+    date: "2026-10-28",
+    modified: "2026-10-28",
+    category: "Company formation",
+    summary: "A step-by-step checklist for forming a limited company in Hull, from choosing a name and registered office to HMRC registrations.",
+    image: "/assets/jt3.jpg",
+    fact: { title: "Plan before you register", text: "Name, share structure and registered office are easy to set up and awkward to change later." },
+    sidebar: { title: "Forming a company?", text: "JT Accountancy can register your company, set up your accounting and keep you on top of your first deadlines.", button: "Ask about company formation" },
+    sources: {
+      text: "This checklist is based on GOV.UK and Companies House guidance. Requirements can change, so check the current rules before you register.",
+      links: [
+        { label: "GOV.UK: set up a limited company", href: "https://www.gov.uk/set-up-limited-company" },
+        { label: "Companies House: company name availability checker", href: "https://find-and-update.company-information.service.gov.uk/company-name-availability" },
+        { label: "GOV.UK: register for Corporation Tax", href: "https://www.gov.uk/register-for-corporation-tax" },
+        { label: "GOV.UK: register as an employer", href: "https://www.gov.uk/register-employer" },
+        { label: "GOV.UK: register for VAT", href: "https://www.gov.uk/register-for-vat" }
+      ]
+    },
+    body: `
+      <p><strong>Setting up a limited company in Hull is a formal step that gives you limited liability, a more professional image and different tax options, but it also brings extra responsibilities.</strong> This checklist walks you through the process in the order most people need it.</p>
+      <h2>1. Assess your business structure</h2>
+      <p>Before you register, decide whether a limited company suits your goals, turnover and appetite for risk. A limited company is a separate legal entity, which can protect your personal assets and open up tax planning options, but it also means more paperwork than being a sole trader. Our guide to <a href="/blog/sole-trader-or-limited-company/">sole trader or limited company</a> compares the two.</p>
+      <h2>2. Choose and register your company name</h2>
+      <p>Your company name must be unique and meet Companies House rules. Use the Companies House name availability checker before you commit to a name, a logo or a domain. Key rules include:</p>
+      <ul class="feature-list">
+        <li>It cannot be the same as, or too similar to, an existing registered name.</li>
+        <li>It must end with "Limited" or "Ltd" if it is a private company.</li>
+        <li>Sensitive words may need permission before you can use them.</li>
+        <li>It cannot suggest a connection to government or imply a regulated activity without approval.</li>
+        <li>It cannot be offensive or contain certain symbols.</li>
+      </ul>
+      <p><strong>Trading name or company name:</strong> you can trade under a different name from your registered one. For example, "Smith Consulting Ltd" could trade as "Future Focus". You must still show your registered company name on official documents.</p>
+      <h2>3. Choose a registered office address</h2>
+      <p>The registered office is the official address Companies House and HMRC use for correspondence. It must be a physical address in the part of the UK where the company is registered, and mail sent there must be received and dealt with. It does not have to be your trading address.</p>
+      <p>If you would rather not publish your home address on the public register, you can use a professional registered office. JT Accountancy can provide a registered office address in Hull, which keeps your personal address private.</p>
+      <h2>4. Appoint directors and shareholders</h2>
+      <ul class="feature-list">
+        <li><strong>Directors:</strong> you need at least one director who is 16 or over. Directors are legally responsible for running the company under the Companies Act 2006 and for filing accounts and returns on time. A director can also be the sole shareholder.</li>
+        <li><strong>Shareholders:</strong> you need at least one. Shareholders hold the company's share capital.</li>
+      </ul>
+      <p>Think carefully about the share structure, because changing it later can be complicated. If you may bring in co-founders, outside investment or employee share schemes in future, talk to an accountant before you file. Companies House also has identity verification requirements for directors and people with significant control, so check what you need to do when you register.</p>
+      <h2>5. Open a business bank account</h2>
+      <p>Open an account in the company's name. Although the law does not strictly oblige every company to hold one, keeping company money separate from your own is essential. A company is a separate legal entity, and mixing funds makes record keeping, tax reporting and your own legal position harder. Check any minimum deposit or monthly fees before you choose a bank.</p>
+      <h2>6. Register for your HMRC obligations</h2>
+      <ul class="feature-list">
+        <li><strong>Corporation Tax:</strong> register with HMRC within three months of starting to trade. This is separate from registering at Companies House. HMRC will issue a Unique Taxpayer Reference (UTR), which you will need for Corporation Tax correspondence and each CT600 return.</li>
+        <li><strong>PAYE:</strong> set this up if you plan to pay yourself or employees a salary, so that Income Tax and National Insurance can be deducted and reported.</li>
+        <li><strong>VAT:</strong> register if your taxable turnover goes over the threshold. You can also register voluntarily if it suits your business. See our guide on <a href="/blog/when-do-you-need-to-register-for-vat/">when you need to register for VAT</a>.</li>
+        <li><strong>Making Tax Digital:</strong> VAT-registered businesses must keep digital records and submit VAT returns using compatible software.</li>
+      </ul>
+      <h2>7. Get formation and accounting support together</h2>
+      <p>Some accountancy firms bundle company formation with their ongoing accounting packages, which can be a practical way to get set up with professional support from day one. JT Accountancy offers <a href="/services/company-formations/">company formation</a> as part of its accounting services, including help registering the company, setting up your accounting systems and ongoing support with your filing deadlines.</p>
+      <h2>Your quick checklist</h2>
+      <ul class="check-list">
+        <li>Decide that a limited company is the right structure.</li>
+        <li>Check and choose your company name.</li>
+        <li>Choose a registered office address.</li>
+        <li>Confirm directors, shareholders and the share structure.</li>
+        <li>Complete the Companies House registration and any identity checks.</li>
+        <li>Open a business bank account.</li>
+        <li>Register for Corporation Tax, and PAYE and VAT if needed.</li>
+        <li>Set up bookkeeping and diarise your first accounts and filing dates.</li>
+      </ul>
+      <p>Setting up a limited company in Hull is straightforward when you take it in order. If you would like help choosing the structure, registering the company or setting up your accounting, <a href="/contact/">get in touch</a> for a free initial chat.</p>
+    `
+  },
+  {
+    slug: "chartered-accountant-vs-accountant",
+    title: "Chartered accountant vs accountant: does it matter?",
+    seoTitle: "Chartered Accountant vs Accountant",
+    date: "2026-10-21",
+    modified: "2026-10-21",
+    category: "Choosing an accountant",
+    summary: "What a chartered accountant is, why anyone can call themselves an accountant in the UK, and how to check the person you hire is properly qualified.",
+    image: "/assets/jt-office-director.jpeg",
+    fact: { title: "Check the credentials", text: "In the UK the title \"accountant\" is not protected, so it is worth asking which professional body someone belongs to." },
+    sidebar: { title: "Choosing an accountant?", text: "Talk to JT Accountancy about what you need and how we work before you decide.", button: "Book a free chat" },
+    sources: {
+      text: "This guide is general information. Professional titles, audit rules and thresholds can change, so check the current position with the relevant body or GOV.UK.",
+      links: [
+        { label: "ICAEW: Institute of Chartered Accountants in England and Wales", href: "https://www.icaew.com/" },
+        { label: "ACCA: Association of Chartered Certified Accountants", href: "https://www.accaglobal.com/" },
+        { label: "ICAS: Institute of Chartered Accountants of Scotland", href: "https://www.icas.com/" },
+        { label: "CIMA: Chartered Institute of Management Accountants", href: "https://www.cimaglobal.com/" },
+        { label: "GOV.UK: audit exemptions for private limited companies", href: "https://www.gov.uk/audit-exemptions-for-private-limited-companies" }
+      ]
+    },
+    body: `
+      <p><strong>In the UK, anyone can call themselves an accountant, but only members of certain professional bodies can use protected titles such as chartered accountant.</strong> Whether that matters depends on the work you need doing and how much you want to rely on a recognised qualification.</p>
+      <h2>Can anyone call themselves an accountant in the UK?</h2>
+      <p>Yes. "Accountant" is not a legally protected term, so there is no legal bar to using it. Someone with no formal training can advertise as an accountant, and that is why checking credentials is worth the few minutes it takes. Many unqualified people do good bookkeeping work, but you should know what you are buying and who is accountable if something goes wrong.</p>
+      <h2>What is a chartered accountant?</h2>
+      <p>A chartered accountant is a member of a professional body that holds a Royal Charter and uses a protected title. To qualify, members normally pass demanding exams, complete supervised practical experience, follow a code of ethics and keep their knowledge current through continuing professional development. Members are also subject to disciplinary processes if their standards slip.</p>
+      <h2>The main professional bodies</h2>
+      <ul class="feature-list">
+        <li><strong>ICAEW</strong> (England and Wales), <strong>ICAS</strong> (Scotland) and Chartered Accountants Ireland: members use the title chartered accountant.</li>
+        <li><strong>ACCA:</strong> members are chartered certified accountants and work across practice, industry and the public sector.</li>
+        <li><strong>CIMA:</strong> members are chartered management accountants, focused mainly on business finance rather than tax compliance.</li>
+        <li><strong>AAT:</strong> an accounting technician body that is not chartered, but whose members hold recognised bookkeeping and accounting qualifications.</li>
+      </ul>
+      <h2>Requirements that come with membership</h2>
+      <p>Members of these bodies are expected to follow ethical standards, keep their skills up to date and, where they offer services to the public, hold professional indemnity insurance. Rules vary between bodies, so ask for the details of the one that applies to your accountant rather than assuming.</p>
+      <h2>When do you strictly need a chartered accountant?</h2>
+      <p>For most small businesses, the answer is not often. A few situations do call for specific credentials:</p>
+      <ul class="check-list">
+        <li><strong>Statutory audits:</strong> these must be carried out by a registered auditor. Most small companies are exempt from audit, but some businesses, lenders or investors still require one.</li>
+        <li><strong>Complex restructuring:</strong> reorganisations, group structures and share-based deals often benefit from specialist qualified advice.</li>
+        <li><strong>Lender or investor requirements:</strong> some banks and funders ask for accounts or sign-off from a member of a recognised body.</li>
+        <li><strong>Regulated or specialist sectors:</strong> certain industries have their own reporting rules.</li>
+      </ul>
+      <h2>When is a qualified accountant or bookkeeper enough?</h2>
+      <p>For routine work such as bookkeeping, VAT returns, payroll, year-end accounts and Self Assessment, what matters most is competence, accountability and clear communication. A suitably qualified accountant or an AAT-qualified bookkeeper can handle this well, provided they are accountable to a professional body and carry appropriate insurance.</p>
+      <h2>Are chartered accountants worth the premium?</h2>
+      <p>Fees depend on the size and complexity of the work as much as on the title. A chartered accountant may charge more for the same task, but not always, and a lower fee does not guarantee lower quality. Compare what each quote includes rather than the letters after a name. Our guide to <a href="/blog/how-much-does-an-accountant-cost-in-hull/">how much an accountant costs in Hull</a> explains what to ask.</p>
+      <h2>How to check your accountant</h2>
+      <ul class="check-list">
+        <li>Ask which professional body they belong to and their membership details.</li>
+        <li>Look them up in the body's public directory, where one exists.</li>
+        <li>Ask whether they hold professional indemnity insurance.</li>
+        <li>Check that they are registered for anti-money-laundering supervision, which the law requires of accountancy firms.</li>
+        <li>Ask who will actually handle your work day to day.</li>
+      </ul>
+      <p>You can see who you would be dealing with and how we work on our <a href="/about/">About page</a>, and we are always happy to answer questions about qualifications before you commit.</p>
+    `
+  },
+  {
+    slug: "how-long-to-keep-business-records",
+    title: "How long do you need to keep business and tax records? (UK guide)",
+    seoTitle: "How Long to Keep Business and Tax Records",
+    date: "2026-10-19",
+    modified: "2026-10-19",
+    category: "Record keeping",
+    summary: "The retention periods HMRC and Companies House expect for Self Assessment, company, VAT and payroll records, and what happens if records are lost.",
+    image: "/assets/jt-client-support.jpeg",
+    hideHero: true,
+    fact: { title: "Quick answer", text: "Sole traders keep records for at least 5 years after the 31 January filing deadline. Limited companies keep accounting records for at least 6 years from the end of the financial year they relate to." },
+    sidebar: { title: "Records piling up?", text: "JT Accountancy can move your records to cloud bookkeeping with a clear retention routine and secure backups.", button: "Ask about record keeping" },
+    sources: {
+      text: "Retention periods are taken from current GOV.UK guidance for self-employed records, limited company records, PAYE and VAT. Circumstances such as late returns or an HMRC compliance check can extend them, so check the guidance or ask us before destroying anything.",
+      links: [
+        { label: "GOV.UK: how long to keep self-employed records", href: "https://www.gov.uk/self-employed-records/how-long-to-keep-your-records" },
+        { label: "GOV.UK: company and accounting records", href: "https://www.gov.uk/running-a-limited-company/company-and-accounting-records" },
+        { label: "GOV.UK: PAYE record keeping", href: "https://www.gov.uk/paye-for-employers/keeping-records" },
+        { label: "HMRC: VAT record keeping (Notice 700/21)", href: "https://www.gov.uk/guidance/record-keeping-for-vat-notice-70021" }
+      ]
+    },
+    body: `
+      <p><strong>Whether you are a self-employed sole trader or run a limited company, keeping accurate financial records is a legal requirement under HMRC and Companies House rules.</strong> Destroying documents too early can leave you exposed during a compliance check or a formal tax enquiry, even when the original return was completely correct.</p>
+      <p>The period you need to keep records for depends on your business structure, the tax involved and sometimes on how the return was filed.</p>
+      <h2>1. The statutory retention deadlines</h2>
+      <h3>Sole traders and self-employed people</h3>
+      <ul class="feature-list">
+        <li><strong>The rule:</strong> keep your business records for <strong>at least 5 years after the 31 January submission deadline</strong> for the relevant tax year.</li>
+        <li><strong>Example:</strong> for the 2024 to 2025 tax year, which was filed by 31 January 2026, keep the supporting documents until at least <strong>31 January 2031</strong>.</li>
+        <li><strong>Very late returns:</strong> if you send a return more than 4 years after the deadline, keep the records for 15 months after you send it.</li>
+      </ul>
+      <h3>Limited companies</h3>
+      <ul class="feature-list">
+        <li><strong>The rule:</strong> keep accounting records for <strong>at least 6 years from the end of the company financial year</strong> they relate to.</li>
+        <li><strong>Longer in some cases:</strong> keep them longer where a transaction covers more than one accounting period, where the company bought something expected to last more than 6 years (such as equipment or machinery), where a Company Tax Return was filed late, or where HMRC has started a compliance check.</li>
+      </ul>
+      <h2>2. Retention periods by record type</h2>
+      <div class="table-wrap">
+        <table>
+          <caption class="visually-hidden">Minimum record retention periods by record type</caption>
+          <thead>
+            <tr>
+              <th scope="col">Record type</th>
+              <th scope="col">Minimum retention period</th>
+              <th scope="col">Set by</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-label="Record type"><strong>Self Assessment records</strong></td>
+              <td data-label="Retention">5 years after the 31 January filing deadline</td>
+              <td data-label="Set by">HMRC</td>
+            </tr>
+            <tr>
+              <td data-label="Record type"><strong>Company accounts and Corporation Tax</strong></td>
+              <td data-label="Retention">6 years from the end of the financial year</td>
+              <td data-label="Set by">HMRC and Companies House</td>
+            </tr>
+            <tr>
+              <td data-label="Record type"><strong>VAT invoices and records</strong></td>
+              <td data-label="Retention">6 years</td>
+              <td data-label="Set by">HMRC VAT regulations</td>
+            </tr>
+            <tr>
+              <td data-label="Record type"><strong>Employer PAYE and payroll</strong></td>
+              <td data-label="Retention">3 years from the end of the tax year</td>
+              <td data-label="Set by">HMRC PAYE guidance</td>
+            </tr>
+            <tr>
+              <td data-label="Record type"><strong>Capital gains and asset receipts</strong></td>
+              <td data-label="Retention">Follows the Self Assessment or company rule</td>
+              <td data-label="Set by">HMRC</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <h2>3. Which documents to keep</h2>
+      <p>HMRC needs clear proof of all money coming into and going out of the business. In practice that means keeping:</p>
+      <ul class="feature-list">
+        <li><strong>Income records:</strong> till rolls, sales invoices, paying-in slips, credit notes and contracts.</li>
+        <li><strong>Expense records:</strong> supplier invoices, receipts, petty cash vouchers and mileage logs.</li>
+        <li><strong>Banking documents:</strong> bank statements, card slips and loan or finance agreements.</li>
+        <li><strong>Payroll records:</strong> payslips, P60s, P45s, statutory pay records and pension contributions.</li>
+        <li><strong>VAT records:</strong> the VAT account, sales and purchase registers and import or export paperwork.</li>
+      </ul>
+      <h2>4. Digital records and Making Tax Digital</h2>
+      <p>Under <a href="/blog/making-tax-digital-income-tax/">Making Tax Digital</a>, qualifying businesses must keep digital records in compatible software. Paper in a shoebox will not meet the requirement.</p>
+      <ul class="feature-list">
+        <li><strong>Digital copies are accepted:</strong> HMRC generally accepts clear, complete digital scans or photographs of receipts, invoices and statements.</li>
+        <li><strong>Originals can usually go:</strong> once an accurate digital copy is safely backed up, most paper originals can be destroyed, provided the digital copy stays readable and accessible for the full retention period.</li>
+        <li><strong>Keep the originals where the law requires it:</strong> some documents, such as certain certificates and legal deeds or contracts, are safer kept in their original form.</li>
+      </ul>
+      <h2>5. What if records are lost, stolen or destroyed?</h2>
+      <p>If records are lost to fire, flood, theft or a computer failure, tell HMRC as soon as possible rather than waiting for them to ask:</p>
+      <ul class="check-list">
+        <li><strong>Reconstruct what you can:</strong> ask suppliers, customers and your bank for duplicate invoices, statements and transaction histories.</li>
+        <li><strong>Use estimated or provisional figures:</strong> if the records cannot be recovered, provide your best estimates.</li>
+        <li><strong>Say so on the return:</strong> tell HMRC when you file, and explain why the exact records were unavailable. Provisional figures need to be replaced with actual figures once they are available.</li>
+      </ul>
+      <h2>6. What inadequate records can cost</h2>
+      <p>Failing to keep adequate records, or destroying them before the deadline, is a compliance breach. HMRC can charge a penalty of up to <strong>£3,000</strong>, and directors can face disqualification where company records are not kept. HMRC may also disallow expenses you cannot support, which increases the tax bill and can attract interest.</p>
+      <h2>Modernise and protect your records</h2>
+      <p>Paper files create clutter and a real risk of loss. Moving to cloud bookkeeping gives you a searchable record and automatic backups, so nothing important lives in a single box or on one laptop.</p>
+      <ul class="feature-list">
+        <li><a href="/services/bookkeeping/">Bookkeeping and cloud record set-up</a> from JT Accountancy.</li>
+        <li><a href="/blog/self-employed-records-checklist/">The self-employed records checklist</a> for what to keep month to month.</li>
+        <li><a href="/contact/">Talk to Jordan</a> if you are unsure how long a particular document needs to be kept.</li>
+      </ul>
+    `
+  },
+  {
+    slug: "self-employment-tax-with-a-full-time-job",
+    title: "How to manage self-employment tax when you have a full-time job (UK guide)",
+    seoTitle: "Self-Employment Tax With a Full-Time Job",
+    date: "2026-10-19",
+    modified: "2026-10-19",
+    category: "Self Assessment",
+    summary: "How PAYE and Self Assessment interact when you run a side business, from tax bands and National Insurance to student loans and HMRC deadlines.",
+    image: "/assets/jt-branded-office.jpeg",
+    hideHero: true,
+    fact: { title: "Quick answer", text: "You can be employed and self-employed at the same time. Once gross self-employment income passes £1,000, you must register and file a Self Assessment return." },
+    sidebar: { title: "Running a side business?", text: "JT Accountancy can register you as a sole trader, check how PAYE and Self Assessment interact and file your return.", button: "Ask about side-hustle tax" },
+    sources: {
+      text: "Figures and deadlines are based on GOV.UK guidance for the 2026 to 2027 tax year. Rates, thresholds and allowances change, so check the current guidance or ask us about your own position.",
+      links: [
+        { label: "GOV.UK: register for Self Assessment", href: "https://www.gov.uk/register-for-self-assessment" },
+        { label: "GOV.UK: self-employed National Insurance rates", href: "https://www.gov.uk/self-employed-national-insurance-rates" },
+        { label: "GOV.UK: trading allowance", href: "https://www.gov.uk/guidance/tax-free-allowances-on-property-and-trading-income" },
+        { label: "GOV.UK: payments on account", href: "https://www.gov.uk/understand-self-assessment-bill/payments-on-account" }
+      ]
+    },
+    body: `
+      <p><strong>Running a side business, freelancing or consulting alongside a full-time PAYE job is a popular route to boost income and build a venture.</strong> Combining employment with self-employment creates two income streams, and they are taxed in different ways. The PAYE job is handled through your payslip, while the self-employed side is reported and taxed through Self Assessment.</p>
+      <p>These figures are for the 2026 to 2027 tax year. Rates and thresholds change, so check the current position before relying on any number here.</p>
+      <h2>1. Can you legally be employed and self-employed at the same time?</h2>
+      <p><strong>Yes.</strong> In the UK, it is entirely legal to operate as a sole trader or run a side hustle while maintaining a full-time or part-time job under Pay As You Earn (PAYE).</p>
+      <ul class="feature-list">
+        <li><strong>Check your contract:</strong> look for non-compete clauses, conflicts of interest or secondary employment restrictions before taking on clients.</li>
+        <li><strong>The trading allowance (£1,000):</strong> if your total gross self-employment income (sales before deducting expenses) is <strong>£1,000 or less</strong> in a tax year, it falls under the trading allowance. You do not owe tax and do not need to notify HMRC. Once total self-employed revenue exceeds £1,000, you must register for Self Assessment.</li>
+      </ul>
+      <h2>2. How PAYE tax codes and Self Assessment interact</h2>
+      <p>Your full-time employer deducts Income Tax and Class 1 National Insurance directly from your payslip. Your self-employed income is calculated and taxed separately through an annual <a href="/services/personal-tax-returns/">Self Assessment tax return</a>.</p>
+      <ul class="feature-list">
+        <li><strong>Tax-free Personal Allowance (£12,570):</strong> your standard tax-free allowance is usually applied to your main PAYE salary.</li>
+        <li><strong>Combined income calculation:</strong> HMRC views your personal earnings as a single total. Your self-employed profit is stacked <em>on top</em> of your gross employment salary to determine your tax rate.</li>
+        <li><strong>Tax code adjustments:</strong> if your self-employment tax bill is under £3,000, HMRC can collect it by adjusting your PAYE tax code for the following year, spreading the payments across your monthly payslips instead of requiring a single lump sum.</li>
+      </ul>
+      <h2>3. Calculating your combined tax bracket</h2>
+      <p>Because your Personal Allowance is usually used up by your main job, <strong>your self-employment profits are taxed starting from the highest tax band reached by your salary</strong>.</p>
+      <div class="table-wrap">
+        <table>
+          <caption class="visually-hidden">Income Tax bands for combined PAYE and self-employed income</caption>
+          <thead>
+            <tr>
+              <th scope="col">Total income band (PAYE + net profit)</th>
+              <th scope="col">UK Income Tax rate</th>
+              <th scope="col">How self-employed profit is taxed</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-label="Total income band"><strong>Up to £12,570</strong></td>
+              <td data-label="Income Tax rate">Personal Allowance (0%)</td>
+              <td data-label="How profit is taxed">Covered by the main salary if you work full time.</td>
+            </tr>
+            <tr>
+              <td data-label="Total income band"><strong>£12,571 to £50,270</strong></td>
+              <td data-label="Income Tax rate">Basic rate (20%)</td>
+              <td data-label="How profit is taxed">Taxed at <strong>20%</strong> if total income stays within the band.</td>
+            </tr>
+            <tr>
+              <td data-label="Total income band"><strong>£50,271 to £125,140</strong></td>
+              <td data-label="Income Tax rate">Higher rate (40%)</td>
+              <td data-label="How profit is taxed">Taxed at <strong>40%</strong> on any profit pushing past £50,270.</td>
+            </tr>
+            <tr>
+              <td data-label="Total income band"><strong>Over £125,140</strong></td>
+              <td data-label="Income Tax rate">Additional rate (45%)</td>
+              <td data-label="How profit is taxed">Taxed at <strong>45%</strong>.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="info-card">
+        <h3>Example</h3>
+        <p>If your PAYE job pays £45,000 a year and your side business generates £10,000 in net profit, your combined income is £55,000. The first £5,270 of profit is taxed at <strong>20%</strong> (up to £50,270), and the remaining £4,730 crosses into the <strong>40%</strong> higher rate band.</p>
+      </div>
+      <h2>4. National Insurance: PAYE versus self-employed</h2>
+      <p>When you are both employed and self-employed, National Insurance is paid through two distinct channels:</p>
+      <ul class="feature-list">
+        <li><strong>Class 1 NICs (PAYE):</strong> deducted automatically from your salary.</li>
+        <li><strong>Class 4 NICs (self-employed):</strong> calculated through Self Assessment based purely on your net trading profit: <strong>0%</strong> up to £12,570, <strong>6%</strong> between £12,570 and £50,270, then <strong>2%</strong> above £50,270.</li>
+        <li><strong>Class 2 NICs:</strong> no longer mandatory. If profits are below the Small Profits Threshold (£7,105 for 2026 to 2027), you can pay voluntary Class 2 contributions at £3.65 a week to protect state pension rights. Employees earning over the threshold in their main job already receive National Insurance credits through Class 1.</li>
+      </ul>
+      <h2>5. Allowable business expenses to deduct</h2>
+      <p>To reduce your taxable net profit, you can deduct costs incurred <strong>wholly and exclusively</strong> for your business:</p>
+      <ul class="feature-list">
+        <li><strong>Working from home:</strong> claim actual apportioned utility costs, or use HMRC's simplified flat-rate expense (£10 to £26 a month based on hours worked).</li>
+        <li><strong>Travel and vehicles:</strong> claim standard mileage rates (45p per mile for the first 10,000 miles) for client visits or business trips, excluding commuting to your main PAYE job.</li>
+        <li><strong>Equipment and tools:</strong> laptops, phones, software subscriptions, tools and office consumables.</li>
+        <li><strong>Professional costs:</strong> marketing, website hosting, accountancy fees and professional indemnity insurance.</li>
+      </ul>
+      <p><strong>Note:</strong> you must choose between deducting actual expenses or simplified flat rates, or taking the £1,000 trading allowance. You cannot use both.</p>
+      <h2>6. Student Loan repayments across dual incomes</h2>
+      <p>If you have an active Student Loan (Plan 1, Plan 2, Plan 5 or Postgraduate), repayments are calculated against your <strong>combined earned income</strong> above the plan's threshold:</p>
+      <ul class="feature-list">
+        <li>Your employer deducts student loan payments from your PAYE wage based on salary alone.</li>
+        <li>When you complete Self Assessment, HMRC recalculates the repayment based on total earnings (salary plus side-business profit).</li>
+        <li>Any additional student loan balance owed on your self-employed profits is added to your final 31 January Self Assessment bill.</li>
+      </ul>
+      <h2>7. HMRC registration deadlines and Self Assessment setup</h2>
+      <p>If your self-employed gross income exceeds £1,000 in a tax year, follow these steps to stay compliant:</p>
+      <ul class="feature-list">
+        <li><strong>Registration deadline:</strong> register as a sole trader with HMRC by <strong>5 October</strong> following the end of the tax year in which you started trading.</li>
+        <li><strong>Obtain your UTR:</strong> HMRC issues a 10-digit Unique Taxpayer Reference, which you need to access your Government Gateway account.</li>
+        <li><strong>Filing and payment deadlines:</strong> 31 October for paper returns, and 31 January for online returns and payment of the tax bill.</li>
+        <li><strong>Payments on account:</strong> if your tax bill exceeds £1,000, HMRC requires advance payments towards the next year's bill (50% by 31 January and 50% by 31 July).</li>
+      </ul>
+      <h2>Need help structuring your side-hustle finances?</h2>
+      <p>Managing multiple income streams, software subscriptions and tax thresholds does not have to be overwhelming. Getting the structure right early avoids surprises in January.</p>
+      <ul class="feature-list">
+        <li><a href="/services/personal-tax-returns/">Self Assessment and personal tax returns</a> for the annual filing and payment process.</li>
+        <li><a href="/services/tax-planning/">Tax planning</a> if you are weighing up a sole trader setup against a limited company.</li>
+        <li><a href="/contact/">Book a 15-minute side-hustle tax review</a> with JT Accountancy to talk through your own figures.</li>
+      </ul>
+    `
+  },
+  {
+    slug: "self-assessment-deadlines-and-penalties",
+    title: "Self Assessment deadlines and penalties: what to diarise",
+    seoTitle: "Self Assessment Deadlines and Penalties",
+    date: "2026-10-09",
+    modified: "2026-10-09",
+    category: "Self Assessment",
+    summary: "The key Self Assessment dates for the 2025 to 2026 tax year, how payments on account work and what late filing or payment can cost.",
+    image: "/assets/jt-company-tax.jpeg",
+    fact: { title: "Diarise early", text: "Most Self Assessment problems start with a missed date, not a complicated tax position." },
+    sidebar: { title: "Behind with your return?", text: "JT Accountancy can prepare and file your Self Assessment return and keep your deadlines in view.", button: "Get help with your return" },
+    sources: {
+      text: "Dates and penalty rules are taken from GOV.UK guidance for the 2025 to 2026 tax year. Penalties depend on your circumstances, so check the current guidance or ask us about your own position.",
+      links: [
+        { label: "GOV.UK: Self Assessment deadlines", href: "https://www.gov.uk/self-assessment-tax-returns/deadlines" },
+        { label: "GOV.UK: Self Assessment penalties", href: "https://www.gov.uk/self-assessment-tax-returns/penalties" },
+        { label: "GOV.UK: payments on account", href: "https://www.gov.uk/understand-self-assessment-bill/payments-on-account" }
+      ]
+    },
+    body: `
+      <p><strong>For the 2025 to 2026 tax year, an online Self Assessment return and any tax due are both normally due by 31 January 2027.</strong> Several other dates matter earlier, and missing them can cost money even when no tax is owed.</p>
+      <h2>The dates to put in the diary</h2>
+      <ul class="feature-list">
+        <li><strong>5 October 2026:</strong> the usual deadline to register for Self Assessment if you needed to file for 2025 to 2026 and have not before.</li>
+        <li><strong>31 October 2026:</strong> deadline for a paper return.</li>
+        <li><strong>31 January 2027:</strong> deadline for filing the online return and paying any balance for 2025 to 2026, plus the first payment on account for 2026 to 2027 if one applies.</li>
+        <li><strong>31 July 2027:</strong> second payment on account for 2026 to 2027, if one applies.</li>
+      </ul>
+      <h2>Payments on account</h2>
+      <p>If your Self Assessment bill is above a certain level, HMRC normally asks you to pay in advance towards next year's bill. These are two instalments, each usually half of the previous year's bill, due on 31 January and 31 July. The first January payment can come on top of the balance for the year just ended, which surprises many people. Setting money aside each month makes it far easier to manage.</p>
+      <h2>What late filing can cost</h2>
+      <p>A late return normally attracts an automatic fixed penalty, even if you owe no tax. The penalties can then grow the longer the return is outstanding, with further charges after three, six and twelve months. The exact amounts are set out on GOV.UK.</p>
+      <h2>What late payment can cost</h2>
+      <p>Tax paid late also attracts interest, and further penalties can apply the longer a balance stays unpaid. If you cannot pay in full, speak to HMRC or your accountant early, because a payment plan is easier to arrange before a deadline has passed.</p>
+      <h2>A simple way to stay ahead</h2>
+      <ul class="check-list">
+        <li>Keep income and expense records up to date through the year.</li>
+        <li>Ask for figures well before the January deadline, not in the final week.</li>
+        <li>Put the four key dates in your calendar with a reminder a month earlier.</li>
+        <li>Set aside a share of income each month for your tax bill.</li>
+      </ul>
+      <p>If you are already late, filing sooner is nearly always better than waiting, because penalties build over time.</p>
+    `
+  },
+  {
+    slug: "when-do-you-need-to-register-for-vat",
+    title: "When do you need to register for VAT?",
+    seoTitle: "When Do You Need to Register for VAT?",
+    date: "2026-10-07",
+    modified: "2026-10-07",
+    category: "VAT",
+    summary: "How the VAT registration threshold works, how to keep an eye on your turnover and when voluntary registration can make sense.",
+    image: "/assets/jt.jpg",
+    fact: { title: "Watch turnover monthly", text: "The VAT threshold is based on rolling taxable turnover, not on your tax year or your profit." },
+    sidebar: { title: "Close to the VAT threshold?", text: "JT Accountancy can monitor your turnover, register you for VAT and prepare your returns.", button: "Talk about VAT" },
+    sources: {
+      text: "This guide reflects GOV.UK guidance on VAT registration. Thresholds can change, so check the current figures before relying on them.",
+      links: [
+        { label: "GOV.UK: when to register for VAT", href: "https://www.gov.uk/vat-registration/when-to-register" },
+        { label: "GOV.UK: register for VAT", href: "https://www.gov.uk/register-for-vat" }
+      ]
+    },
+    body: `
+      <p><strong>You must normally register for VAT if your taxable turnover goes over the VAT registration threshold in any rolling 12-month period.</strong> At the time of writing that threshold is £90,000, but you should always check GOV.UK for the current figure.</p>
+      <h2>Turnover, not profit</h2>
+      <p>The test uses taxable turnover, which means sales of goods and services that are subject to VAT, including zero-rated sales. It does not use profit, and it is not tied to your accounting year or tax year. That is why it needs checking regularly rather than once a year.</p>
+      <h2>The two tests</h2>
+      <ul class="feature-list">
+        <li><strong>Looking back:</strong> if your taxable turnover for the last 12 months has gone over the threshold, you generally need to register within 30 days of the end of that month.</li>
+        <li><strong>Looking forward:</strong> if you expect your turnover to go over the threshold in a single 30-day period, you need to register by the end of that 30 days.</li>
+      </ul>
+      <h2>Why late registration is costly</h2>
+      <p>If you register late, you may have to pay VAT on sales from the date you should have registered, even if you did not charge it to customers. That can come straight out of your margin, so it is worth monitoring turnover as you approach the threshold.</p>
+      <h2>Registering before you have to</h2>
+      <p>You can choose to register voluntarily. This can make sense if your customers are VAT-registered businesses that can reclaim the VAT you charge, or if you have significant VAT on your costs that you could recover. It is less attractive if you sell mainly to the public, because charging VAT may make you more expensive.</p>
+      <h2>After you register</h2>
+      <p>VAT-registered businesses must keep digital records and file returns through Making Tax Digital compatible software. Good bookkeeping from the start makes returns quicker and reduces the risk of errors.</p>
+    `
+  },
+  {
+    slug: "sole-trader-or-limited-company",
+    title: "Sole trader or limited company: which should you choose?",
+    seoTitle: "Sole Trader or Limited Company?",
+    date: "2026-10-05",
+    modified: "2026-10-05",
+    category: "Business structure",
+    summary: "A plain-English comparison of sole trader and limited company structures, covering tax, paperwork, liability and when to review the choice.",
+    image: "/assets/jt-accounts-work.jpeg",
+    fact: { title: "No single right answer", text: "The best structure depends on profit, risk, how you want to take money out and how much admin you will accept." },
+    sidebar: { title: "Not sure which suits you?", text: "JT Accountancy can compare the numbers for your situation and set up the structure you choose.", button: "Ask about structure" },
+    sources: {
+      text: "This guide is general information based on GOV.UK guidance on business structures. Tax rates and allowances change, so the right answer depends on your own figures.",
+      links: [
+        { label: "GOV.UK: set up as a sole trader", href: "https://www.gov.uk/set-up-sole-trader" },
+        { label: "GOV.UK: running a limited company", href: "https://www.gov.uk/running-a-limited-company" },
+        { label: "GOV.UK: Corporation Tax rates", href: "https://www.gov.uk/corporation-tax-rates" }
+      ]
+    },
+    body: `
+      <p><strong>A sole trader is the simplest way to start trading, while a limited company is a separate legal entity with more paperwork and different tax treatment.</strong> Neither is better in every case, and the right choice can change as the business grows.</p>
+      <h2>Being a sole trader</h2>
+      <ul class="feature-list">
+        <li>You and the business are the same legal person, so you are personally responsible for its debts.</li>
+        <li>You report profit on a Self Assessment return and pay Income Tax and National Insurance on it.</li>
+        <li>Set-up is quick and the accounts are usually simpler.</li>
+        <li>You can take money out whenever you like, because profit is taxed whether you withdraw it or not.</li>
+      </ul>
+      <h2>Being a limited company</h2>
+      <ul class="feature-list">
+        <li>The company is a separate legal entity, which can offer some protection from business debts, although lenders may ask for personal guarantees.</li>
+        <li>The company pays Corporation Tax on its profits, and you are taxed separately on salary and dividends you take out.</li>
+        <li>It must file accounts and a confirmation statement at Companies House, and keep statutory records.</li>
+        <li>Payroll and director responsibilities add administration.</li>
+      </ul>
+      <h2>Where the tax can differ</h2>
+      <p>At lower profit levels a sole trader is often simpler and can be just as tax-efficient. As profit rises, a company can offer more control over when and how you extract money, through a mix of salary and dividends. The balance shifts with tax rates and allowances, so it is worth running the figures rather than relying on a rule of thumb.</p>
+      <h2>Other things to weigh up</h2>
+      <ul class="check-list">
+        <li>How much risk the business carries and whether you will sign contracts or lease premises.</li>
+        <li>Whether customers, contractors or lenders prefer to deal with a company.</li>
+        <li>Whether you want to keep profit in the business or draw most of it out.</li>
+        <li>Your appetite for extra paperwork and filing deadlines.</li>
+      </ul>
+      <h2>Reviewing the decision</h2>
+      <p>Many people start as a sole trader and move to a limited company when profit or risk grows. It is sensible to review the position once a year, because the best structure at start-up is not always the best one three years later.</p>
+    `
+  },
+  {
+    slug: "how-much-does-an-accountant-cost-in-hull",
+    title: "How much does an accountant cost in Hull?",
+    seoTitle: "How Much Does an Accountant Cost in Hull?",
+    date: "2026-10-02",
+    modified: "2026-10-02",
+    category: "Choosing an accountant",
+    summary: "What affects accountancy fees for small businesses and sole traders in Hull, and what to ask for before you agree a price.",
+    image: "/assets/jt-team-laptop.jpeg",
+    fact: { title: "Ask for scope in writing", text: "A quote only means something if it says exactly what is included and what is not." },
+    sidebar: { title: "Want a clear quote?", text: "Call JT Accountancy for a free initial chat and a clear fee for the work you need.", button: "Ask for a quote" },
+    sources: {
+      text: "Accountancy fees are not set by any official body, so this guide explains how fees are usually worked out rather than quoting a single price.",
+      links: [
+        { label: "GOV.UK: set up as a sole trader", href: "https://www.gov.uk/set-up-sole-trader" },
+        { label: "GOV.UK: running a limited company", href: "https://www.gov.uk/running-a-limited-company" }
+      ]
+    },
+    body: `
+      <p><strong>There is no single price for an accountant in Hull, because fees depend on the type of business, the volume of work and how tidy your records are.</strong> A sole trader with a simple return will pay very differently from a limited company with employees and VAT.</p>
+      <h2>What affects the fee</h2>
+      <ul class="feature-list">
+        <li><strong>Business type:</strong> sole trader, partnership or limited company work is different.</li>
+        <li><strong>Turnover and transactions:</strong> more invoices, receipts and bank lines mean more time.</li>
+        <li><strong>Extra services:</strong> bookkeeping, payroll, VAT returns and management accounts are priced separately or bundled.</li>
+        <li><strong>Quality of records:</strong> neat, up-to-date records are cheaper to work with than a box of receipts.</li>
+        <li><strong>Frequency of contact:</strong> monthly support costs more than a single year-end job.</li>
+      </ul>
+      <h2>Fixed fee or hourly</h2>
+      <p>Many small businesses prefer a fixed monthly or annual fee because it avoids surprises and makes budgeting easier. Hourly billing can suit one-off advice, but it makes the final cost harder to predict.</p>
+      <h2>Questions to ask before you agree</h2>
+      <ul class="check-list">
+        <li>What exactly is included, such as accounts, tax return, Companies House filing and VAT?</li>
+        <li>What would count as extra work, and how is it charged?</li>
+        <li>Who will deal with me day to day, and how quickly are queries answered?</li>
+        <li>Will deadlines be tracked for me?</li>
+        <li>Is help with HMRC letters or enquiries included?</li>
+      </ul>
+      <h2>The cheapest quote is not always the best value</h2>
+      <p>A very low fee can mean limited contact or work that is rushed, and a missed deadline can cost far more in penalties than the saving. Look for a clear scope, a named person to speak to and honest answers about what is and is not included.</p>
+      <h2>Getting a quote in Hull</h2>
+      <p>JT Accountancy offers a free initial chat. Tell us what you do, roughly how many transactions you have and what you need help with, and we will explain what is involved and give you a clear price before you commit.</p>
+    `
+  },
   {
     slug: "self-employed-records-checklist",
     title: "What records should a self-employed person keep?",
@@ -266,7 +1121,7 @@ const blogPosts = [
     modified: "2026-09-13",
     category: "Record keeping",
     summary: "A practical checklist of the income, expense and supporting records self-employed people should keep for Self Assessment.",
-    image: "/assets/jt-planning-meeting.jpeg",
+    image: "/assets/jt-client-support.jpeg",
     fact: { title: "Keep the evidence", text: "Good records support the figures on your tax return and make questions from HMRC easier to answer." },
     sidebar: { title: "Records piling up?", text: "JT Accountancy can organise your bookkeeping and prepare your Self Assessment return.", button: "Ask about your records" },
     sources: {
@@ -302,11 +1157,11 @@ const blogPosts = [
     `
   },
   {
-    slug: "can-you-employ-your-children-and-claim-tax-relief",
+    slug: "employing-your-children-tax-relief",
     title: "Can you employ your children and claim tax relief?",
     date: "2026-05-13",
     modified: "2026-09-13",
-    seoTitle: "Employing Your Children: UK Tax Relief Guide",
+    seoTitle: "Employing Your Children: Tax Relief",
     category: "Tax planning",
     summary: "Yes, but the work must be genuine, the pay must be reasonable and child employment rules still apply.",
     image: "/assets/jt.jpg",
@@ -325,85 +1180,87 @@ const blogPosts = [
     slug: "holding-companies-for-tax-efficiency",
     title: "Holding companies for tax efficiency",
     date: "2026-04-29",
-    modified: "2026-09-13",
+    modified: "2026-09-25",
     seoTitle: "Holding Companies and UK Tax Efficiency",
     category: "Tax planning",
-    summary: "In the UK, using a holding company structure can be a powerful way to manage profits, protect assets, and reduce personal tax exposure.",
-    image: "/assets/jt-tax-planning.jpeg",
-    fact: { title: "Smart planning", text: "Floating dividends to a holding company tax-free helps reinvest into other ventures and protect business assets." },
+    summary: "How UK holding-company structures may support reinvestment, risk separation and future exit planning when the relevant tax conditions are met.",
+    image: "/assets/jt-jordan-desk.jpeg",
+    fact: { title: "Plan before acting", text: "The tax result depends on the companies, shareholdings, transactions and relevant anti-avoidance rules." },
     sidebar: { title: "Scaling up?", text: "If you're building multiple income streams, a holding company could be a strategy worth understanding.", button: "Discuss structures" },
     sources: {
       text: "For more information on corporate structures and share exchanges, see the official HMRC and GOV.UK guidance.",
       links: [
         { label: "GOV.UK Corporation Tax guidance", href: "https://www.gov.uk/corporation-tax" },
-        { label: "HMRC Share for share exchange info", href: "https://www.gov.uk/guidance/capitals-gains-tax-share-reorganisation-and-takeovers" }
+        { label: "HMRC share-for-share exchange guidance", href: "https://www.gov.uk/guidance/capitals-gains-tax-share-reorganisation-and-takeovers" },
+        { label: "HMRC Substantial Shareholdings Exemption guidance", href: "https://www.gov.uk/hmrc-internal-manuals/capital-gains-manual/cg53005" }
       ]
     },
     body: `
-      <p><strong>In the UK, using a holding company structure can be a powerful way to manage profits, protect assets, and reduce personal tax exposure.</strong></p>
-      <p>Instead of drawing dividends personally (and triggering higher-rate personal tax), you can <strong>‘float’ dividends up to your holding company tax-free</strong> - keeping the funds within your corporate group. From there, you can:</p>
+      <p><strong>A UK holding-company structure can sometimes help a business group reinvest profits, separate activities and plan for a future sale.</strong> The outcome depends on the structure and the detailed tax rules, so advice should be taken before money, shares or assets are moved.</p>
+      <p>Dividends paid between UK companies are often exempt from Corporation Tax, but exceptions and anti-avoidance rules can apply. Where the exemption is available, funds may remain within the corporate group rather than being paid immediately to an individual shareholder. The group could then consider how those funds are used, for example to:</p>
       <ul class="feature-list">
-        <li><strong>Reinvest into other ventures</strong> - use pre-tax (personal) funds to start or buy other businesses.</li>
-        <li><strong>Lend back to your trading company</strong> - provide working capital to your original business without personal tax leak.</li>
-        <li><strong>Build wealth under a more tax-efficient structure</strong> - such as purchasing commercial property or making other group-level investments.</li>
+        <li><strong>Reinvest in another venture</strong> through an appropriate group company.</li>
+        <li><strong>Provide group funding</strong> to a trading subsidiary on properly documented terms.</li>
+        <li><strong>Hold investments or assets separately</strong> where commercial, legal and tax advice supports doing so.</li>
       </ul>
       <h2>Asset Protection & Ring-Fencing</h2>
-      <p>One of the most significant advantages of a holding company is asset protection. By moving excess cash or high-value assets (like property or intellectual property) out of the trading company and into the holding company, you "ring-fence" them. If the trading company ever faces legal trouble or financial difficulty, the assets held in the holding company are generally protected from the trading company's creditors.</p>
+      <p>Separating assets from day-to-day trading risk can be one reason to consider a group structure. It is not an automatic guarantee of protection: existing liabilities, insolvency law, financing arrangements, transactions between connected companies and the way the group is operated all matter. Legal advice may be needed alongside tax advice.</p>
       <h2>Planning for a Future Exit</h2>
-      <p>If you eventually plan to sell your trading company, a holding company structure can be incredibly beneficial. Under the <strong>Substantial Shareholdings Exemption (SSE)</strong>, a holding company can often sell the shares in its trading subsidiary completely <strong>tax-free</strong>, provided certain conditions are met. This allows you to keep the full sale proceeds within the group to reinvest, rather than paying Capital Gains Tax personally.</p>
+      <p>The <strong>Substantial Shareholdings Exemption (SSE)</strong> may mean that a qualifying gain made by a company when it disposes of shares is not chargeable. The exemption has detailed shareholding, timing and company-status conditions, so it should not be assumed to apply to every subsidiary sale.</p>
       <p>It’s not about avoiding tax - it’s about <strong>planning smarter, staying compliant, and structuring your business for long-term growth.</strong></p>
-      <p>Even if you’re trading company is already up and running, you could still potentially <strong>transfer the shares to a holding company</strong> on the assumption you receive clearance from HMRC to execute a share for share exchange.</p>
+      <p>Even if your trading company is already operating, it may be possible to introduce a holding company through a share-for-share exchange. Professional advice and, where appropriate, advance HMRC clearance should be obtained before implementing the transaction.</p>
     `
   },
   {
-    slug: "making-tax-digital-for-sole-traders-and-landlords",
+    slug: "making-tax-digital-income-tax",
     title: "Making Tax Digital for sole traders and landlords",
     date: "2026-04-23",
-    modified: "2026-09-13",
-    seoTitle: "Making Tax Digital for Sole Traders and Landlords",
+    modified: "2026-09-25",
+    seoTitle: "Making Tax Digital for Sole Traders",
     category: "Tax compliance",
-    summary: "If you’re a sole trader or landlord with turnover of £50,000 or more, the way you file your tax return is changing from 6 April 2026.",
-    image: "/assets/jt-desk-work.jpeg",
-    fact: { title: "MTD 2026", text: "Starting April 2026, quarterly updates and digital-only filing will be mandatory for sole traders and landlords over £50k turnover." },
+    summary: "Making Tax Digital for Income Tax now applies in stages to qualifying sole traders and landlords, beginning with income over £50,000.",
+    image: "/assets/jt-accounts-work.jpeg",
+    fact: { title: "MTD is being phased in", text: "The income thresholds are over £50,000 from April 2026, £30,000 from April 2027 and £20,000 from April 2028." },
     sidebar: { title: "Unsure about MTD?", text: "Don't wait until the deadline. Speak to us about MTD-compliant software and how to prepare.", button: "Ask about MTD" },
     sources: {
       text: "Read the official HMRC rules on Making Tax Digital for Income Tax and check the list of compatible software.",
       links: [
-        { label: "GOV.UK MTD for Income Tax guidance", href: "https://www.gov.uk/guidance/using-software-to-send-income-tax-updates" },
+        { label: "GOV.UK: check when you need to use MTD", href: "https://www.gov.uk/guidance/find-out-if-and-when-you-need-to-use-making-tax-digital-for-income-tax" },
         { label: "HMRC Find software for MTD", href: "https://www.gov.uk/guidance/find-software-thats-compatible-with-making-tax-digital-for-income-tax" }
       ]
     },
     body: `
-      <p><strong>If you’re a sole trader or landlord with turnover of £50,000 or more, the way you file your tax return is changing from 6 April 2026.</strong></p>
-      <p>HMRC is bringing in <strong>Making Tax Digital (MTD)</strong> as part of their plan to modernize the tax system. This isn't just a change in how you send data; it's a change in how you must keep your records.</p>
+      <p><strong>Making Tax Digital for Income Tax began on 6 April 2026 for qualifying sole traders and landlords whose qualifying income was over £50,000.</strong></p>
+      <p>HMRC is introducing <strong>Making Tax Digital (MTD)</strong> in stages. Qualifying income is broadly gross income from self-employment and property before expenses, not profit. Eligibility and exemptions depend on the individual circumstances described in HMRC's current guidance.</p>
       <h2>The Rollout Timeline</h2>
       <ul class="feature-list">
         <li><strong>April 2026:</strong> Mandatory for those with a total business and/or property income over £50,000.</li>
         <li><strong>April 2027:</strong> Mandatory for those with a total business and/or property income over £30,000.</li>
+        <li><strong>April 2028:</strong> Mandatory for those with a total business and/or property income over £20,000.</li>
       </ul>
       <h2>What MTD Means for You</h2>
       <div class="info-grid">
         <div class="info-card">
           <h3>1. Digital Record Keeping</h3>
-          <p>You must keep digital records of all your business transactions. Paper-only records or simple spreadsheets may no longer be enough unless they can "bridge" to HMRC's systems.</p>
+          <p>You must use compatible software to create, store and correct digital records of relevant self-employment and property income and expenses.</p>
         </div>
         <div class="info-card">
           <h3>2. Quarterly Updates</h3>
-          <p>You’ll need to <strong>submit your income and expenses every 3 months</strong>. This gives you a more real-time view of your tax position.</p>
+          <p>You’ll need to send <strong>quarterly updates</strong> summarising the digital records for each qualifying business or property income source.</p>
         </div>
         <div class="info-card">
           <h3>3. Final Declaration</h3>
-          <p>At the end of the tax year you’ll still send a final declaration, confirming the full year’s figures - similar to today’s tax return, but <strong>fully digital</strong>.</p>
+          <p>You will still need to submit the required end-of-year tax return information and pay the tax due by the normal deadline.</p>
         </div>
       </div>
       <h2>How to Prepare Now</h2>
       <p>Moving to MTD doesn't have to be stressful if you start early. We recommend:</p>
       <ul class="check-list">
-        <li><strong>Review your turnover:</strong> Check if you meet the £50k or £30k thresholds based on your current tax returns.</li>
+        <li><strong>Check your qualifying income:</strong> Review the relevant tax return against the £50,000, £30,000 and £20,000 thresholds.</li>
         <li><strong>Choose MTD-compliant software:</strong> Start using cloud accounting software (like Xero or QuickBooks) now to get used to digital record keeping.</li>
         <li><strong>Separate business and personal banking:</strong> This makes digital record keeping much cleaner and faster.</li>
       </ul>
-      <p><strong>You will need to have MTD compliant software in order to prepare and submit your quarterly returns.</strong></p>
+      <p><strong>You need compatible software to maintain the required digital records and send updates to HMRC.</strong></p>
       <p>If you’re unsure how this may affect you, don’t hesitate to contact us. ✉️</p>
     `
   }
@@ -459,7 +1316,22 @@ const url = (pathName) => `${siteUrl}${pathName}`;
 const starIcons = `<i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i>`;
 const inlineLinks = (items) => items.map(([label, href]) => `<a href="${href}">${esc(label)}</a>`).join(", ");
 const initials = (name) => name.split(/\s+/).filter(Boolean).slice(0, 2).map((part) => part[0]).join("").toUpperCase();
-const serviceImageAlt = (service) => `JT Accountancy team supporting ${service.title.toLowerCase()} clients in Hull`;
+const imageAlts = {
+  "/assets/jt-company-tax.jpeg": "Accountant working at a computer in front of the JT logo wall in the Hull office",
+  "/assets/jt-phone-call.jpeg": "JT Accountancy team member taking a client call at the Hull office",
+  "/assets/jt-client-support.jpeg": "Two members of the JT Accountancy team going through figures on a laptop",
+  "/assets/jt-accounts-work.jpeg": "Accountant checking records at his desk in the JT Accountancy office",
+  "/assets/jt.jpg": "Phone showing an incoming JT Accountancy call next to a desk calculator",
+  "/assets/jt-office-director.jpeg": "Jordan Taylor in the open-plan JT Accountancy office in Hull",
+  "/assets/jordan.jpg": "Accountant in a blue suit reviewing paperwork with a client",
+  "/assets/jt-branded-office.jpeg": "Accountant typing at his desk in front of the JT logo",
+  "/assets/jt-bond-street-team.jpeg": "JT Accountancy team outside the Bond Street office in Hull",
+  "/assets/jt3.jpg": "JT Accountancy shopfront on Bond Street with two team members outside",
+  "/assets/jt-team-laptop.jpeg": "Accountant leaning in to help a colleague at a laptop",
+  "/assets/hull-jt-accountancy.jpg": "Hull Maritime Museum in the city centre",
+  "/assets/jt-jordan-desk.jpeg": "Jordan Taylor working at the JT Accountancy office in Hull"
+};
+const serviceImageAlt = (service) => imageAlts[service.image] || service.title;
 const absoluteImage = (src) => src.startsWith("http") ? src : `${siteUrl}${src}`;
 const siteImage = `${siteUrl}/assets/jt-bond-street-team.jpeg`;
 const imageDimensions = {
@@ -474,18 +1346,20 @@ const imageDimensions = {
   "/assets/jt-branded-office.jpeg": [1366, 2048],
   "/assets/jt-client-support.jpeg": [1366, 2048],
   "/assets/jt-company-tax.jpeg": [2048, 1366],
-  "/assets/jt-desk-work.jpeg": [2048, 1366],
   "/assets/jt-jordan-desk.jpeg": [1366, 2048],
-  "/assets/jt-office-admin.jpeg": [1366, 2048],
   "/assets/jt-office-director.jpeg": [1366, 2048],
   "/assets/jt-phone-call.jpeg": [1366, 2048],
-  "/assets/jt-planning-meeting.jpeg": [1366, 2048],
-  "/assets/jt-tax-planning.jpeg": [1366, 2048]
+  "/assets/jt-team-laptop.jpeg": [1366, 2048]
 };
 const imageAttrs = (src) => {
   const dimensions = imageDimensions[src];
   return dimensions ? ` width="${dimensions[0]}" height="${dimensions[1]}"` : "";
 };
+
+// Swap photo JPEGs for responsive WebP files (generated into /assets/img/).
+const photoPattern = /src="\/assets\/([a-z0-9-]+)\.(?:jpeg|jpg)"/g;
+const responsivePhotos = (html) => html.replace(photoPattern, (match, name) =>
+  `src="/assets/img/${name}-1200.webp" srcset="/assets/img/${name}-640.webp 640w, /assets/img/${name}-1200.webp 1200w" sizes="(max-width: 760px) 100vw, (max-width: 1100px) 50vw, 560px"`);
 
 function metaDescription(text) {
   const clean = String(text).replace(/\s+/g, " ").trim();
@@ -535,14 +1409,15 @@ function localBusinessSchema(location) {
     url: url(`/locations/${location.slug}/`),
     serviceType: "Accountancy and tax services",
     areaServed: {
-      "@type": "Place",
-      name: location.place
+      "@type": location.slug === "accountants-east-yorkshire" ? "AdministrativeArea" : "Place",
+      name: location.place,
+      geo: { "@type": "GeoCoordinates", latitude: locationGeo[location.slug][0], longitude: locationGeo[location.slug][1] }
     },
     provider: { "@id": `${siteUrl}/#business` }
   };
 }
 
-function layout({ title, description, pathName, body, schema = [], socialImage = siteImage, socialType = "website" }) {
+function renderLayout({ title, description, pathName, body, schema = [], socialImage = siteImage, socialType = "website", pageType = "WebPage" }) {
   const current = pathName.split("/")[1];
   const pageDescription = metaDescription(description);
   const schemas = {
@@ -552,13 +1427,15 @@ function layout({ title, description, pathName, body, schema = [], socialImage =
       "@type": ["LocalBusiness", "AccountingService"],
       "@id": `${siteUrl}/#business`,
       name: "JT Accountancy",
+      legalName: "JT Accountancy Services Limited",
       url: siteUrl,
       telephone: phone,
       email,
       image: `${siteUrl}/assets/logo.webp`,
       logo: `${siteUrl}/assets/logo.webp`,
       hasMap: googleBusinessProfileUrl,
-      sameAs: [googleBusinessProfileUrl],
+      identifier: companyNumber,
+      sameAs: [googleBusinessProfileUrl, companiesHouseUrl],
       address: {
         "@type": "PostalAddress",
         streetAddress: "66 Bond Street",
@@ -569,7 +1446,27 @@ function layout({ title, description, pathName, body, schema = [], socialImage =
       areaServed: ["Hull", "Kirk Ella", "Beverley", "Cottingham", "Hessle", "Anlaby", "Willerby", "Kingswood", "East Yorkshire"],
       founder: { "@id": jordan["@id"] },
       priceRange: "GBP",
-      openingHoursSpecification
+      aggregateRating: {
+        "@type": "AggregateRating",
+        ratingValue: googleRating.value,
+        bestRating: "5",
+        worstRating: "1",
+        reviewCount: googleRating.count
+      },
+      openingHoursSpecification,
+      knowsAbout: ["Limited company accounts", "Sole trader accounts", "Self Assessment", "Corporation Tax", "VAT returns", "Payroll", "Bookkeeping", "Making Tax Digital"],
+      hasOfferCatalog: {
+        "@type": "OfferCatalog",
+        name: "Accountancy services",
+        itemListElement: services.map((service) => ({
+          "@type": "Offer",
+          itemOffered: {
+            "@type": "Service",
+            name: service.title,
+            url: url(`/services/${service.slug}/`)
+          }
+        }))
+      }
     },
     {
       "@type": "WebSite",
@@ -579,6 +1476,16 @@ function layout({ title, description, pathName, body, schema = [], socialImage =
       publisher: { "@id": `${siteUrl}/#business` }
     },
     jordan,
+    {
+      "@type": pageType,
+      "@id": `${url(pathName)}#webpage`,
+      url: url(pathName),
+      name: title,
+      description: pageDescription,
+      inLanguage: "en-GB",
+      isPartOf: { "@id": `${siteUrl}/#website` },
+      about: { "@id": `${siteUrl}/#business` }
+    },
     ...schema
     ]
   };
@@ -605,6 +1512,8 @@ function layout({ title, description, pathName, body, schema = [], socialImage =
   <meta name="twitter:title" content="${esc(title)}">
   <meta name="twitter:description" content="${esc(pageDescription)}">
   <meta name="twitter:image" content="${absoluteImage(socialImage)}">
+  <link rel="preload" href="/assets/fonts/newsreader-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/icons.css">
   <link rel="stylesheet" href="/assets/styles.css">
   <script type="application/ld+json">${JSON.stringify(schemas)}</script>
@@ -654,6 +1563,7 @@ function layout({ title, description, pathName, body, schema = [], socialImage =
           <a href="mailto:${email}"><i class="fa-solid fa-envelope" aria-hidden="true"></i> ${email}</a>
           <p><i class="fa-solid fa-location-dot" aria-hidden="true"></i> ${address}</p>
           <p><i class="fa-regular fa-clock" aria-hidden="true"></i> Mon-Fri: 8:30 AM - 5:00 PM</p>
+          <p class="footer-company">JT Accountancy Services Limited · Company no. <a href="${companiesHouseUrl}" target="_blank" rel="noopener">${companyNumber}</a></p>
         </div>
       </div>
       <div class="footer-bottom">
@@ -662,10 +1572,24 @@ function layout({ title, description, pathName, body, schema = [], socialImage =
       </div>
     </div>
   </footer>
+  <div class="mobile-actions" aria-label="Quick contact">
+    <a class="mobile-call" href="tel:${phone.replaceAll(" ", "")}"><i class="fa-solid fa-phone" aria-hidden="true"></i> Call us</a>
+    <a class="mobile-book" href="/contact/"><i class="fa-regular fa-calendar-check" aria-hidden="true"></i> Book a chat</a>
+  </div>
   <script src="/assets/main.js" defer></script>
 </body>
 </html>`;
 }
+
+const stripButtonIcons = (html) => html
+  .replace(/(<a class="button[^"]*"[^>]*>)\s*<i class="fa-[^"]*"[^>]*><\/i>\s*/g, "$1")
+  .replace(/\s*<i class="fa-[^"]*"[^>]*><\/i>(\s*<\/a>)/g, (match, close, offset, whole) => {
+    const open = whole.lastIndexOf("<a ", offset);
+    return whole.slice(open, offset).startsWith('<a class="button') ? close : match;
+  });
+
+const layout = (options) => stripButtonIcons(responsivePhotos(renderLayout(options)))
+  .replace(/(class="blog-hero-image" src="[^"]+" srcset="[^"]+" )sizes="[^"]+"/g, '$1sizes="(max-width: 1100px) 100vw, 1100px"');
 
 function serviceCards(items = services) {
   return `<div class="grid cards-3">${items.map((service) => `
@@ -700,10 +1624,10 @@ function blogCards(limit = 3) {
   };
 
   return `<div class="grid cards-3 blog-card-grid">${blogPosts.slice(0, limit).map((post) => `
-    <article class="card service-card blog-card">
-      <div class="card-media"><img src="${esc(post.image)}" alt="${esc(post.title)}"${imageAttrs(post.image)} loading="lazy" decoding="async"></div>
+    <article class="card service-card blog-card${post.image ? "" : " blog-card--no-media"}">
+      ${post.image ? `<a class="card-media card-media-link" href="/blog/${post.slug}/" aria-label="Read ${esc(post.title)}"><img src="${esc(post.image)}" alt="${esc(imageAlts[post.image] || post.title)}"${imageAttrs(post.image)} loading="lazy" decoding="async"></a>` : ""}
       <p class="eyebrow">${esc(post.category)}</p>
-      <h3>${esc(post.title)}</h3>
+      <h3><a class="card-title-link" href="/blog/${post.slug}/">${esc(post.title)}</a></h3>
       <p class="muted blog-date">${formatDate(post.date)}</p>
       <p>${esc(post.summary)}</p>
       <a class="text-link" href="/blog/${post.slug}/">Read article <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
@@ -776,6 +1700,50 @@ function contactHero() {
   </section>`;
 }
 
+const homeFaqs = [
+    ["Do I need to be based in Hull?", "No. Many clients are local to Hull and East Yorkshire, but records can also be sent remotely if that is easier."],
+    ["Can JT Accountancy take over from my current accountant?", "Yes. Jordan can explain what is needed and contact your previous accountant for the usual professional clearance once you are ready to move."],
+    ["What should I send first?", "Start with the basics: what you need help with, your deadline if you know it, and any recent accounts, tax returns, bookkeeping records or HMRC letters."],
+    ["Do you work with both companies and sole traders?", "Yes. JT Accountancy supports limited companies, sole traders, partnerships, landlords and personal tax clients."],
+    ["Can you help if I am behind with accounts or tax?", "Yes. Get in touch as soon as you can. Jordan will look at what is outstanding and help you deal with the most urgent deadlines first."]
+];
+
+function pickReviews(offset, count = 3) {
+  return Array.from({ length: count }, (_, index) => testimonials[(offset + index) % testimonials.length]);
+}
+
+function reviewSchema(items) {
+  return items.map((item) => ({
+    "@type": "Review",
+    itemReviewed: { "@id": `${siteUrl}/#business` },
+    author: { "@type": "Person", name: item.name },
+    reviewBody: item.quote,
+    reviewRating: { "@type": "Rating", ratingValue: 5, bestRating: 5, worstRating: 1 },
+    publisher: { "@type": "Organization", name: "Google" }
+  }));
+}
+
+function reviewsBlock(items, { eyebrow = "Client feedback", heading = "What clients say." } = {}) {
+  return `<section class="section reviews-light">
+    <div class="section-inner">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">${esc(eyebrow)}</p>
+          <h2>${esc(heading)}</h2>
+        </div>
+        <a class="google-rating" href="${googleMapsUrl}" target="_blank" rel="noopener" aria-label="View JT Accountancy Google reviews">
+          <span class="google-mark" aria-hidden="true"><img src="/assets/google.png" alt=""${imageAttrs("/assets/google.png")}></span>
+          <span class="google-stars" aria-hidden="true">${starIcons}</span>
+          <span class="google-review-count">${googleRating.value} from ${googleRating.count} Google reviews</span>
+        </a>
+      </div>
+      <div class="quote-grid">
+        ${items.map((item) => `<figure class="quote"><div class="stars" aria-label="5 star review">${starIcons}</div><blockquote>${esc(item.quote)}</blockquote><figcaption><span class="review-avatar"><img src="/assets/google.png" alt="Google" width="24" height="24"></span><span><cite>${esc(item.name)}</cite><small>Google Review</small></span></figcaption></figure>`).join("")}
+      </div>
+    </div>
+  </section>`;
+}
+
 function cta() {
   return `<section class="section navy cta-section">
     <div class="section-inner">
@@ -795,13 +1763,7 @@ function cta() {
 }
 
 function faqSection() {
-  const faqs = [
-    ["Do I need to be based in Hull?", "No. Many clients are local to Hull and East Yorkshire, but records can also be sent remotely if that is easier."],
-    ["Can JT Accountancy take over from my current accountant?", "Yes. Jordan can explain what is needed and contact your previous accountant for the usual professional clearance once you are ready to move."],
-    ["What should I send first?", "Start with the basics: what you need help with, your deadline if you know it, and any recent accounts, tax returns, bookkeeping records or HMRC letters."],
-    ["Do you work with both companies and sole traders?", "Yes. JT Accountancy supports limited companies, sole traders, partnerships, landlords and personal tax clients."],
-    ["Can you help if I am behind with accounts or tax?", "Yes. Get in touch as soon as you can. Jordan will look at what is outstanding and help you deal with the most urgent deadlines first."]
-  ];
+  const faqs = homeFaqs;
 
   return `<section class="section faq-section">
     <div class="section-inner faq-wrap">
@@ -853,6 +1815,17 @@ function serviceNextSteps(service) {
       ${related.slice(0, 3).map(([label, href]) => `<a href="${href}">${esc(label)} <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>`).join("")}
       <a href="/contact/">Ask about ${esc(service.title)} <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
     </div>
+  </div>`;
+}
+
+function serviceGuides(service) {
+  const guides = serviceRelatedGuides[service.slug];
+  if (!guides?.length) return "";
+  return `
+          <div class="card source-note">
+    <h2>Related guides</h2>
+    <p>Practical background reading related to ${esc(service.title.toLowerCase())}.</p>
+    ${guides.map(([label, href]) => `<a class="text-link" href="${href}">${esc(label)} <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>`).join("")}
   </div>`;
 }
 
@@ -916,7 +1889,7 @@ function serviceFaqs(service) {
   ];
 }
 
-function localServiceLinks(place) {
+function localServiceLinks(place, areaSlug) {
   const localLinks = [
     ["Limited company accounts", "limited-company-accounts"],
     ["Sole trader accounts", "sole-trader-accounts"],
@@ -927,14 +1900,25 @@ function localServiceLinks(place) {
   ];
 
   return `<div class="local-links" aria-label="Local service links">
-    ${localLinks.map(([label, slug]) => `<a href="/services/${slug}/"><span>${esc(label)}</span><strong>${esc(label)} in ${esc(place)}</strong></a>`).join("")}
+    ${localLinks.map(([label, slug]) => `<a href="${areaServiceUrl(areaSlug, slug) || `/services/${slug}/`}"><span>${esc(label)}</span><strong>${esc(label)} in ${esc(place)}</strong></a>`).join("")}
   </div>`;
 }
+
+const areaServicePairs = pageAreas.flatMap((areaSlug) => pageServices.map((entry) => {
+  const area = locations.find((item) => item.slug === areaSlug);
+  const service = services.find((item) => item.slug === entry.slug);
+  const copy = { ...pairCopy[`${areaSlug}|${entry.slug}`], ...pairExtras[`${areaSlug}|${entry.slug}`] };
+  if (!area || !service || !copy.summary || !copy.suits) throw new Error(`Missing area/service data for ${areaSlug}|${entry.slug}`);
+  return { area, service, copy, path: `/locations/${area.slug}/${entry.path}/` };
+}));
+
+const areaServiceUrl = (areaSlug, serviceSlug) => areaServicePairs.find((pair) => pair.area.slug === areaSlug && pair.service.slug === serviceSlug)?.path;
 
 const home = layout({
   title: "JT Accountancy | Accountant in Hull for Small Businesses",
   description: "JT Accountancy in Hull provides accounts, bookkeeping, payroll, VAT and tax return support for small businesses, sole traders and individuals.",
   pathName: "/",
+  schema: [faqSchema(homeFaqs), ...reviewSchema(testimonials.slice(0, 6))],
   body: `<section class="hero">
     <div class="hero-inner">
       <div>
@@ -947,9 +1931,8 @@ const home = layout({
         </div>
         <a class="hero-rating" href="${googleMapsUrl}" target="_blank" rel="noopener" aria-label="View JT Accountancy Google reviews">
           <span class="google-mark" aria-hidden="true"><img src="/assets/google.png" alt=""${imageAttrs("/assets/google.png")}></span>
-          <strong>5.0</strong>
           <span class="google-stars" aria-hidden="true">${starIcons}</span>
-          <span>66 Google reviews</span>
+          <span>${googleRating.value} from ${googleRating.count} Google reviews</span>
         </a>
       </div>
     </div>
@@ -996,9 +1979,8 @@ const home = layout({
         </div>
         <a class="google-rating" href="${googleMapsUrl}" target="_blank" rel="noopener" aria-label="View JT Accountancy Google reviews">
           <span class="google-mark" aria-hidden="true"><img src="/assets/google.png" alt=""${imageAttrs("/assets/google.png")}></span>
-          <span class="google-score">5.0</span>
           <span class="google-stars" aria-hidden="true">${starIcons}</span>
-          <span class="google-review-count">66 Google reviews</span>
+          <span class="google-review-count">${googleRating.value} from ${googleRating.count} Google reviews</span>
         </a>
       </div>
       <div class="quote-grid">
@@ -1032,6 +2014,8 @@ const about = layout({
   title: "About JT Accountancy | Jordan Taylor, Accountant in Hull",
   description: "Learn about JT Accountancy in Hull, run by Jordan Taylor and supporting small businesses, sole traders and personal tax clients.",
   pathName: "/about/",
+  pageType: "AboutPage",
+  schema: [breadcrumbSchema([{ label: "About", href: "/about/" }])],
   body: `${pageHero({
     eyebrow: "About",
     title: "A local accountant you can actually speak to.",
@@ -1045,7 +2029,7 @@ const about = layout({
         <h2>Clear accounts, plain English replies and no deadline drama.</h2>
         <p>JT Accountancy was founded in June 2022 by Jordan Taylor, a local certified accountant with over a decade of experience in practice. The firm has grown into a team of 8, working with clients who want accurate accounts, straightforward tax advice and someone sensible to call when questions come up.</p>
         <p>The approach is simple: understand what you need, explain the next step, then keep the work moving. No mystery, no unnecessary jargon, and no leaving everything until the last minute.</p>
-        <p><strong>Professional background:</strong> Jordan is a certified accountant with more than a decade of accountancy-practice experience. Tax guidance on this site is reviewed against official HMRC and GOV.UK information before publication.</p>
+        <p><strong>Professional background:</strong> Jordan is a certified accountant with more than a decade of accountancy-practice experience. Tax guidance on this site is reviewed against official HMRC and GOV.UK information before publication. View <a href="${jordanLinkedInUrl}" target="_blank" rel="noopener">Jordan's professional profile</a> or verify <a href="${companiesHouseUrl}" target="_blank" rel="noopener">JT Accountancy Services Limited at Companies House</a>.</p>
         <div class="about-points">
           <div><strong>Direct</strong><span>Speak to Jordan and the team, not a faceless helpdesk.</span></div>
           <div><strong>Practical</strong><span>Advice is based around what needs doing now and what can wait.</span></div>
@@ -1097,6 +2081,15 @@ const servicesIndex = layout({
   title: "Accountancy Services in Hull | JT Accountancy",
   description: "Explore JT Accountancy services in Hull including company accounts, sole trader accounts, bookkeeping, VAT, payroll and tax planning.",
   pathName: "/services/",
+  pageType: "CollectionPage",
+  schema: [
+    {
+      "@type": "ItemList",
+      name: "JT Accountancy services",
+      itemListElement: services.map((service, index) => ({ "@type": "ListItem", position: index + 1, name: service.title, url: url(`/services/${service.slug}/`) }))
+    },
+    breadcrumbSchema([{ label: "Services", href: "/services/" }])
+  ],
   body: `${pageHero({
     eyebrow: "Services",
     title: "Accounts, tax and payroll support without the fuss.",
@@ -1127,6 +2120,18 @@ const locationsIndex = layout({
   title: "Accountants in Hull and East Yorkshire | JT Accountancy",
   description: "JT Accountancy supports clients in Hull, Kirk Ella, Beverley, Cottingham, Hessle and East Yorkshire with accounting and tax services.",
   pathName: "/locations/",
+  pageType: "CollectionPage",
+  schema: [
+    {
+      "@type": "ItemList",
+      name: "Areas served by JT Accountancy",
+      itemListElement: [
+        ...locations.map((location) => ({ name: location.title, url: url(`/locations/${location.slug}/`) })),
+        ...areaServicePairs.map((pair) => ({ name: `${pair.service.title} in ${pair.area.place}`, url: url(pair.path) }))
+      ].map((item, index) => ({ "@type": "ListItem", position: index + 1, ...item }))
+    },
+    breadcrumbSchema([{ label: "Locations", href: "/locations/" }])
+  ],
   body: `${pageHero({
     eyebrow: "Locations",
     title: "Accountants across Hull and East Yorkshire.",
@@ -1138,6 +2143,25 @@ const locationsIndex = layout({
       ${locationCards()}
     </div>
   </section>
+  <section class="section alt">
+    <div class="section-inner">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Services by area</p>
+          <h2>Local pages for the work you need.</h2>
+        </div>
+        <p>Pick your area to see how each service works for clients there, from accounts and tax returns to bookkeeping, VAT and payroll.</p>
+      </div>
+      <div class="grid area-service-grid">
+        ${pageAreas.map((areaSlug) => { const area = locations.find((item) => item.slug === areaSlug); return `<div class="card area-service-card">
+          <h3><a class="card-title-link" href="/locations/${area.slug}/">${esc(area.place)}</a></h3>
+          <nav class="mini-nav" aria-label="Services in ${esc(area.place)}">
+            ${areaServicePairs.filter((pair) => pair.area.slug === area.slug).map((pair) => `<a href="${pair.path}">${esc(pair.service.title)}</a>`).join("")}
+          </nav>
+        </div>`; }).join("")}
+      </div>
+    </div>
+  </section>
   ${cta()}`
 });
 
@@ -1145,6 +2169,8 @@ const blogIndex = layout({
   title: "Accountancy Blog | JT Accountancy Hull",
   description: "Read practical accountancy, tax, payroll and bookkeeping articles from JT Accountancy for small businesses and individuals in Hull.",
   pathName: "/blog/",
+  pageType: "CollectionPage",
+  schema: [breadcrumbSchema([{ label: "Blog", href: "/blog/" }])],
   body: `${pageHero({
     eyebrow: "Blog",
     title: "Useful notes on tax, accounts and business admin.",
@@ -1170,6 +2196,8 @@ const contact = layout({
   title: "Contact JT Accountancy | Accountant in Hull",
   description: "Contact JT Accountancy in Hull to discuss accounts, tax returns, VAT, payroll, bookkeeping or practical support for your business.",
   pathName: "/contact/",
+  pageType: "ContactPage",
+  schema: [breadcrumbSchema([{ label: "Contact", href: "/contact/" }])],
   body: `${contactHero()}
   <section class="section alt contact-main-section">
     <div class="section-inner contact-grid">
@@ -1225,8 +2253,9 @@ function servicePage(service) {
     ? `<p>This work often connects with ${inlineLinks(relatedLinks)}, depending on how your records, filings and tax position fit together.</p>`
     : "";
   const faq = serviceFaqs(service);
+  const serviceReviews = pickReviews(services.indexOf(service));
   return layout({
-    title: `${service.title} in Hull | JT Accountancy`,
+    title: serviceSeoTitleBySlug[service.slug] || `${service.title} in Hull | JT Accountancy`,
     description: `${service.summary} Speak directly to JT Accountancy in Hull for clear advice and reliable deadline support.`,
     pathName: `/services/${service.slug}/`,
     socialImage: service.image,
@@ -1237,15 +2266,18 @@ function servicePage(service) {
         name: service.title,
         provider: { "@id": `${siteUrl}/#business` },
         areaServed: ["Hull", "East Yorkshire"],
+        serviceType: service.title,
         description: service.summary,
-        url: url(`/services/${service.slug}/`)
+        url: url(`/services/${service.slug}/`),
+        offers: { "@type": "Offer", url: url("/contact/"), description: "Free initial consultation" }
       },
       faqSchema(faq),
+      ...reviewSchema(serviceReviews),
       breadcrumbSchema([{ label: "Services", href: "/services/" }, { label: service.title, href: `/services/${service.slug}/` }])
     ],
     body: `${pageHero({
       eyebrow: "Service",
-      title: service.title,
+      title: serviceH1BySlug[service.slug] || service.title,
       summary: service.summary,
       fact: { title: "Ideal for", text: service.audience },
       breadcrumbs: [{ label: "Services", href: "/services/" }, { label: service.title }]
@@ -1257,7 +2289,7 @@ function servicePage(service) {
             <p class="eyebrow">How it works</p>
             <h2>Clear support from first record to final filing.</h2>
             <div class="service-intro-copy">
-              <p>${esc(service.audience)} Jordan will confirm what is needed, check the figures and keep you updated before anything is filed.</p>
+              <p>JT Accountancy provides ${esc(serviceH1BySlug[service.slug] ? serviceH1BySlug[service.slug].toLowerCase() : service.title.toLowerCase())} in Hull and across East Yorkshire. ${esc(service.audience)} Jordan will confirm what is needed, check the figures and keep you updated before anything is filed.</p>
               <p>${esc(service.title)} work is available for clients in <a href="/locations/accountants-hull/">Hull</a> and across <a href="/locations/accountants-east-yorkshire/">East Yorkshire</a>, with remote working available when it suits better.</p>
               <p>Most clients want the same thing: tidy records, no missed dates and a straight answer when they ask a question.</p>
               ${relatedParagraph}
@@ -1275,7 +2307,7 @@ function servicePage(service) {
             <h2>Reliable deadlines, direct contact and plain English answers.</h2>
             <p>You work directly with Jordan Taylor and the team. Deadlines are tracked, questions are answered and the work is explained in normal language.</p>
           </div>
-          ${serviceNextSteps(service)}
+          ${serviceNextSteps(service)}${serviceGuides(service)}
           <div class="service-faq">
             <h2>Common questions</h2>
             <div class="faq-list">
@@ -1290,6 +2322,10 @@ function servicePage(service) {
             <a class="button" href="/contact/"><i class="fa-regular fa-calendar-check" aria-hidden="true"></i> Contact JT Accountancy</a>
             <a class="text-link" href="tel:${phone.replaceAll(" ", "")}"><i class="fa-solid fa-phone" aria-hidden="true"></i> ${phone}</a>
           </div>
+          ${areaServicePairs.some((pair) => pair.service.slug === service.slug) ? `<nav class="card mini-nav" aria-label="${esc(service.title)} by area">
+            <h3>${esc(service.title)} by area</h3>
+            ${areaServicePairs.filter((pair) => pair.service.slug === service.slug).map((pair) => `<a href="${pair.path}">${esc(pair.area.place)}</a>`).join("")}
+          </nav>` : ""}
           <nav class="card mini-nav" aria-label="Other services">
             <h3>Related services</h3>
             ${services.filter((item) => item.slug !== service.slug).slice(0, 6).map((item) => `<a href="/services/${item.slug}/">${esc(item.title)}</a>`).join("")}
@@ -1297,16 +2333,18 @@ function servicePage(service) {
         </aside>
       </div>
     </section>
+    ${reviewsBlock(serviceReviews, { heading: "What clients say about working with us." })}
     ${cta()}`
   });
 }
 
 function blogPage(post) {
+  const relatedServices = blogRelatedServices[post.slug] || [["Tax planning", "/services/tax-planning/"], ["Personal tax returns", "/services/personal-tax-returns/"]];
   return layout({
     title: `${post.seoTitle || post.title} | JT Accountancy`,
     description: `${post.summary} Read practical tax and accountancy guidance from JT Accountancy in Hull.`,
     pathName: `/blog/${post.slug}/`,
-    socialImage: post.image,
+    socialImage: post.image || siteImage,
     socialType: "article",
     schema: [{
       "@type": "BlogPosting",
@@ -1326,7 +2364,7 @@ function blogPage(post) {
           url: `${siteUrl}/assets/logo.webp`
         }
       },
-      image: absoluteImage(post.image)
+      ...(post.image ? { image: absoluteImage(post.image) } : {})
     }, breadcrumbSchema([{ label: "Blog", href: "/blog/" }, { label: post.title, href: `/blog/${post.slug}/` }])],
     body: `${pageHero({
       eyebrow: post.category,
@@ -1338,7 +2376,6 @@ function blogPage(post) {
     <section class="section">
       <div class="section-inner content-grid">
         <article class="prose blog-post">
-          <img class="blog-hero-image" src="${esc(post.image)}" alt="${esc(`${post.title} article from JT Accountancy`)}"${imageAttrs(post.image)} fetchpriority="high" decoding="async">
           <div class="article-byline">
             <p><strong>Written by <a href="/about/#jordan-taylor">Jordan Taylor</a></strong>, founder and accountant at JT Accountancy with more than a decade of experience in practice.</p>
             <p>Published <time datetime="${post.date}">${post.date}</time> · Reviewed <time datetime="${post.modified || post.date}">${post.modified || post.date}</time></p>
@@ -1346,8 +2383,7 @@ function blogPage(post) {
           ${post.body}
           <div class="card source-note">
             <h3>Related accountancy help</h3>
-            <a class="text-link" href="/services/tax-planning/">Tax planning in Hull <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
-            <a class="text-link" href="/services/personal-tax-returns/">Personal tax returns <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+            ${relatedServices.map(([label, href]) => `<a class="text-link" href="${href}">${esc(label)} <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>`).join("")}
             <a class="text-link" href="/locations/accountants-hull/">Accountants in Hull <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
           </div>
           <div class="card source-note">
@@ -1380,13 +2416,16 @@ function blogPage(post) {
 function locationPage(location) {
   const place = esc(location.place);
   const seoTitle = `Accountants in ${location.place}`;
+  const locationReviews = pickReviews(locations.indexOf(location) * 2 + 1);
+  const directionsUrl = `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(`${location.place}, UK`)}&destination=${encodeURIComponent(address)}`;
   return layout({
     title: `${seoTitle} | JT Accountancy`,
-    description: `${seoTitle} from JT Accountancy, supporting local businesses, sole traders and personal tax clients from the Hull office.`,
+    description: `${location.summary} Speak directly to JT Accountancy's Hull team for clear advice and reliable deadline support.`,
     pathName: `/locations/${location.slug}/`,
     schema: [
       localBusinessSchema(location),
       faqSchema([location.localFaq]),
+      ...reviewSchema(locationReviews),
       breadcrumbSchema([{ label: "Locations", href: "/locations/" }, { label: seoTitle, href: `/locations/${location.slug}/` }])
     ],
     body: `${pageHero({
@@ -1401,10 +2440,11 @@ function locationPage(location) {
         <article class="prose">
           <h2>Accountancy support in ${esc(location.place)}</h2>
           <p>${esc(location.angle)}</p>
+          ${locationContext[location.slug].map((text) => `<p>${esc(text)}</p>`).join("")}
           <p>Services include <a href="/services/limited-company-accounts/">limited company accounts in ${place}</a>, <a href="/services/sole-trader-accounts/">sole trader accounts in ${place}</a>, <a href="/services/personal-tax-returns/">personal tax returns in ${place}</a>, <a href="/services/vat-returns/">VAT returns in ${place}</a>, <a href="/services/payroll/">payroll support in ${place}</a>, <a href="/services/bookkeeping/">bookkeeping in ${place}</a>, partnership accounts, CIS returns and tax planning.</p>
           <h2>Services available locally</h2>
-          ${localServiceLinks(location.place)}
-          <ul class="feature-list">${services.slice(0, 8).map((service) => `<li><a href="/services/${service.slug}/">${esc(service.title)}</a> - ${esc(service.summary)}</li>`).join("")}</ul>
+          ${localServiceLinks(location.place, location.slug)}
+          <ul class="feature-list">${locationServiceSlugs.map((slug) => services.find((item) => item.slug === slug)).map((service) => `<li><a href="/services/${service.slug}/">${esc(service.title)}</a> - ${esc(service.summary)}</li>`).join("")}</ul>
           <h2>Working with clients in ${esc(location.place)}</h2>
           <ul class="feature-list">${location.localDetails.map((detail) => `<li>${esc(detail)}</li>`).join("")}</ul>
           <h2>A clear process</h2>
@@ -1419,16 +2459,116 @@ function locationPage(location) {
             <h2>Based near ${esc(location.place)}</h2>
             <p>${address}</p>
             <a class="button" href="/contact/"><i class="fa-regular fa-calendar-check" aria-hidden="true"></i> Arrange a consultation</a>
+            <a class="text-link" href="${directionsUrl}" target="_blank" rel="noopener"><i class="fa-solid fa-route" aria-hidden="true"></i> Directions from ${place}</a>
           </div>
+          <div class="map-embed sidebar-map"><iframe title="JT Accountancy office on Bond Street, Hull" src="${googleMapEmbedUrl}" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
           <nav class="card mini-nav" aria-label="Nearby locations">
             <h3>Nearby areas</h3>
-            ${locations.filter((item) => item.slug !== location.slug).map((item) => `<a href="/locations/${item.slug}/">${esc(item.place)}</a>`).join("")}
+            ${locationNearby[location.slug].map((slug) => locations.find((item) => item.slug === slug)).map((item) => `<a href="/locations/${item.slug}/">${esc(item.place)}</a>`).join("")}
+            <a href="/locations/">All service areas</a>
           </nav>
         </aside>
       </div>
     </section>
+    ${reviewsBlock(locationReviews, { heading: `Trusted by clients across ${location.place === "East Yorkshire" ? "East Yorkshire" : "Hull and East Yorkshire"}.` })}
     ${cta()}`
   });
+}
+
+// Area + service landing pages (data in scripts/area-service-data.mjs).
+function areaServicePage(pair) {
+  const { area, service, copy, path: pathName } = pair;
+  const place = esc(area.place);
+  const title = `${service.title} in ${area.place}`;
+  const areaIndex = pageAreas.indexOf(area.slug);
+  const allFaqs = serviceFaqs(service);
+  const serviceIndex = pageServices.findIndex((entry) => entry.slug === service.slug);
+  const faqs = [allFaqs[(areaIndex + serviceIndex) % allFaqs.length], allFaqs[(areaIndex + serviceIndex + 1) % allFaqs.length]];
+  if (serviceIndex % 3 === 0) faqs.push(area.localFaq);
+  const details = [area.localDetails[serviceIndex % 3], area.localDetails[(serviceIndex + 1) % 3]];
+  const reviews = pickReviews(areaServicePairs.indexOf(pair) + 2);
+  const sameArea = areaServicePairs.filter((item) => item.area.slug === area.slug && item.service.slug !== service.slug);
+  const sameService = areaServicePairs.filter((item) => item.service.slug === service.slug && item.area.slug !== area.slug);
+  const directionsUrl = `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(`${area.place}, UK`)}&destination=${encodeURIComponent(address)}`;
+  return {
+    file: `${pathName}index.html`,
+    html: layout({
+      title: `${title} | JT Accountancy`,
+      description: `${copy.summary} ${copy.detail}`,
+      pathName,
+      socialImage: service.image,
+      schema: [
+        {
+          "@type": "Service",
+          "@id": `${url(pathName)}#service`,
+          name: title,
+          serviceType: service.title,
+          provider: { "@id": `${siteUrl}/#business` },
+          areaServed: { "@type": "Place", name: area.place, geo: { "@type": "GeoCoordinates", latitude: locationGeo[area.slug][0], longitude: locationGeo[area.slug][1] } },
+          description: `${copy.summary} ${copy.detail}`,
+          url: url(pathName),
+          isRelatedTo: { "@id": `${siteUrl}/services/${service.slug}/#service` }
+        },
+        faqSchema(faqs),
+        ...reviewSchema(reviews),
+        breadcrumbSchema([
+          { label: "Locations", href: "/locations/" },
+          { label: area.title, href: `/locations/${area.slug}/` },
+          { label: title, href: pathName }
+        ])
+      ],
+      body: `${pageHero({
+        eyebrow: "Local service",
+        title,
+        summary: copy.summary,
+        fact: { title: `${service.title} support`, text: `Based at 66 Bond Street in Hull, with remote working available for clients in ${area.place}.` },
+        breadcrumbs: [{ label: "Locations", href: "/locations/" }, { label: area.title, href: `/locations/${area.slug}/` }, { label: title }]
+      })}
+      <section class="section">
+        <div class="section-inner content-grid">
+          <article class="prose">
+            <h2>${esc(service.title)} for clients in ${place}</h2>
+            <p>${esc(copy.summary)} ${esc(copy.detail)}</p>
+            <p>${esc(service.audience)} Our <a href="/services/${service.slug}/">${esc(service.title.toLowerCase())} service</a> works the same way wherever you are based, so you get the same checks and the same direct contact with Jordan.</p>
+            <h2>Who this suits in ${place}</h2>
+            <p>${esc(copy.suits)}</p>
+            <h2>What is included</h2>
+            <ul class="feature-list">${service.includes.map((item) => `<li>${esc(item)}</li>`).join("")}</ul>
+            <h2>Getting started from ${place}</h2>
+            <p>${esc(copy.start)}</p>
+            <h3>Have these ready</h3>
+            <ul class="check-list">${copy.ready.map((item) => `<li>${esc(item)}</li>`).join("")}</ul>
+            <h2>Working with clients in ${place}</h2>
+            <ul class="feature-list">${details.map((detail) => `<li>${esc(detail)}</li>`).join("")}</ul>
+            <h2>Questions about ${esc(service.title.toLowerCase())} in ${place}</h2>
+            <div class="faq-list">
+              ${faqs.map(([q, a], index) => `<details${index === 0 ? " open" : ""}><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("")}
+            </div>
+            <h2>More for ${place}</h2>
+            <p>See the main <a href="/locations/${area.slug}/">accountants in ${place}</a> page, or the full <a href="/services/${service.slug}/">${esc(service.title.toLowerCase())}</a> service.</p>
+          </article>
+          <aside class="sidebar">
+            <div class="fact-box">
+              <h2>Based near ${place}</h2>
+              <p>${address}</p>
+              <a class="button" href="/contact/"><i class="fa-regular fa-calendar-check" aria-hidden="true"></i> Arrange a consultation</a>
+              <a class="text-link" href="${directionsUrl}" target="_blank" rel="noopener"><i class="fa-solid fa-route" aria-hidden="true"></i> Directions from ${place}</a>
+            </div>
+            <nav class="card mini-nav" aria-label="Other services in ${place}">
+              <h3>Other services in ${place}</h3>
+              ${sameArea.map((item) => `<a href="${item.path}">${esc(item.service.title)}</a>`).join("")}
+            </nav>
+            <nav class="card mini-nav" aria-label="${esc(service.title)} in nearby areas">
+              <h3>${esc(service.title)} nearby</h3>
+              ${sameService.map((item) => `<a href="${item.path}">${esc(item.area.place)}</a>`).join("")}
+            </nav>
+          </aside>
+        </div>
+      </section>
+      ${reviewsBlock(reviews, { heading: `Trusted by clients across Hull and East Yorkshire.` })}
+      ${cta()}`
+    })
+  };
 }
 
 const pages = [
@@ -1440,6 +2580,7 @@ const pages = [
   ["/contact/index.html", contact],
   ...services.map((service) => [`/services/${service.slug}/index.html`, servicePage(service)]),
   ...locations.map((location) => [`/locations/${location.slug}/index.html`, locationPage(location)]),
+  ...areaServicePairs.map((pair) => { const page = areaServicePage(pair); return [page.file, page.html]; }),
   ...blogPosts.map((post) => [`/blog/${post.slug}/index.html`, blogPage(post)])
 ];
 
@@ -1462,7 +2603,8 @@ const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 ${pages.map(([file]) => {
   const pathName = file.replace(/index\.html$/, "");
   const post = blogPosts.find((item) => pathName === `/blog/${item.slug}/`);
-  return `  <url><loc>${url(pathName)}</loc><lastmod>${post?.modified || siteUpdated}</lastmod></url>`;
+  const lastModified = post ? post.modified || post.date : siteUpdated;
+  return `  <url><loc>${url(pathName)}</loc><lastmod>${lastModified}</lastmod></url>`;
 }).join("\n")}
 </urlset>
 `;
@@ -1475,9 +2617,10 @@ Sitemap: ${siteUrl}/sitemap.xml
 
 await writeFile(path.join(root, ".htaccess"), `RewriteEngine On
 
-# Redirect www to non-www
+# Canonicalise HTTP and www in one redirect.
+RewriteCond %{HTTPS} !=on [OR]
 RewriteCond %{HTTP_HOST} ^www\\.jtaccountancy\\.co\\.uk$ [NC]
-RewriteRule ^(.*)$ https://jtaccountancy.co.uk/$1 [R=301,L]
+RewriteRule ^ https://jtaccountancy.co.uk%{REQUEST_URI} [R=301,L]
 
 # Redirect index.html and subfolder/index.html to clean URL (prevents duplicate crawling)
 RewriteCond %{THE_REQUEST} ^[A-Z]{3,9}\\ /([^/]+/)*index\\.html\\ HTTP/ [NC]
@@ -1489,6 +2632,8 @@ Redirect 301 /aboutus /about/
 Redirect 301 /contactus /contact/
 Redirect 301 /our-services /services/
 Redirect 301 /contact-us /contact/
+Redirect 301 /blog/making-tax-digital-for-sole-traders-and-landlords /blog/making-tax-digital-income-tax/
+Redirect 301 /blog/can-you-employ-your-children-and-claim-tax-relief /blog/employing-your-children-tax-relief/
 `);
 
 await writeFile(path.join(root, "README.md"), `# JT Accountancy website redesign
