@@ -193,6 +193,14 @@ const serviceSeoTitleBySlug = {
 };
 
 const blogRelatedServices = {
+  "director-salary-and-dividends": [["Limited company accounts", "/services/limited-company-accounts/"], ["Tax planning", "/services/tax-planning/"], ["Payroll services", "/services/payroll/"]],
+  "sole-trader-allowable-expenses": [["Sole trader accounts", "/services/sole-trader-accounts/"], ["Bookkeeping services", "/services/bookkeeping/"], ["Personal tax returns", "/services/personal-tax-returns/"]],
+  "corporation-tax-deadlines-guide": [["Company tax returns", "/services/company-tax-returns/"], ["Limited company accounts", "/services/limited-company-accounts/"], ["Tax planning", "/services/tax-planning/"]],
+  "companies-house-filing-guide": [["Limited company accounts", "/services/limited-company-accounts/"], ["Company formations", "/services/company-formations/"], ["Company tax returns", "/services/company-tax-returns/"]],
+  "how-to-switch-accountants": [["Limited company accounts", "/services/limited-company-accounts/"], ["Sole trader accounts", "/services/sole-trader-accounts/"], ["Bookkeeping services", "/services/bookkeeping/"]],
+  "bookkeeping-vs-accounting": [["Bookkeeping services", "/services/bookkeeping/"], ["Management accounts", "/services/management-accounts/"], ["VAT returns", "/services/vat-returns/"]],
+  "register-as-self-employed-uk": [["Sole trader accounts", "/services/sole-trader-accounts/"], ["Personal tax returns", "/services/personal-tax-returns/"], ["Bookkeeping services", "/services/bookkeeping/"]],
+  "payments-on-account-explained": [["Personal tax returns", "/services/personal-tax-returns/"], ["Tax planning", "/services/tax-planning/"], ["Sole trader accounts", "/services/sole-trader-accounts/"]],
   "small-business-payroll-guide": [["Payroll services", "/services/payroll/"], ["Bookkeeping services", "/services/bookkeeping/"], ["Limited company accounts", "/services/limited-company-accounts/"]],
   "vat-schemes-explained": [["VAT returns", "/services/vat-returns/"], ["Bookkeeping services", "/services/bookkeeping/"], ["Management accounts", "/services/management-accounts/"]],
   "landlord-tax-and-records-guide": [["Personal tax returns", "/services/personal-tax-returns/"], ["Tax planning", "/services/tax-planning/"], ["Bookkeeping services", "/services/bookkeeping/"]],
@@ -240,6 +248,21 @@ const serviceRelatedGuides = {
   ["personal-tax-returns", "Landlord tax and records guide", "/blog/landlord-tax-and-records-guide/"],
   ["tax-planning", "Landlord tax and records guide", "/blog/landlord-tax-and-records-guide/"],
   ["cis-returns", "Contractor accountant guide", "/blog/contractor-accountant-guide/"],
+  ["limited-company-accounts", "Director salary and dividends", "/blog/director-salary-and-dividends/"],
+  ["tax-planning", "Director salary and dividends", "/blog/director-salary-and-dividends/"],
+  ["payroll", "Director salary and dividends", "/blog/director-salary-and-dividends/"],
+  ["sole-trader-accounts", "Sole trader allowable expenses", "/blog/sole-trader-allowable-expenses/"],
+  ["personal-tax-returns", "Sole trader allowable expenses", "/blog/sole-trader-allowable-expenses/"],
+  ["company-tax-returns", "Corporation Tax deadlines guide", "/blog/corporation-tax-deadlines-guide/"],
+  ["limited-company-accounts", "Corporation Tax deadlines guide", "/blog/corporation-tax-deadlines-guide/"],
+  ["limited-company-accounts", "Companies House filing guide", "/blog/companies-house-filing-guide/"],
+  ["company-formations", "Companies House filing guide", "/blog/companies-house-filing-guide/"],
+  ["bookkeeping", "Bookkeeping vs accounting", "/blog/bookkeeping-vs-accounting/"],
+  ["management-accounts", "Bookkeeping vs accounting", "/blog/bookkeeping-vs-accounting/"],
+  ["sole-trader-accounts", "Register as self-employed", "/blog/register-as-self-employed-uk/"],
+  ["personal-tax-returns", "Register as self-employed", "/blog/register-as-self-employed-uk/"],
+  ["personal-tax-returns", "Payments on account explained", "/blog/payments-on-account-explained/"],
+  ["tax-planning", "Payments on account explained", "/blog/payments-on-account-explained/"],
   ["sole-trader-accounts", "Contractor accountant guide", "/blog/contractor-accountant-guide/"]
 ].forEach(([slug, label, href]) => { (serviceRelatedGuides[slug] ||= []).push([label, href]); });
 
@@ -393,6 +416,370 @@ const locationContext = {
 const locationServiceSlugs = ["limited-company-accounts", "sole-trader-accounts", "personal-tax-returns", "bookkeeping", "vat-returns", "payroll"];
 
 const blogPosts = [
+  {
+    slug: "director-salary-and-dividends",
+    title: "Director salary and dividends: how to pay yourself from a limited company",
+    seoTitle: "Director Salary vs Dividends",
+    date: "2026-11-13",
+    modified: "2026-11-13",
+    category: "Limited Companies",
+    summary: "How limited company directors can take money out through salary and dividends, and what to think about before choosing a mix.",
+    image: "/assets/jt-team-advice.jpeg",
+    fact: { title: "Salary and dividends are taxed differently", text: "Salary is a business cost taxed through payroll. Dividends come from profits that have already been taxed." },
+    sidebar: { title: "Unsure how to pay yourself?", text: "JT Accountancy can work out a sensible salary and dividend mix and keep the paperwork in order.", button: "Talk about director pay" },
+    sources: {
+      text: "Tax rates, allowances and National Insurance thresholds change each tax year, so check the current figures or ask us before you decide.",
+      links: [
+        { label: "GOV.UK: pay yourself as a company director", href: "https://www.gov.uk/guidance/pay-yourself-as-a-company-director" },
+        { label: "GOV.UK: tax on dividends", href: "https://www.gov.uk/tax-on-dividends" }
+      ]
+    },
+    body: `
+      <p><strong>Most limited company directors take money out as a mix of a small salary and dividends.</strong> The mix matters because salary and dividends are taxed in different ways, and because dividends can only be paid when the company has enough profit to support them.</p>
+      <h2>How salary works</h2>
+      <p>A director's salary is paid through payroll, so it needs a PAYE scheme and monthly or regular submissions to HMRC. Salary is normally a deductible cost for the company, which reduces Corporation Tax. It may also create National Insurance for you and the company, depending on how much you pay and the thresholds for the year. Some directors choose a salary that is high enough to count towards qualifying National Insurance years without triggering much extra cost. Check the current thresholds before settling on a figure.</p>
+      <h2>How dividends work</h2>
+      <p>Dividends are paid out of profits the company has already paid Corporation Tax on, so they are not a business expense. You pay Income Tax on dividends above your dividend allowance, at dividend tax rates that depend on your total income. Dividends must be declared properly, with board minutes and a dividend voucher for each payment, and they can only be paid from available retained profits.</p>
+      <h2>Why you cannot just take money out</h2>
+      <ul class="feature-list">
+        <li><strong>Money in the business bank account is not automatically yours.</strong> The company and the director are separate.</li>
+        <li><strong>Taking money out without salary or a dividend</strong> is normally recorded in a director's loan account, which can create tax charges if it is overdrawn at the year end.</li>
+        <li><strong>Paying dividends without enough profit</strong> can mean the payments are unlawful and may need repaying.</li>
+      </ul>
+      <h2>Things to consider before choosing a mix</h2>
+      <ul class="check-list">
+        <li>How much profit the company is expected to make this year.</li>
+        <li>Your other income, including a job, rental income or a partner's income.</li>
+        <li>Whether you need a mortgage or credit, where lenders may look at salary and dividends differently.</li>
+        <li>Whether you want to leave money in the company to grow or cover a slow period.</li>
+        <li>Whether you share ownership with anyone else, as dividends follow shareholdings.</li>
+      </ul>
+      <h2>Keep records as you go</h2>
+      <p>Keep payroll records, dividend vouchers and board minutes, and check the director's loan account regularly rather than once a year. Our guide to <a href="/blog/sole-trader-or-limited-company/">sole trader or limited company</a> covers when a company makes sense in the first place.</p>
+      <p>If you run a company in Hull or East Yorkshire, our <a href="/services/limited-company-accounts/">limited company accounts service</a> and <a href="/services/tax-planning/">tax planning</a> can help you decide how to draw income, or you can <a href="/contact/">get in touch</a>.</p>
+`
+  },
+  {
+    slug: "sole-trader-allowable-expenses",
+    title: "Sole trader allowable expenses: what you can and cannot claim",
+    seoTitle: "Sole Trader Allowable Expenses",
+    date: "2026-11-13",
+    modified: "2026-11-13",
+    category: "Sole Traders",
+    summary: "A plain guide to the business costs sole traders can usually deduct, the costs that are not allowed and the records HMRC expects you to keep.",
+    image: "/assets/jt-jordan-desk.jpeg",
+    fact: { title: "Claim what is wholly for business", text: "Costs must be incurred for the business. Mixed personal and business costs need to be split." },
+    sidebar: { title: "Not sure what you can claim?", text: "JT Accountancy can check your expenses, keep your records tidy and prepare your Self Assessment return.", button: "Ask about expenses" },
+    sources: {
+      text: "This is general information based on GOV.UK guidance. Allowances and flat rates change, so check current rules or ask us about your own situation.",
+      links: [
+        { label: "GOV.UK: expenses if you are self-employed", href: "https://www.gov.uk/expenses-if-youre-self-employed" },
+        { label: "GOV.UK: simplified expenses", href: "https://www.gov.uk/simpler-income-tax-simplified-expenses" }
+      ]
+    },
+    body: `
+      <p><strong>As a sole trader you can deduct the costs of running your business from your income, so you only pay tax on the profit.</strong> The rule of thumb is that a cost must be incurred wholly and exclusively for the business, with a sensible split where a cost is partly personal.</p>
+      <h2>Costs you can normally claim</h2>
+      <ul class="feature-list">
+        <li><strong>Stock and materials</strong> you buy to make or sell your products.</li>
+        <li><strong>Premises costs</strong> such as rent, business rates and utilities for a workshop, shop or office.</li>
+        <li><strong>Travel</strong> for business journeys, including fuel, parking, fares and mileage, but not normal commuting.</li>
+        <li><strong>Phone, internet and software</strong> used for the business, split if you also use them privately.</li>
+        <li><strong>Insurance, professional fees and subscriptions</strong> that relate to your trade.</li>
+        <li><strong>Marketing</strong> such as advertising, your website and branded stationery.</li>
+        <li><strong>Accountancy and bank charges</strong> connected to the business.</li>
+      </ul>
+      <h2>Costs you cannot claim</h2>
+      <ul class="check-list">
+        <li>Personal spending, even if you paid for it from the business account.</li>
+        <li>Everyday clothing, as opposed to uniforms or protective clothing.</li>
+        <li>Client entertainment, which is not allowable for tax.</li>
+        <li>Fines and penalties, including parking and speeding fines.</li>
+        <li>Buying equipment or vehicles in a way that is not claimed under the capital allowance rules.</li>
+      </ul>
+      <h2>Working from home</h2>
+      <p>If you work from home, you can claim a share of household costs, or use HMRC's flat-rate method based on the hours you work from home. The flat rate is simpler, but it is worth comparing it with a proportion of your actual costs if they are high.</p>
+      <h2>Vehicles and mileage</h2>
+      <p>HMRC allows you to use simplified mileage rates instead of claiming actual running costs, but you generally need to pick one method for a vehicle and stick to it. Keep a mileage log with dates, destinations and reasons for each journey.</p>
+      <h2>The trading allowance</h2>
+      <p>There is a trading allowance that can cover a small amount of trading income without needing to report it, or can be used instead of claiming actual expenses. It is mainly useful for people with very small side income. If your costs are higher than the allowance, claiming the actual expenses is normally better.</p>
+      <h2>Keep the evidence</h2>
+      <p>You need receipts, invoices and bank statements to support what you claim, normally for at least five years after the 31 January deadline. Our <a href="/blog/self-employed-records-checklist/">records checklist</a> and our guide on <a href="/blog/how-long-to-keep-business-records/">how long to keep business records</a> explain what to keep.</p>
+      <p>For help with sole trader accounts in Hull and East Yorkshire, see our <a href="/services/sole-trader-accounts/">sole trader accounts service</a>.</p>
+`
+  },
+  {
+    slug: "corporation-tax-deadlines-guide",
+    title: "Corporation Tax deadlines: when to file and pay for a small company",
+    seoTitle: "Corporation Tax Deadlines Guide",
+    date: "2026-11-12",
+    modified: "2026-11-12",
+    category: "Corporation Tax",
+    summary: "How the Corporation Tax deadlines work for a small limited company, which dates are different and what can go wrong if you miss them.",
+    image: "/assets/jt-company-tax.jpeg",
+    fact: { title: "Payment is due before the return", text: "Corporation Tax is normally due nine months and one day after your accounting period ends, earlier than the return itself." },
+    sidebar: { title: "Want your company dates tracked?", text: "JT Accountancy can prepare your accounts and Company Tax Return and keep your deadlines visible.", button: "Talk about company tax" },
+    sources: {
+      text: "Deadlines and penalties are set by HMRC and Companies House. Check your own dates in your company's online accounts, as they depend on your accounting period.",
+      links: [
+        { label: "GOV.UK: Corporation Tax, deadlines and penalties", href: "https://www.gov.uk/corporation-tax-accounts-deadlines" },
+        { label: "GOV.UK: prepare your company annual accounts", href: "https://www.gov.uk/prepare-file-annual-accounts-for-limited-company" }
+      ]
+    },
+    body: `
+      <p><strong>A small limited company has more than one deadline each year, and the tax payment usually falls due before the tax return.</strong> Missing any of them can mean penalties and interest, so it helps to know which date applies to what.</p>
+      <h2>The main dates for a company</h2>
+      <ul class="feature-list">
+        <li><strong>Pay Corporation Tax:</strong> normally nine months and one day after the end of your accounting period.</li>
+        <li><strong>File the Company Tax Return (CT600):</strong> normally 12 months after the end of the accounting period.</li>
+        <li><strong>File annual accounts at Companies House:</strong> normally nine months after the end of the financial year for a private company.</li>
+        <li><strong>File the confirmation statement:</strong> at least once every 12 months.</li>
+      </ul>
+      <p>Your first accounts are an exception. The deadline for a first set of accounts at Companies House is based on your incorporation date, so check it as soon as you form the company.</p>
+      <h2>Why the payment date catches people out</h2>
+      <p>Because the payment is due nine months and one day after your year end, you usually have to pay before you have filed the return. That means the tax bill needs estimating, ideally with the accounts prepared well before the payment date. A company with an unexpected profit can end up scrambling for cash.</p>
+      <h2>Larger companies pay differently</h2>
+      <p>Companies with higher profits may be required to pay in instalments before the year ends. If your profits are growing, ask whether the instalment rules might apply to you.</p>
+      <h2>What happens if you are late</h2>
+      <ul class="check-list">
+        <li>Late payment of Corporation Tax attracts interest from the due date.</li>
+        <li>A late Company Tax Return brings a penalty, which increases the longer it is outstanding.</li>
+        <li>Late accounts at Companies House bring automatic penalties that also rise with the delay.</li>
+        <li>Repeated lateness can lead to further action against the company and its directors.</li>
+      </ul>
+      <h2>Keeping on top of it</h2>
+      <p>Put every date in a calendar at the start of the year, ask for draft accounts early and set aside money for tax as profits build up. Our guide to <a href="/blog/companies-house-filing-guide/">Companies House filing</a> explains the filings that are separate from HMRC.</p>
+      <p>If you need help with company accounts or the return in Hull and East Yorkshire, see our <a href="/services/company-tax-returns/">company tax returns service</a> and <a href="/services/limited-company-accounts/">limited company accounts</a>.</p>
+`
+  },
+  {
+    slug: "companies-house-filing-guide",
+    title: "Companies House filing: accounts, confirmation statements and changes",
+    seoTitle: "Companies House Filing Guide",
+    date: "2026-11-12",
+    modified: "2026-11-12",
+    category: "Limited Companies",
+    summary: "What a limited company must file at Companies House, how it differs from HMRC filings and which changes need reporting.",
+    image: "/assets/jt-bond-street-team.jpeg",
+    fact: { title: "Companies House is separate from HMRC", text: "A company can be up to date with HMRC and still be late with Companies House, and vice versa." },
+    sidebar: { title: "Need help with company filings?", text: "JT Accountancy can prepare your accounts and help keep your Companies House records correct.", button: "Ask about company filings" },
+    sources: {
+      text: "Filing requirements and fees change. Check current guidance on GOV.UK or ask us about your own company.",
+      links: [
+        { label: "GOV.UK: running a limited company", href: "https://www.gov.uk/running-a-limited-company" },
+        { label: "GOV.UK: confirmation statement", href: "https://www.gov.uk/guidance/confirmation-statement-filing-requirements" }
+      ]
+    },
+    body: `
+      <p><strong>Every limited company has to keep Companies House up to date, in addition to its tax obligations to HMRC.</strong> The two bodies have different jobs, different deadlines and different penalties, and it is easy to mix them up.</p>
+      <h2>Annual accounts</h2>
+      <p>A private limited company must file annual accounts with Companies House, which become part of the public record. The filing deadline is normally nine months after the financial year end, and your first accounts have a deadline based on your incorporation date. Small companies can usually file simplified accounts, but you should still keep full records behind them.</p>
+      <h2>The confirmation statement</h2>
+      <p>The confirmation statement confirms that the information Companies House holds about your company is correct. It must be filed at least once every 12 months and normally covers your registered office, directors, shareholders and the nature of your business. There is a filing fee.</p>
+      <h2>Changes you need to report</h2>
+      <ul class="feature-list">
+        <li><strong>Directors:</strong> appointments, resignations and changes to personal details.</li>
+        <li><strong>Registered office address:</strong> if the company moves.</li>
+        <li><strong>Shareholders and share capital:</strong> new shares and transfers, usually through the confirmation statement or specific forms.</li>
+        <li><strong>People with significant control:</strong> changes to who owns or controls the company.</li>
+        <li><strong>Accounting reference date:</strong> if you shorten or extend your financial year.</li>
+      </ul>
+      <p>Many changes have their own deadline, often within 14 days, so do not wait for the next confirmation statement.</p>
+      <h2>Penalties and strike-off</h2>
+      <p>Late accounts bring automatic penalties that rise the longer they are outstanding. A company that does not file may be struck off the register, which can leave directors with personal problems and the company's assets in limbo. Do not ignore letters from Companies House.</p>
+      <h2>Keep your details current</h2>
+      <ul class="check-list">
+        <li>Use an address where you can reliably receive post for the registered office.</li>
+        <li>Check that your directors' and owners' details are correct.</li>
+        <li>Keep company records, including minutes and share records, up to date.</li>
+      </ul>
+      <p>Our guide to <a href="/blog/limited-company-formation-checklist-hull/">forming a limited company</a> covers the first steps, and the <a href="/blog/corporation-tax-deadlines-guide/">Corporation Tax deadlines guide</a> covers HMRC's side. For help in Hull and East Yorkshire, see our <a href="/services/limited-company-accounts/">limited company accounts service</a>.</p>
+`
+  },
+  {
+    slug: "how-to-switch-accountants",
+    title: "How to switch accountants without the stress",
+    seoTitle: "How to Switch Accountants",
+    date: "2026-11-11",
+    modified: "2026-11-11",
+    category: "Choosing an Accountant",
+    summary: "What to check before changing accountant, how the handover works and how to avoid missing a deadline during the move.",
+    image: "/assets/jt-office-director.jpeg",
+    fact: { title: "Switching is usually simple", text: "The new accountant normally handles the contact with your old one and the HMRC authorisation." },
+    sidebar: { title: "Thinking of switching?", text: "JT Accountancy can take over from your current accountant and handle the handover for you.", button: "Talk about switching" },
+    sources: {
+      text: "Handover practices vary between firms. Ask your new accountant to explain how they handle clearance and records.",
+      links: [
+        { label: "GOV.UK: authorise an agent to deal with HMRC", href: "https://www.gov.uk/guidance/authorise-an-agent-to-deal-with-hmrc-for-you" }
+      ]
+    },
+    body: `
+      <p><strong>Switching accountants is more common than most people think, and it is usually a straightforward process.</strong> The main aim is to avoid a gap in cover, so that no filing or payment is missed while the work moves across.</p>
+      <h2>Reasons people switch</h2>
+      <ul class="feature-list">
+        <li>Slow replies or no named contact.</li>
+        <li>Surprise bills or unclear fees.</li>
+        <li>Only hearing from the accountant at deadlines.</li>
+        <li>Outgrowing the service, for example adding VAT, payroll or a company.</li>
+        <li>Wanting advice, not just compliance.</li>
+      </ul>
+      <h2>Before you make the move</h2>
+      <ul class="check-list">
+        <li>Check your key dates, including your year end, VAT quarters and the next Self Assessment deadline.</li>
+        <li>Check whether you owe your current accountant any fees, and whether they hold any records until paid.</li>
+        <li>Ask the new accountant what they will take over and what they will need from you.</li>
+        <li>Pick a sensible time. Moving shortly after a year end or before a deadline needs extra care.</li>
+      </ul>
+      <h2>How the handover works</h2>
+      <p>You tell the new accountant who your current accountant is. They normally write to the old accountant to ask for a professional handover, which covers the information they need to take the work on properly. You then authorise the new accountant with HMRC and, for a company, with Companies House authentication details where required. You also tell your old accountant that their appointment has ended.</p>
+      <h2>What the new accountant will ask for</h2>
+      <ul class="feature-list">
+        <li>Previous accounts and tax returns.</li>
+        <li>Details of VAT, PAYE and CIS registrations.</li>
+        <li>Access to bookkeeping software and bank feeds.</li>
+        <li>Details of any open queries with HMRC.</li>
+      </ul>
+      <h2>Do not leave your own records behind</h2>
+      <p>Make sure you hold copies of your own records, receipts and log-ins. Our <a href="/blog/how-long-to-keep-business-records/">guide to keeping business records</a> explains what to keep and for how long.</p>
+      <h2>What to look for in the next accountant</h2>
+      <p>Look for a named contact, clear pricing and regular communication. Our guide to <a href="/blog/how-much-does-an-accountant-cost-in-hull/">accountant costs in Hull</a> explains what affects fees, and our <a href="/blog/chartered-accountant-vs-accountant/">chartered accountant guide</a> covers qualifications. If you would like to talk about moving to JT Accountancy, <a href="/contact/">get in touch</a>.</p>
+`
+  },
+  {
+    slug: "bookkeeping-vs-accounting",
+    title: "Bookkeeping vs accounting: what is the difference and which do you need?",
+    seoTitle: "Bookkeeping vs Accounting",
+    date: "2026-11-11",
+    modified: "2026-11-11",
+    category: "Bookkeeping",
+    summary: "How bookkeeping and accounting differ, what each involves and when a small business needs one, the other or both.",
+    image: "/assets/jt-accounts-work.jpeg",
+    fact: { title: "Bookkeeping feeds accounting", text: "Tidy day-to-day records make year-end accounts quicker, cheaper and more accurate." },
+    sidebar: { title: "Records need catching up?", text: "JT Accountancy can keep your books up to date or tidy them before your accounts are prepared.", button: "Ask about bookkeeping" },
+    sources: {
+      text: "Where software or filing rules are mentioned, check the latest position on GOV.UK.",
+      links: [
+        { label: "GOV.UK: keeping your pay and tax records", href: "https://www.gov.uk/keeping-your-pay-tax-records" }
+      ]
+    },
+    body: `
+      <p><strong>Bookkeeping is recording your day-to-day transactions. Accounting uses those records to produce accounts, tax figures and advice.</strong> Most small businesses need both, but the balance between them depends on how organised your records are.</p>
+      <h2>What bookkeeping covers</h2>
+      <ul class="feature-list">
+        <li>Recording sales and purchases.</li>
+        <li>Matching transactions to the bank account.</li>
+        <li>Sorting expenses into categories.</li>
+        <li>Chasing and recording invoices and payments.</li>
+        <li>Keeping receipts and invoices in order.</li>
+        <li>Preparing VAT figures if you are registered.</li>
+      </ul>
+      <h2>What accounting covers</h2>
+      <ul class="feature-list">
+        <li>Preparing annual accounts for a limited company, or accounts for a sole trader or partnership.</li>
+        <li>Working out the tax you owe and filing the returns.</li>
+        <li>Advising on how to structure the business and when to take money out.</li>
+        <li>Producing management reports so you can see how the business is doing.</li>
+      </ul>
+      <h2>Which do you need?</h2>
+      <ul class="check-list">
+        <li>If you are starting out, you may only need an accountant at year end and a simple record-keeping routine.</li>
+        <li>If you are busy, a bookkeeper can keep records current so that you are not catching up at the last minute.</li>
+        <li>If you are VAT registered, digital records and regular reconciliation matter more.</li>
+        <li>If your records are behind, it is often worth tidying them before the accounts are prepared.</li>
+      </ul>
+      <h2>Why tidy books save money</h2>
+      <p>An accountant who has to sort through missing receipts, unmatched bank entries and unclear transactions will usually spend longer on your accounts. Keeping the records up to date throughout the year can reduce that time and make surprises at year end less likely.</p>
+      <h2>Software helps, but does not do it all</h2>
+      <p>Cloud bookkeeping software can capture bank feeds and receipts, but someone still needs to check that transactions are coded correctly. Making Tax Digital for VAT also requires digital records for VAT-registered businesses. Our <a href="/blog/self-employed-records-checklist/">records checklist</a> explains what to keep.</p>
+      <p>If you would like help with either side, see our <a href="/services/bookkeeping/">bookkeeping service</a> and <a href="/services/management-accounts/">management accounts</a> in Hull and East Yorkshire.</p>
+`
+  },
+  {
+    slug: "register-as-self-employed-uk",
+    title: "How to register as self-employed in the UK",
+    seoTitle: "Register as Self-Employed in the UK",
+    date: "2026-11-10",
+    modified: "2026-11-10",
+    category: "Starting Out",
+    summary: "When and how to register as self-employed with HMRC, what the deadline is and the other things to sort out when you start trading.",
+    image: "/assets/jt3.jpg",
+    fact: { title: "Register by 5 October", text: "If you start trading, you normally need to register for Self Assessment by 5 October following the end of that tax year." },
+    sidebar: { title: "Just started trading?", text: "JT Accountancy can register you with HMRC, set up your records and explain what to put aside for tax.", button: "Get started" },
+    sources: {
+      text: "Registration rules and thresholds can change. Check GOV.UK, or ask us if you are unsure whether you need to register.",
+      links: [
+        { label: "GOV.UK: set up as a sole trader", href: "https://www.gov.uk/set-up-sole-trader" },
+        { label: "GOV.UK: register for Self Assessment", href: "https://www.gov.uk/register-for-self-assessment" }
+      ]
+    },
+    body: `
+      <p><strong>If you start working for yourself, you normally need to register with HMRC as self-employed and file a Self Assessment return.</strong> You do not need to register as a company to be a sole trader, but you do need to tell HMRC.</p>
+      <h2>When you need to register</h2>
+      <p>You normally need to register for Self Assessment by 5 October after the end of the tax year in which you started trading. The tax year runs from 6 April to 5 April. Some people with very small trading income may not need to report it, because of the trading allowance, but you should check the rules before deciding.</p>
+      <h2>How to register</h2>
+      <ul class="check-list">
+        <li>Register for Self Assessment online and choose to be self-employed.</li>
+        <li>You will receive a Unique Taxpayer Reference (UTR) in the post, which can take a few weeks.</li>
+        <li>Activate your online account when the activation code arrives.</li>
+        <li>Make a note of your first filing and payment deadlines.</li>
+      </ul>
+      <h2>Other things to think about</h2>
+      <ul class="feature-list">
+        <li><strong>National Insurance:</strong> self-employed people pay Class 2 and Class 4 depending on profits and current rules.</li>
+        <li><strong>Records:</strong> keep every sale and expense from day one. Our <a href="/blog/self-employed-records-checklist/">records checklist</a> shows what to hold.</li>
+        <li><strong>A separate bank account:</strong> not a legal requirement for sole traders, but it makes record keeping much easier.</li>
+        <li><strong>Insurance:</strong> depending on the work, you may need public liability or professional indemnity cover.</li>
+        <li><strong>VAT:</strong> you must register if your taxable turnover goes over the threshold. See <a href="/blog/when-do-you-need-to-register-for-vat/">when you need to register for VAT</a>.</li>
+      </ul>
+      <h2>Set money aside for tax</h2>
+      <p>As a sole trader, no tax is taken from your income as you earn it, so the bill arrives later. A common approach is to move a percentage of each payment into a separate account. Your accountant can suggest a figure based on your profit. Read our <a href="/blog/self-assessment-deadlines-and-penalties/">Self Assessment deadlines guide</a> to see when payments are due.</p>
+      <h2>Sole trader or company?</h2>
+      <p>You can start as a sole trader and move to a limited company later. Our guide to <a href="/blog/sole-trader-or-limited-company/">sole trader or limited company</a> covers the trade-offs. If you are starting in Hull or East Yorkshire, see our <a href="/services/sole-trader-accounts/">sole trader accounts service</a> or <a href="/contact/">get in touch</a>.</p>
+`
+  },
+  {
+    slug: "payments-on-account-explained",
+    title: "Payments on account explained: why your tax bill is higher in January",
+    seoTitle: "Payments on Account Explained",
+    date: "2026-11-10",
+    modified: "2026-11-10",
+    category: "Self Assessment",
+    summary: "What payments on account are, why they catch out first-time Self Assessment filers and how to plan for the January and July payments.",
+    image: "/assets/hull-jt-accountancy.jpg",
+    fact: { title: "Two advance payments, one balancing payment", text: "Payments on account are advance payments towards next year's tax, each normally half of this year's bill." },
+    sidebar: { title: "Surprised by a bigger bill?", text: "JT Accountancy can work out your payments on account and help you plan the cash for January and July.", button: "Ask about tax planning" },
+    sources: {
+      text: "The rules and thresholds for payments on account can change. Check the current position on GOV.UK or ask us about your own figures.",
+      links: [
+        { label: "GOV.UK: understand your Self Assessment tax bill", href: "https://www.gov.uk/understand-self-assessment-bill" },
+        { label: "GOV.UK: Self Assessment payments on account", href: "https://www.gov.uk/understand-self-assessment-bill/payments-on-account" }
+      ]
+    },
+    body: `
+      <p><strong>Payments on account are advance payments towards your next Self Assessment tax bill, and they are the reason many people owe far more than expected in January.</strong> They are normally due on 31 January and 31 July.</p>
+      <h2>How they work</h2>
+      <p>HMRC bases your payments on account on your last tax bill. You normally make two payments, each half of your previous year's bill, one on 31 January during the tax year and one on 31 July after it. When you file your return, any difference is settled with a balancing payment, usually the following 31 January.</p>
+      <h2>Why the first year feels so heavy</h2>
+      <p>In the first year you pay tax, you owe the full bill for that year, and the first payment on account towards the following year. That can nearly double the amount due on the first 31 January. It is not an additional tax, because it is an advance payment on next year's bill, but it does need cash.</p>
+      <h2>An example in plain terms</h2>
+      <ul class="feature-list">
+        <li>Year one: your tax bill is £4,000. On 31 January you pay £4,000 plus a first payment on account of £2,000, so £6,000 in total.</li>
+        <li>On 31 July you pay the second payment on account of £2,000.</li>
+        <li>Year two: if your actual bill is again £4,000, the payments on account have covered it and there is nothing more to pay.</li>
+      </ul>
+      <h2>Who does not have to make them</h2>
+      <p>Payments on account are normally not required if your previous Self Assessment bill was below a set amount, or if most of your tax was already deducted at source, for example through PAYE. Check the current limits, because HMRC can change them.</p>
+      <h2>If your income drops</h2>
+      <ul class="check-list">
+        <li>If you expect a lower bill, you can apply to reduce your payments on account.</li>
+        <li>Do not reduce them by more than is justified, because HMRC can charge interest and penalties if you underpay.</li>
+        <li>Any overpayment is normally refunded or credited after you file.</li>
+      </ul>
+      <h2>How to plan</h2>
+      <p>Put aside a share of each payment you receive throughout the year, and remember that the January bill may include an advance payment as well as the tax for the year just ended. Our guide to <a href="/blog/self-assessment-deadlines-and-penalties/">Self Assessment deadlines and penalties</a> lists the key dates.</p>
+      <p>If you would like your bill forecast in advance, see our <a href="/services/personal-tax-returns/">personal tax returns service</a> and <a href="/services/tax-planning/">tax planning</a> in Hull and East Yorkshire.</p>
+`
+  },
   {
     slug: "small-business-payroll-guide",
     title: "Running payroll for a small business: what each pay run involves",
