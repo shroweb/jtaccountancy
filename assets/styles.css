@@ -3588,3 +3588,22 @@ h3 {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* Mobile hero legibility: keep the photo dimmed behind the text ------- */
+@media (max-width: 980px) {
+  .hero::before {
+    animation: none !important;
+    transform: none !important;
+    opacity: .22 !important;
+  }
+
+  .hero h1,
+  .hero-copy,
+  .hero-subtitle {
+    text-shadow: 0 1px 14px rgba(8, 18, 28, .55);
+  }
+
+  .hero-copy {
+    color: rgba(255, 255, 255, .92);
+  }
+}
