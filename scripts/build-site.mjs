@@ -5,7 +5,7 @@ import { pageAreas, pageServices, pairCopy, pairExtras } from "./area-service-da
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const siteUrl = "https://jtaccountancy.co.uk";
-const siteUpdated = "2026-09-25";
+const siteUpdated = "2026-11-19";
 const companyNumber = "14191257";
 const companiesHouseUrl = "https://find-and-update.company-information.service.gov.uk/company/14191257";
 const jordanLinkedInUrl = "https://uk.linkedin.com/in/jordan-taylor-8251b1152";
@@ -1686,6 +1686,7 @@ const testimonials = [
 
 const nav = [
   ["/about/", "About"],
+  ["/team/", "Team"],
   ["/services/", "Services"],
   ["/blog/", "Blog"],
   ["/contact/", "Contact"]
@@ -2301,6 +2302,39 @@ const areaServicePairs = pageAreas.flatMap((areaSlug) => pageServices.map((entry
 
 const areaServiceUrl = (areaSlug, serviceSlug) => areaServicePairs.find((pair) => pair.area.slug === areaSlug && pair.service.slug === serviceSlug)?.path;
 
+const teamMembers = [
+  { slug: "jordan-taylor", name: "Jordan Taylor", role: "Founder" },
+  { slug: "courtney-jackson", name: "Courtney Jackson" },
+  { slug: "matty-thomas", name: "Matty Thomas" },
+  { slug: "isaac-bateman", name: "Isaac Bateman" },
+  { slug: "demi-leigh-holder-bolton", name: "Demi-Leigh Holder Bolton" },
+  { slug: "jake-overton", name: "Jake Overton" },
+  { slug: "maisie-robertson", name: "Maisie Robertson" },
+  { slug: "terry-willerton", name: "Terry Willerton" }
+];
+
+const teamGrid = (members = teamMembers) => `<ul class="team-grid">${members.map((member) => `
+      <li class="team-card">
+        <div class="team-photo"><img src="/assets/team-${member.slug}.jpg" alt="${esc(member.name)}, JT Accountancy team member in Hull" width="640" height="960" loading="lazy" decoding="async"></div>
+        <h3>${esc(member.name)}</h3>
+        <p>${esc(member.role || "JT Accountancy team")}</p>
+      </li>`).join("")}
+    </ul>`;
+
+const teamSection = ({ alt = false, heading = "The people behind your accounts.", intro } = {}) => `<section class="section${alt ? " alt" : ""}">
+    <div class="section-inner">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Meet the team</p>
+          <h2>${heading}</h2>
+        </div>
+        <p>${intro || `A team of ${teamMembers.length} working together so your accounts, tax and deadlines are always in good hands.`}</p>
+      </div>
+      ${teamGrid()}
+      <div class="section-actions"><a class="button secondary" href="/team/">Meet the team</a></div>
+    </div>
+  </section>`;
+
 const home = layout({
   title: "JT Accountancy | Accountant in Hull for Small Businesses",
   description: "JT Accountancy in Hull provides accounts, bookkeeping, payroll, VAT and tax return support for small businesses, sole traders and individuals.",
@@ -2357,6 +2391,7 @@ const home = layout({
       <div class="portrait"><img src="/assets/jt-jordan-desk.jpeg" alt="Jordan Taylor working at the JT Accountancy office in Hull"${imageAttrs("/assets/jt-jordan-desk.jpeg")} loading="lazy" decoding="async"></div>
     </div>
   </section>
+  ${teamSection({ alt: true })}
   <section class="section navy reviews-section">
     <div class="section-inner">
       <div class="section-head quote-head">
@@ -2397,6 +2432,47 @@ const home = layout({
   ${cta()}`
 });
 
+const teamPage = layout({
+  title: "Meet the Team | JT Accountancy Hull",
+  description: "Meet Jordan Taylor and the JT Accountancy team in Hull, the people who look after the accounts, tax returns and deadlines for our clients.",
+  pathName: "/team/",
+  pageType: "AboutPage",
+  schema: [
+    breadcrumbSchema([{ label: "About", href: "/about/" }, { label: "Meet the team", href: "/team/" }]),
+    ...teamMembers.filter((member) => member.slug !== "jordan-taylor").map((member) => ({
+      "@type": "Person",
+      name: member.name,
+      image: `${siteUrl}/assets/img/team-${member.slug}-1200.webp`,
+      worksFor: { "@id": `${siteUrl}/#business` },
+      url: `${siteUrl}/team/`
+    }))
+  ],
+  body: `${pageHero({
+    eyebrow: "Our team",
+    title: "Meet the JT Accountancy team.",
+    summary: "Jordan Taylor founded JT Accountancy in 2022 and has built a team of eight in Hull. Here are the people you will speak to when you call, email or pop in to the office.",
+    breadcrumbs: [{ label: "About", href: "/about/" }, { label: "Meet the team" }],
+    fact: { title: "Friendly, local and easy to reach", text: "Call the Bond Street office or send us a message and one of the team will get back to you.", cta: "Get in touch" }
+  })}
+  <section class="section">
+    <div class="section-inner">
+      ${teamGrid()}
+    </div>
+  </section>
+  <section class="section alt">
+    <div class="section-inner split">
+      <div class="prose">
+        <p class="eyebrow">How we work</p>
+        <h2>One team, one point of contact for your questions.</h2>
+        <p>Clients deal directly with Jordan and the team, so you get accurate work, clear replies and no last-minute rush around deadlines. Read more <a href="/about/">about JT Accountancy</a> or see the <a href="/services/">services we offer</a>.</p>
+        <div class="section-actions"><a class="button" href="/contact/">Book a free initial chat</a></div>
+      </div>
+      <div class="portrait"><img src="/assets/jt-bond-street-team.jpeg" alt="JT Accountancy team outside the Bond Street office in Hull"${imageAttrs("/assets/jt-bond-street-team.jpeg")} loading="lazy" decoding="async"></div>
+    </div>
+  </section>
+  ${cta()}`
+});
+
 const about = layout({
   title: "About JT Accountancy | Jordan Taylor, Accountant in Hull",
   description: "Learn about JT Accountancy in Hull, run by Jordan Taylor and supporting small businesses, sole traders and personal tax clients.",
@@ -2434,6 +2510,7 @@ const about = layout({
       <div class="portrait"><img src="/assets/jt-office-director.jpeg" alt="Jordan Taylor at the JT Accountancy office in Hull"${imageAttrs("/assets/jt-office-director.jpeg")} loading="lazy" decoding="async"></div>
     </div>
   </section>
+  ${teamSection()}
   <section class="section alt">
     <div class="section-inner">
       <div class="section-head">
@@ -2961,6 +3038,7 @@ function areaServicePage(pair) {
 const pages = [
   ["/index.html", home],
   ["/about/index.html", about],
+  ["/team/index.html", teamPage],
   ["/services/index.html", servicesIndex],
   ["/locations/index.html", locationsIndex],
   ["/blog/index.html", blogIndex],
@@ -2973,6 +3051,7 @@ const pages = [
 
 await Promise.all([
   rm(path.join(root, "about"), { recursive: true, force: true }),
+  rm(path.join(root, "team"), { recursive: true, force: true }),
   rm(path.join(root, "services"), { recursive: true, force: true }),
   rm(path.join(root, "locations"), { recursive: true, force: true }),
   rm(path.join(root, "blog"), { recursive: true, force: true }),
