@@ -1,11 +1,22 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "jtaccountancy",
-  "compatibility_date": "2026-05-26",
+  "compatibility_date": "2026-09-25",
   "main": "worker.js",
+  "routes": [
+    {
+      "pattern": "jtaccountancy.co.uk",
+      "custom_domain": true
+    },
+    {
+      "pattern": "www.jtaccountancy.co.uk",
+      "custom_domain": true
+    }
+  ],
   "assets": {
     "directory": ".",
-    "binding": "ASSETS"
+    "binding": "ASSETS",
+    "run_worker_first": true
   },
   "observability": {
     "enabled": true

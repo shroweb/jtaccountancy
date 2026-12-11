@@ -5,7 +5,13 @@
   "type": "module",
   "scripts": {
     "build": "node scripts/build-site.mjs",
-    "dev": "php -S 127.0.0.1:8088"
+    "dev": "php -S 127.0.0.1:8088",
+    "index": "node scripts/notify-search-engines.mjs",
+    "index:auth": "node scripts/notify-search-engines.mjs --auth",
+    "index:all": "node scripts/notify-search-engines.mjs --all",
+    "index:dry": "node scripts/notify-search-engines.mjs --dry-run",
+    "index:inspect": "node scripts/notify-search-engines.mjs --inspect",
+    "deploy": "npm run build && npx wrangler deploy && npm run index"
   },
   "dependencies": {
     "@fortawesome/fontawesome-free": "^7.2.0"
