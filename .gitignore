@@ -4,3 +4,10 @@ node_modules/
 .DS_Store
 npm-debug.log*
 assets/WhatsApp Image*.jpeg
+.env
+.env.local
+.env.*.local
+google-service-account.json
+*-service-account*.json
+google-oauth-client.json
+client_secret_*.json

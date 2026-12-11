@@ -15,3 +15,11 @@ wrangler.jsonc
 **/.DS_Store
 /assets/WhatsApp Image*
 /assets/screenshot_*
+/reports/**
+/.env
+/.env.*
+/.indexed-urls.json
+/google-service-account.json
+/*-service-account*.json
+/google-oauth-client.json
+/client_secret_*.json

@@ -5,7 +5,7 @@ import { pageAreas, pageServices, pairCopy, pairExtras } from "./area-service-da
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const siteUrl = "https://jtaccountancy.co.uk";
-const siteUpdated = "2026-11-19";
+const siteUpdated = "2026-12-08";
 const companyNumber = "14191257";
 const companiesHouseUrl = "https://find-and-update.company-information.service.gov.uk/company/14191257";
 const jordanLinkedInUrl = "https://uk.linkedin.com/in/jordan-taylor-8251b1152";
@@ -193,6 +193,11 @@ const serviceSeoTitleBySlug = {
 };
 
 const blogRelatedServices = {
+  "tax-return-hull": [["Personal tax returns", "/services/personal-tax-returns/"], ["Sole trader accounts", "/services/sole-trader-accounts/"], ["Tax planning", "/services/tax-planning/"]],
+  "hull-accountant": [["Limited company accounts", "/services/limited-company-accounts/"], ["Sole trader accounts", "/services/sole-trader-accounts/"], ["Bookkeeping services", "/services/bookkeeping/"]],
+  "hull-accounting": [["Management accounts", "/services/management-accounts/"], ["Limited company accounts", "/services/limited-company-accounts/"], ["VAT returns", "/services/vat-returns/"]],
+  "bookkeeping-in-hull": [["Bookkeeping services", "/services/bookkeeping/"], ["VAT returns", "/services/vat-returns/"], ["Management accounts", "/services/management-accounts/"]],
+  "payroll-in-hull": [["Payroll services", "/services/payroll/"], ["Bookkeeping services", "/services/bookkeeping/"], ["Limited company accounts", "/services/limited-company-accounts/"]],
   "director-salary-and-dividends": [["Limited company accounts", "/services/limited-company-accounts/"], ["Tax planning", "/services/tax-planning/"], ["Payroll services", "/services/payroll/"]],
   "sole-trader-allowable-expenses": [["Sole trader accounts", "/services/sole-trader-accounts/"], ["Bookkeeping services", "/services/bookkeeping/"], ["Personal tax returns", "/services/personal-tax-returns/"]],
   "corporation-tax-deadlines-guide": [["Company tax returns", "/services/company-tax-returns/"], ["Limited company accounts", "/services/limited-company-accounts/"], ["Tax planning", "/services/tax-planning/"]],
@@ -228,6 +233,12 @@ const serviceRelatedGuides = {
 };
 
 [
+  ["bookkeeping", "Bookkeeping in Hull", "/blog/bookkeeping-in-hull/"],
+  ["payroll", "Payroll in Hull", "/blog/payroll-in-hull/"],
+  ["personal-tax-returns", "Tax return in Hull", "/blog/tax-return-hull/"],
+  ["limited-company-accounts", "Hull accounting through the year", "/blog/hull-accounting/"],
+  ["sole-trader-accounts", "Hull accounting through the year", "/blog/hull-accounting/"],
+  ["sole-trader-accounts", "Choosing a Hull accountant", "/blog/hull-accountant/"],
   ["vat-returns", "When do you need to register for VAT?", "/blog/when-do-you-need-to-register-for-vat/"],
   ["bookkeeping", "When do you need to register for VAT?", "/blog/when-do-you-need-to-register-for-vat/"],
   ["bookkeeping", "How much does an accountant cost in Hull?", "/blog/how-much-does-an-accountant-cost-in-hull/"],
@@ -417,6 +428,226 @@ const locationServiceSlugs = ["limited-company-accounts", "sole-trader-accounts"
 
 const blogPosts = [
   {
+    slug: "tax-return-hull",
+    title: "Tax return in Hull: what to gather before 31 January 2027",
+    seoTitle: "Tax Return Hull: Self Assessment Help",
+    date: "2026-12-08",
+    modified: "2026-12-08",
+    category: "Self Assessment",
+    summary: "Need a tax return done in Hull? What to gather for the 2025/26 Self Assessment return, how the process works and what to do if you are running late.",
+    image: "/assets/jt-jordan-desk.jpeg",
+    fact: { title: "31 January 2027", text: "The online filing and payment deadline for the 2025/26 tax year. It falls on a Sunday, so plan to finish well before it." },
+    sidebar: { title: "Want your return done?", text: "JT Accountancy prepares and submits Self Assessment returns for people in Hull and East Yorkshire.", button: "Ask about your tax return" },
+    sources: {
+      text: "Deadlines and penalty rules come from HMRC and can change. Check the current position on GOV.UK.",
+      links: [
+        { label: "GOV.UK: Self Assessment tax returns", href: "https://www.gov.uk/self-assessment-tax-returns" },
+        { label: "GOV.UK: check if you need to send a tax return", href: "https://www.gov.uk/check-if-you-need-tax-return" }
+      ]
+    },
+    body: `
+      <p><strong>If you need to file a Self Assessment tax return for 2025/26, the online deadline is 31 January 2027, and the tax due is normally payable the same day.</strong> That return covers 6 April 2025 to 5 April 2026. Most of the work is gathering the right records, so start there.</p>
+      <h2>Who in Hull usually needs to file</h2>
+      <ul class="check-list">
+        <li>Sole traders and partners in a business partnership.</li>
+        <li>Landlords with rental income to report.</li>
+        <li>People with untaxed income, such as side work alongside a job.</li>
+        <li>Some company directors, particularly those receiving dividends.</li>
+        <li>Anyone HMRC has asked to send a return.</li>
+      </ul>
+      <p>If you are unsure, use the GOV.UK checker linked below before you assume either way.</p>
+      <h2>What to gather</h2>
+      <ul class="feature-list">
+        <li><strong>Your Unique Taxpayer Reference</strong> and National Insurance number.</li>
+        <li><strong>Employment forms:</strong> your P60, plus a P45 or P11D if you have one.</li>
+        <li><strong>Business records:</strong> sales, expenses, bank statements and any mileage log.</li>
+        <li><strong>Rental records:</strong> rent received, agent statements, repairs, insurance and mortgage interest.</li>
+        <li><strong>Other income:</strong> savings interest, dividends and gains on anything you sold.</li>
+        <li><strong>Reliefs:</strong> pension contributions and Gift Aid donations.</li>
+      </ul>
+      <h2>How the process works with us</h2>
+      <p>We review your income sources, tell you what is missing, prepare the return and check the allowances and reliefs that apply. You see the figures and the amount to pay before anything goes to HMRC. We then submit it and help you plan the payment.</p>
+      <h2>New to Self Assessment?</h2>
+      <p>You normally need to tell HMRC by 5 October after the tax year. If you missed that date for 2025/26, register now rather than waiting, because your reference number takes time to arrive. Our guide to <a href="/blog/register-as-self-employed-uk/">registering as self-employed</a> explains the steps.</p>
+      <h2>If January is already close</h2>
+      <p>A late return normally brings an automatic £100 penalty, even if there is no tax to pay, and further charges build up over time. Interest is charged on late payments. File as early as you can, and read about <a href="/blog/self-assessment-deadlines-and-penalties/">Self Assessment deadlines and penalties</a>. If your bill is higher than expected, <a href="/blog/payments-on-account-explained/">payments on account</a> are often the reason.</p>
+      <p>See our <a href="/services/personal-tax-returns/">personal tax returns service</a>, or <a href="/contact/">get in touch</a> to book a free initial chat at our Bond Street office or remotely.</p>
+`
+  },
+  {
+    slug: "hull-accountant",
+    title: "Choosing a Hull accountant: what to ask before you decide",
+    seoTitle: "Hull Accountant: How to Choose One",
+    date: "2026-12-08",
+    modified: "2026-12-08",
+    category: "Choosing an accountant",
+    summary: "How to choose a Hull accountant for your business: the questions to ask, what a good answer sounds like and what to have ready for a first chat.",
+    image: "/assets/jt-bond-street-team.jpeg",
+    fact: { title: "Ask who you will speak to", text: "Knowing your day-to-day contact tells you more about a firm than a list of services." },
+    sidebar: { title: "Looking for a Hull accountant?", text: "Meet Jordan and the team at 66 Bond Street, or talk to us remotely. The first chat is free.", button: "Book a free initial chat" },
+    sources: {
+      text: "If you want to check an accountant's supervision or credentials, these official pages are a starting point.",
+      links: [
+        { label: "GOV.UK: money laundering supervision for accountancy service providers", href: "https://www.gov.uk/guidance/money-laundering-regulations-accountancy-service-providers" },
+        { label: "GOV.UK: appoint someone to deal with HMRC for you", href: "https://www.gov.uk/appoint-tax-agent" }
+      ]
+    },
+    body: `
+      <p><strong>The right Hull accountant is one who handles the work you actually have, answers in plain English and tells you what they need from you before a deadline arrives.</strong> A short first conversation is usually enough to tell.</p>
+      <h2>Start with what you need</h2>
+      <p>A sole trader with one income stream needs something different from a limited company with staff and VAT. Write down which of these apply: year-end accounts, tax returns, bookkeeping, VAT, payroll, CIS or planning. It makes quotes easier to compare.</p>
+      <h2>Questions worth asking</h2>
+      <ul class="feature-list">
+        <li><strong>Who will be my contact?</strong> You should get a name, not just an inbox.</li>
+        <li><strong>What is included in the fee?</strong> Ask what costs extra, such as HMRC queries or catching up old records.</li>
+        <li><strong>How will you remind me about deadlines?</strong> Ask when they want your records, not only when the filing is due.</li>
+        <li><strong>How do I send records?</strong> Software, email or dropping them in should all be discussed up front.</li>
+        <li><strong>Have you worked with businesses like mine?</strong> Construction, property and retail each have their own details.</li>
+      </ul>
+      <h2>Local or remote?</h2>
+      <p>Plenty of work can be done online. A local office helps when you would rather bring paperwork in, talk through a decision face to face or sit down at year end. Ideally you get both.</p>
+      <h2>Signs to look elsewhere</h2>
+      <ul class="check-list">
+        <li>Vague answers about fees or what is covered.</li>
+        <li>Promises of a particular tax saving before seeing your figures.</li>
+        <li>Slow replies before you have even signed up.</li>
+      </ul>
+      <h2>Already have an accountant?</h2>
+      <p>Changing is usually straightforward. See <a href="/blog/how-to-switch-accountants/">how to switch accountants</a>, and for budgeting read <a href="/blog/how-much-does-an-accountant-cost-in-hull/">how much an accountant costs in Hull</a>.</p>
+      <p>JT Accountancy supports small businesses and individuals across Hull and East Yorkshire. <a href="/team/">Meet the team</a> or <a href="/contact/">arrange a free initial chat</a>.</p>
+`
+  },
+  {
+    slug: "hull-accounting",
+    title: "Hull accounting: a year-round plan for small businesses",
+    seoTitle: "Hull Accounting: A Small Business Year",
+    date: "2026-12-08",
+    modified: "2026-12-08",
+    category: "Small business",
+    summary: "What good accounting looks like across the year for a small Hull business: monthly habits, quarterly checks and the year-end jobs that matter.",
+    image: "/assets/jt-branded-office.jpeg",
+    fact: { title: "Little and often", text: "An hour of record keeping each month saves a scramble at year end." },
+    sidebar: { title: "Want help through the year?", text: "JT Accountancy can look after your accounts, tax, VAT and payroll from one office on Bond Street.", button: "Talk to us" },
+    sources: {
+      text: "Filing dates depend on your business structure and year end. Confirm yours on GOV.UK.",
+      links: [
+        { label: "GOV.UK: running a limited company", href: "https://www.gov.uk/running-a-limited-company" },
+        { label: "GOV.UK: business records if you are self-employed", href: "https://www.gov.uk/self-employed-records" }
+      ]
+    },
+    body: `
+      <p><strong>Accounting is not only the once-a-year job of preparing figures. For a small Hull business it works best as a simple routine: keep records monthly, check the position quarterly and plan before the year ends.</strong></p>
+      <h2>Every month</h2>
+      <ul class="check-list">
+        <li>Record sales and costs and keep the receipts.</li>
+        <li>Match your records to the business bank account.</li>
+        <li>Chase unpaid invoices.</li>
+        <li>Run payroll and report it to HMRC if you employ people.</li>
+        <li>Move money aside for tax.</li>
+      </ul>
+      <h2>Every quarter</h2>
+      <ul class="feature-list">
+        <li><strong>VAT:</strong> prepare and check the return if you are registered. If not, watch your rolling 12 month turnover.</li>
+        <li><strong>Profit and cash:</strong> compare what you earned with what is in the bank.</li>
+        <li><strong>Making Tax Digital:</strong> if it applies to you for Income Tax, send your quarterly updates. See our <a href="/blog/making-tax-digital-income-tax/">Making Tax Digital guide</a>.</li>
+      </ul>
+      <h2>Before your year end</h2>
+      <p>This is when there is still time to act. Look at equipment you plan to buy, pension contributions and, for companies, how directors are paying themselves. Once the year has closed, many of those choices are gone.</p>
+      <h2>After your year end</h2>
+      <p>A private limited company normally has nine months to file accounts with Companies House. Corporation Tax is usually due nine months and one day after the accounting period, and the company tax return within twelve months. First-year filings can differ. Sole traders report through Self Assessment, with the online deadline on 31 January after the tax year.</p>
+      <h2>When to bring in help</h2>
+      <p>If records are slipping, you are close to the VAT threshold, you are taking on staff or you cannot tell whether you are making money, it is worth talking to someone. <a href="/services/management-accounts/">Management accounts</a> give you figures during the year, while <a href="/services/limited-company-accounts/">limited company accounts</a> and <a href="/services/sole-trader-accounts/">sole trader accounts</a> cover the year end.</p>
+      <p>JT Accountancy works with businesses across Hull and East Yorkshire. <a href="/contact/">Book a free initial chat</a>.</p>
+`
+  },
+  {
+    slug: "bookkeeping-in-hull",
+    title: "Bookkeeping in Hull: when to hand it over and what to expect",
+    seoTitle: "Bookkeeping in Hull for Small Businesses",
+    date: "2026-12-08",
+    modified: "2026-12-08",
+    category: "Bookkeeping",
+    summary: "Thinking about getting help with bookkeeping in Hull? The signs it is time, what we need from you and how a catch-up on old records works.",
+    image: "/assets/jt-accounts-work.jpeg",
+    fact: { title: "Tidy books, better decisions", text: "Up-to-date records show what you are owed, what you owe and what you can afford." },
+    sidebar: { title: "Behind on your books?", text: "JT Accountancy can catch up your records and keep them current.", button: "Ask about bookkeeping" },
+    sources: {
+      text: "Record keeping rules differ for companies and the self-employed. These official pages set them out.",
+      links: [
+        { label: "GOV.UK: business records if you are self-employed", href: "https://www.gov.uk/self-employed-records" },
+        { label: "GOV.UK: company and accounting records", href: "https://www.gov.uk/running-a-limited-company/company-and-accounting-records" }
+      ]
+    },
+    body: `
+      <p><strong>It is time to hand over your bookkeeping when it is regularly late, taking up your evenings or leaving you unsure what is in the pot for tax.</strong> Help does not have to mean giving up sight of your own figures.</p>
+      <h2>Signs it is time</h2>
+      <ul class="check-list">
+        <li>Receipts are in the van, your wallet and a drawer.</li>
+        <li>The bank account has not been reconciled for months.</li>
+        <li>VAT returns are a last-minute rush.</li>
+        <li>You are not sure who still owes you money.</li>
+      </ul>
+      <h2>What bookkeeping support covers</h2>
+      <ul class="feature-list">
+        <li><strong>Sales and purchase records</strong> entered and organised.</li>
+        <li><strong>Bank reconciliation</strong> so the books agree with the account.</li>
+        <li><strong>Cloud software support</strong> if you use it or want to start.</li>
+        <li><strong>Receipts and expenses</strong> kept where they can be found.</li>
+        <li><strong>Regular reviews</strong> to catch gaps before they grow.</li>
+      </ul>
+      <h2>What we will need from you</h2>
+      <p>Bank statements or a bank feed, sales invoices, purchase receipts, details of any cash taken or spent, and a note of anything unusual, such as a loan or a vehicle purchase.</p>
+      <h2>Catching up a backlog</h2>
+      <p>Do not wait until everything is sorted before asking. Gather what you have, tell us the period that is missing and we can work through it in order, flagging anything that needs your answer. Starting before the year end gives more time to find missing items.</p>
+      <h2>Doing some of it yourself</h2>
+      <p>Many owners raise invoices and photograph receipts, then leave reconciliation and checking to an accountant. Agree who does what, so nothing is entered twice or missed. For the difference between the two roles, read <a href="/blog/bookkeeping-vs-accounting/">bookkeeping vs accounting</a>.</p>
+      <p>See our <a href="/services/bookkeeping/">bookkeeping services</a> for Hull and East Yorkshire, or <a href="/contact/">get in touch</a>.</p>
+`
+  },
+  {
+    slug: "payroll-in-hull",
+    title: "Payroll in Hull: how outsourcing your pay runs works",
+    seoTitle: "Payroll in Hull: Outsourcing Explained",
+    date: "2026-12-08",
+    modified: "2026-12-08",
+    category: "Payroll",
+    summary: "What happens when you outsource payroll in Hull: what you send each period, what gets done for you, what stays your responsibility and how to switch.",
+    image: "/assets/jt-team-laptop.jpeg",
+    fact: { title: "Report on or before payday", text: "HMRC expects a Full Payment Submission on or before the day your staff are paid." },
+    sidebar: { title: "Thinking of outsourcing?", text: "JT Accountancy runs weekly and monthly payroll for small employers.", button: "Talk about payroll" },
+    sources: {
+      text: "Employer rates, thresholds and deadlines change. Check the current rules on GOV.UK.",
+      links: [
+        { label: "GOV.UK: running payroll", href: "https://www.gov.uk/running-payroll" },
+        { label: "GOV.UK: workplace pensions for employers", href: "https://www.gov.uk/workplace-pensions-employers" }
+      ]
+    },
+    body: `
+      <p><strong>Outsourcing payroll means you tell your accountant what changed each pay period, and they produce the payslips and send the figures to HMRC.</strong> You remain the employer, so accurate information and paying on time still sit with you.</p>
+      <h2>What you send each period</h2>
+      <ul class="check-list">
+        <li>Hours, overtime, bonuses and commission.</li>
+        <li>New starters and leavers.</li>
+        <li>Sickness, parental leave and other absence.</li>
+        <li>Pay rate changes and agreed deductions.</li>
+      </ul>
+      <h2>What gets done for you</h2>
+      <ul class="feature-list">
+        <li><strong>Payslips and payroll reports</strong> for weekly or monthly runs.</li>
+        <li><strong>RTI submissions</strong> to HMRC.</li>
+        <li><strong>Starter and leaver processing.</strong></li>
+        <li><strong>Workplace pension coordination.</strong></li>
+      </ul>
+      <h2>What stays with you</h2>
+      <p>Paying your staff, paying HMRC and the pension provider on time, checking right to work and meeting minimum wage rules remain your responsibility as employer. Agree a cut-off date for changes that leaves time to check the payslips before payday.</p>
+      <h2>Moving payroll mid-year</h2>
+      <p>You do not have to wait for April. The new provider needs your PAYE references, employee details, tax codes, year-to-date figures and pension scheme information. Pick a clean changeover date so no pay period is reported twice or missed.</p>
+      <h2>Directors on their own</h2>
+      <p>A one-director company can need payroll too, depending on how the salary is set. Our guide to <a href="/blog/director-salary-and-dividends/">director salary and dividends</a> explains the choice.</p>
+      <p>For the steps in each pay run, see <a href="/blog/small-business-payroll-guide/">running payroll for a small business</a>. To hand it over, look at our <a href="/services/payroll/">payroll services</a> in Hull or <a href="/contact/">contact us</a>.</p>
+`
+  },
+  {
     slug: "director-salary-and-dividends",
     title: "Director salary and dividends: how to pay yourself from a limited company",
     seoTitle: "Director Salary vs Dividends",
@@ -424,7 +655,7 @@ const blogPosts = [
     modified: "2026-11-13",
     category: "Limited Companies",
     summary: "How limited company directors can take money out through salary and dividends, and what to think about before choosing a mix.",
-    image: "/assets/jt-team-advice.jpeg",
+    image: "/assets/jt-company-tax.jpeg",
     fact: { title: "Salary and dividends are taxed differently", text: "Salary is a business cost taxed through payroll. Dividends come from profits that have already been taxed." },
     sidebar: { title: "Unsure how to pay yourself?", text: "JT Accountancy can work out a sensible salary and dividend mix and keep the paperwork in order.", button: "Talk about director pay" },
     sources: {
