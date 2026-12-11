@@ -184,11 +184,13 @@ const serviceH1BySlug = {
 };
 
 const serviceSeoTitleBySlug = {
+  "limited-company-accounts": "Limited Company Accountant in Hull | JT Accountancy",
+  "sole-trader-accounts": "Sole Trader Accountant in Hull | JT Accountancy",
   "personal-tax-returns": "Self Assessment Tax Returns in Hull | JT Accountancy",
   bookkeeping: "Bookkeeping Services in Hull | JT Accountancy",
-  "vat-returns": "VAT Return Services in Hull | JT Accountancy",
+  "vat-returns": "VAT Accountant in Hull | VAT Returns | JT Accountancy",
   payroll: "Payroll Services in Hull for Small Employers | JT Accountancy",
-  "cis-returns": "CIS Return Services in Hull | JT Accountancy",
+  "cis-returns": "CIS Accountant in Hull | CIS Returns | JT Accountancy",
   "tax-planning": "Business and Personal Tax Planning in Hull | JT Accountancy"
 };
 
@@ -280,7 +282,8 @@ const serviceRelatedGuides = {
 const locations = [
   {
     slug: "accountants-hull",
-    title: "Accountants in Hull",
+    title: "Accountants in Hull city centre",
+    seoTitle: "Hull City Centre Accountant on Bond Street",
     place: "Hull",
     localDetails: ["City-centre appointments are available at the Bond Street office.", "Support is available to traders around Hull's city centre, industrial estates and surrounding neighbourhoods.", "Clients can deliver records in person or work remotely."],
     localFaq: ["Where is the Hull office?", "JT Accountancy is based at 66 Bond Street in Hull city centre. Arrange a time before visiting so the right team member is available."],
@@ -430,7 +433,7 @@ const blogPosts = [
   {
     slug: "tax-return-hull",
     title: "Tax return in Hull: what to gather before 31 January 2027",
-    seoTitle: "Tax Return Hull: Self Assessment Help",
+    seoTitle: "Self Assessment Checklist for 31 January 2027",
     date: "2026-12-08",
     modified: "2026-12-08",
     category: "Self Assessment",
@@ -471,13 +474,13 @@ const blogPosts = [
       <p>You normally need to tell HMRC by 5 October after the tax year. If you missed that date for 2025/26, register now rather than waiting, because your reference number takes time to arrive. Our guide to <a href="/blog/register-as-self-employed-uk/">registering as self-employed</a> explains the steps.</p>
       <h2>If January is already close</h2>
       <p>A late return normally brings an automatic £100 penalty, even if there is no tax to pay, and further charges build up over time. Interest is charged on late payments. File as early as you can, and read about <a href="/blog/self-assessment-deadlines-and-penalties/">Self Assessment deadlines and penalties</a>. If your bill is higher than expected, <a href="/blog/payments-on-account-explained/">payments on account</a> are often the reason.</p>
-      <p>See our <a href="/services/personal-tax-returns/">personal tax returns service</a>, or <a href="/contact/">get in touch</a> to book a free initial chat at our Bond Street office or remotely.</p>
+      <p>See our <a href="/services/personal-tax-returns/">Self Assessment tax returns in Hull</a>, or <a href="/contact/">get in touch</a> to book a free initial chat at our Bond Street office or remotely.</p>
 `
   },
   {
     slug: "hull-accountant",
     title: "Choosing a Hull accountant: what to ask before you decide",
-    seoTitle: "Hull Accountant: How to Choose One",
+    seoTitle: "How to Choose an Accountant: Questions to Ask",
     date: "2026-12-08",
     modified: "2026-12-08",
     category: "Choosing an accountant",
@@ -514,13 +517,13 @@ const blogPosts = [
       </ul>
       <h2>Already have an accountant?</h2>
       <p>Changing is usually straightforward. See <a href="/blog/how-to-switch-accountants/">how to switch accountants</a>, and for budgeting read <a href="/blog/how-much-does-an-accountant-cost-in-hull/">how much an accountant costs in Hull</a>.</p>
-      <p>JT Accountancy supports small businesses and individuals across Hull and East Yorkshire. <a href="/team/">Meet the team</a> or <a href="/contact/">arrange a free initial chat</a>.</p>
+      <p>JT Accountancy are <a href="/">accountants in Hull</a> supporting small businesses and individuals across Hull and East Yorkshire. <a href="/team/">Meet the team</a> or <a href="/contact/">arrange a free initial chat</a>.</p>
 `
   },
   {
     slug: "hull-accounting",
     title: "Hull accounting: a year-round plan for small businesses",
-    seoTitle: "Hull Accounting: A Small Business Year",
+    seoTitle: "A Year-Round Accounting Plan for Small Businesses",
     date: "2026-12-08",
     modified: "2026-12-08",
     category: "Small business",
@@ -557,13 +560,13 @@ const blogPosts = [
       <p>A private limited company normally has nine months to file accounts with Companies House. Corporation Tax is usually due nine months and one day after the accounting period, and the company tax return within twelve months. First-year filings can differ. Sole traders report through Self Assessment, with the online deadline on 31 January after the tax year.</p>
       <h2>When to bring in help</h2>
       <p>If records are slipping, you are close to the VAT threshold, you are taking on staff or you cannot tell whether you are making money, it is worth talking to someone. <a href="/services/management-accounts/">Management accounts</a> give you figures during the year, while <a href="/services/limited-company-accounts/">limited company accounts</a> and <a href="/services/sole-trader-accounts/">sole trader accounts</a> cover the year end.</p>
-      <p>JT Accountancy works with businesses across Hull and East Yorkshire. <a href="/contact/">Book a free initial chat</a>.</p>
+      <p>JT Accountancy works as a <a href="/">small business accountant in Hull</a> for businesses across Hull and East Yorkshire. <a href="/contact/">Book a free initial chat</a>.</p>
 `
   },
   {
     slug: "bookkeeping-in-hull",
     title: "Bookkeeping in Hull: when to hand it over and what to expect",
-    seoTitle: "Bookkeeping in Hull for Small Businesses",
+    seoTitle: "When to Outsource Bookkeeping and What to Expect",
     date: "2026-12-08",
     modified: "2026-12-08",
     category: "Bookkeeping",
@@ -601,13 +604,13 @@ const blogPosts = [
       <p>Do not wait until everything is sorted before asking. Gather what you have, tell us the period that is missing and we can work through it in order, flagging anything that needs your answer. Starting before the year end gives more time to find missing items.</p>
       <h2>Doing some of it yourself</h2>
       <p>Many owners raise invoices and photograph receipts, then leave reconciliation and checking to an accountant. Agree who does what, so nothing is entered twice or missed. For the difference between the two roles, read <a href="/blog/bookkeeping-vs-accounting/">bookkeeping vs accounting</a>.</p>
-      <p>See our <a href="/services/bookkeeping/">bookkeeping services</a> for Hull and East Yorkshire, or <a href="/contact/">get in touch</a>.</p>
+      <p>See our <a href="/services/bookkeeping/">bookkeeping services in Hull</a> and East Yorkshire, or <a href="/contact/">get in touch</a>.</p>
 `
   },
   {
     slug: "payroll-in-hull",
     title: "Payroll in Hull: how outsourcing your pay runs works",
-    seoTitle: "Payroll in Hull: Outsourcing Explained",
+    seoTitle: "Outsourcing Payroll: How It Works for Small Employers",
     date: "2026-12-08",
     modified: "2026-12-08",
     category: "Payroll",
@@ -644,7 +647,7 @@ const blogPosts = [
       <p>You do not have to wait for April. The new provider needs your PAYE references, employee details, tax codes, year-to-date figures and pension scheme information. Pick a clean changeover date so no pay period is reported twice or missed.</p>
       <h2>Directors on their own</h2>
       <p>A one-director company can need payroll too, depending on how the salary is set. Our guide to <a href="/blog/director-salary-and-dividends/">director salary and dividends</a> explains the choice.</p>
-      <p>For the steps in each pay run, see <a href="/blog/small-business-payroll-guide/">running payroll for a small business</a>. To hand it over, look at our <a href="/services/payroll/">payroll services</a> in Hull or <a href="/contact/">contact us</a>.</p>
+      <p>For the steps in each pay run, see <a href="/blog/small-business-payroll-guide/">running payroll for a small business</a>. To hand it over, look at our <a href="/services/payroll/">payroll services in Hull</a> or <a href="/contact/">contact us</a>.</p>
 `
   },
   {
@@ -2567,8 +2570,8 @@ const teamSection = ({ alt = false, heading = "The people behind your accounts."
   </section>`;
 
 const home = layout({
-  title: "JT Accountancy | Accountant in Hull for Small Businesses",
-  description: "JT Accountancy in Hull provides accounts, bookkeeping, payroll, VAT and tax return support for small businesses, sole traders and individuals.",
+  title: "Accountants in Hull for Small Businesses | JT Accountancy",
+  description: "Small business accountants in Hull. JT Accountancy provides accounts, bookkeeping, payroll, VAT and tax returns for limited companies, sole traders and individuals.",
   pathName: "/",
   schema: [faqSchema(homeFaqs), ...reviewSchema(testimonials.slice(0, 6))],
   body: `<section class="hero">
@@ -3110,7 +3113,7 @@ function blogPage(post) {
 
 function locationPage(location) {
   const place = esc(location.place);
-  const seoTitle = `Accountants in ${location.place}`;
+  const seoTitle = location.seoTitle || `Accountants in ${location.place}`;
   const locationReviews = pickReviews(locations.indexOf(location) * 2 + 1);
   const directionsUrl = `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(`${location.place}, UK`)}&destination=${encodeURIComponent(address)}`;
   return layout({
@@ -3121,7 +3124,7 @@ function locationPage(location) {
       localBusinessSchema(location),
       faqSchema([location.localFaq]),
       ...reviewSchema(locationReviews),
-      breadcrumbSchema([{ label: "Locations", href: "/locations/" }, { label: seoTitle, href: `/locations/${location.slug}/` }])
+      breadcrumbSchema([{ label: "Locations", href: "/locations/" }, { label: location.title, href: `/locations/${location.slug}/` }])
     ],
     body: `${pageHero({
       eyebrow: "Location",
@@ -3135,6 +3138,7 @@ function locationPage(location) {
         <article class="prose">
           <h2>Accountancy support in ${esc(location.place)}</h2>
           <p>${esc(location.angle)}</p>
+          ${location.slug === "accountants-hull" ? `<p>For an overview of everything we do, see our <a href="/">accountants in Hull</a> home page.</p>` : ""}
           ${locationContext[location.slug].map((text) => `<p>${esc(text)}</p>`).join("")}
           <p>Services include <a href="/services/limited-company-accounts/">limited company accounts in ${place}</a>, <a href="/services/sole-trader-accounts/">sole trader accounts in ${place}</a>, <a href="/services/personal-tax-returns/">personal tax returns in ${place}</a>, <a href="/services/vat-returns/">VAT returns in ${place}</a>, <a href="/services/payroll/">payroll support in ${place}</a>, <a href="/services/bookkeeping/">bookkeeping in ${place}</a>, partnership accounts, CIS returns and tax planning.</p>
           <h2>Services available locally</h2>
