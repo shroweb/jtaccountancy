@@ -5,7 +5,7 @@ import { pageAreas, pageServices, pairCopy, pairExtras } from "./area-service-da
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const siteUrl = "https://jtaccountancy.co.uk";
-const siteUpdated = "2026-12-08";
+const siteUpdated = "2026-12-11";
 const companyNumber = "14191257";
 const companiesHouseUrl = "https://find-and-update.company-information.service.gov.uk/company/14191257";
 const jordanLinkedInUrl = "https://uk.linkedin.com/in/jordan-taylor-8251b1152";
@@ -435,7 +435,7 @@ const blogPosts = [
     title: "Tax return in Hull: what to gather before 31 January 2027",
     seoTitle: "Self Assessment Checklist for 31 January 2027",
     date: "2026-12-08",
-    modified: "2026-12-08",
+    modified: "2026-12-11",
     category: "Self Assessment",
     summary: "Need a tax return done in Hull? What to gather for the 2025/26 Self Assessment return, how the process works and what to do if you are running late.",
     image: "/assets/jt-jordan-desk.jpeg",
@@ -482,7 +482,7 @@ const blogPosts = [
     title: "Choosing a Hull accountant: what to ask before you decide",
     seoTitle: "How to Choose an Accountant: Questions to Ask",
     date: "2026-12-08",
-    modified: "2026-12-08",
+    modified: "2026-12-11",
     category: "Choosing an accountant",
     summary: "How to choose a Hull accountant for your business: the questions to ask, what a good answer sounds like and what to have ready for a first chat.",
     image: "/assets/jt-bond-street-team.jpeg",
@@ -525,7 +525,7 @@ const blogPosts = [
     title: "Hull accounting: a year-round plan for small businesses",
     seoTitle: "A Year-Round Accounting Plan for Small Businesses",
     date: "2026-12-08",
-    modified: "2026-12-08",
+    modified: "2026-12-11",
     category: "Small business",
     summary: "What good accounting looks like across the year for a small Hull business: monthly habits, quarterly checks and the year-end jobs that matter.",
     image: "/assets/jt-branded-office.jpeg",
@@ -568,7 +568,7 @@ const blogPosts = [
     title: "Bookkeeping in Hull: when to hand it over and what to expect",
     seoTitle: "When to Outsource Bookkeeping and What to Expect",
     date: "2026-12-08",
-    modified: "2026-12-08",
+    modified: "2026-12-11",
     category: "Bookkeeping",
     summary: "Thinking about getting help with bookkeeping in Hull? The signs it is time, what we need from you and how a catch-up on old records works.",
     image: "/assets/jt-accounts-work.jpeg",
@@ -612,7 +612,7 @@ const blogPosts = [
     title: "Payroll in Hull: how outsourcing your pay runs works",
     seoTitle: "Outsourcing Payroll: How It Works for Small Employers",
     date: "2026-12-08",
-    modified: "2026-12-08",
+    modified: "2026-12-11",
     category: "Payroll",
     summary: "What happens when you outsource payroll in Hull: what you send each period, what gets done for you, what stays your responsibility and how to switch.",
     image: "/assets/jt-team-laptop.jpeg",
