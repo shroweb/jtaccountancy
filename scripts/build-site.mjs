@@ -180,7 +180,15 @@ const serviceInternalLinks = {
 };
 
 const serviceH1BySlug = {
-  "personal-tax-returns": "Self Assessment and Personal Tax Returns"
+  "personal-tax-returns": "Self Assessment and Personal Tax Returns",
+  payroll: "Payroll services in Hull",
+  "vat-returns": "VAT return services in Hull",
+  bookkeeping: "Bookkeeping services in Hull",
+  "tax-planning": "Tax planning services in Hull",
+  "management-accounts": "Management accounts for Hull businesses",
+  "company-tax-returns": "Company tax returns in Hull",
+  "company-formations": "Company formation services in Hull",
+  "cis-returns": "CIS return services in Hull"
 };
 
 const serviceSeoTitleBySlug = {
@@ -433,7 +441,7 @@ const blogPosts = [
   {
     slug: "tax-return-hull",
     title: "Tax return in Hull: what to gather before 31 January 2027",
-    seoTitle: "Self Assessment Checklist for 31 January 2027",
+    seoTitle: "Self Assessment Checklist, 31 Jan 2027",
     date: "2026-12-08",
     modified: "2026-12-11",
     category: "Self Assessment",
@@ -480,7 +488,7 @@ const blogPosts = [
   {
     slug: "hull-accountant",
     title: "Choosing a Hull accountant: what to ask before you decide",
-    seoTitle: "How to Choose an Accountant: Questions to Ask",
+    seoTitle: "Choosing an Accountant: Questions to Ask",
     date: "2026-12-08",
     modified: "2026-12-11",
     category: "Choosing an accountant",
@@ -491,7 +499,7 @@ const blogPosts = [
     sources: {
       text: "If you want to check an accountant's supervision or credentials, these official pages are a starting point.",
       links: [
-        { label: "GOV.UK: money laundering supervision for accountancy service providers", href: "https://www.gov.uk/guidance/money-laundering-regulations-accountancy-service-providers" },
+        { label: "GOV.UK: money laundering regulations, who needs to register", href: "https://www.gov.uk/guidance/money-laundering-regulations-who-needs-to-register" },
         { label: "GOV.UK: appoint someone to deal with HMRC for you", href: "https://www.gov.uk/appoint-tax-agent" }
       ]
     },
@@ -523,7 +531,7 @@ const blogPosts = [
   {
     slug: "hull-accounting",
     title: "Hull accounting: a year-round plan for small businesses",
-    seoTitle: "A Year-Round Accounting Plan for Small Businesses",
+    seoTitle: "Small Business Accounting Year Plan",
     date: "2026-12-08",
     modified: "2026-12-11",
     category: "Small business",
@@ -566,7 +574,7 @@ const blogPosts = [
   {
     slug: "bookkeeping-in-hull",
     title: "Bookkeeping in Hull: when to hand it over and what to expect",
-    seoTitle: "When to Outsource Bookkeeping and What to Expect",
+    seoTitle: "When to Outsource Your Bookkeeping",
     date: "2026-12-08",
     modified: "2026-12-11",
     category: "Bookkeeping",
@@ -610,7 +618,7 @@ const blogPosts = [
   {
     slug: "payroll-in-hull",
     title: "Payroll in Hull: how outsourcing your pay runs works",
-    seoTitle: "Outsourcing Payroll: How It Works for Small Employers",
+    seoTitle: "Outsourcing Payroll: How It Works",
     date: "2026-12-08",
     modified: "2026-12-11",
     category: "Payroll",
@@ -664,7 +672,7 @@ const blogPosts = [
     sources: {
       text: "Tax rates, allowances and National Insurance thresholds change each tax year, so check the current figures or ask us before you decide.",
       links: [
-        { label: "GOV.UK: pay yourself as a company director", href: "https://www.gov.uk/guidance/pay-yourself-as-a-company-director" },
+        { label: "GOV.UK: running a limited company", href: "https://www.gov.uk/running-a-limited-company" },
         { label: "GOV.UK: tax on dividends", href: "https://www.gov.uk/tax-on-dividends" }
       ]
     },
@@ -756,7 +764,7 @@ const blogPosts = [
     sources: {
       text: "Deadlines and penalties are set by HMRC and Companies House. Check your own dates in your company's online accounts, as they depend on your accounting period.",
       links: [
-        { label: "GOV.UK: Corporation Tax, deadlines and penalties", href: "https://www.gov.uk/corporation-tax-accounts-deadlines" },
+        { label: "GOV.UK: Company Tax Returns", href: "https://www.gov.uk/company-tax-returns" },
         { label: "GOV.UK: prepare your company annual accounts", href: "https://www.gov.uk/prepare-file-annual-accounts-for-limited-company" }
       ]
     },
@@ -801,7 +809,7 @@ const blogPosts = [
       text: "Filing requirements and fees change. Check current guidance on GOV.UK or ask us about your own company.",
       links: [
         { label: "GOV.UK: running a limited company", href: "https://www.gov.uk/running-a-limited-company" },
-        { label: "GOV.UK: confirmation statement", href: "https://www.gov.uk/guidance/confirmation-statement-filing-requirements" }
+        { label: "GOV.UK: confirmation statement", href: "https://www.gov.uk/file-your-confirmation-statement-with-companies-house" }
       ]
     },
     body: `
@@ -844,7 +852,7 @@ const blogPosts = [
     sources: {
       text: "Handover practices vary between firms. Ask your new accountant to explain how they handle clearance and records.",
       links: [
-        { label: "GOV.UK: authorise an agent to deal with HMRC", href: "https://www.gov.uk/guidance/authorise-an-agent-to-deal-with-hmrc-for-you" }
+        { label: "GOV.UK: appoint someone to deal with HMRC for you", href: "https://www.gov.uk/appoint-tax-agent" }
       ]
     },
     body: `
@@ -1224,7 +1232,7 @@ const blogPosts = [
       links: [
         { label: "GOV.UK: set up a limited company", href: "https://www.gov.uk/set-up-limited-company" },
         { label: "Companies House: company name availability checker", href: "https://find-and-update.company-information.service.gov.uk/company-name-availability" },
-        { label: "GOV.UK: register for Corporation Tax", href: "https://www.gov.uk/register-for-corporation-tax" },
+        { label: "GOV.UK: register for Corporation Tax", href: "https://www.gov.uk/limited-company-formation/register-for-corporation-tax" },
         { label: "GOV.UK: register as an employer", href: "https://www.gov.uk/register-employer" },
         { label: "GOV.UK: register for VAT", href: "https://www.gov.uk/register-for-vat" }
       ]
@@ -1280,7 +1288,7 @@ const blogPosts = [
   {
     slug: "chartered-accountant-vs-accountant",
     title: "Chartered accountant vs accountant: does it matter?",
-    seoTitle: "Chartered Accountant vs Accountant",
+    seoTitle: "Do You Need a Chartered Accountant?",
     date: "2026-10-21",
     modified: "2026-10-21",
     category: "Choosing an accountant",
@@ -1294,7 +1302,7 @@ const blogPosts = [
         { label: "ICAEW: Institute of Chartered Accountants in England and Wales", href: "https://www.icaew.com/" },
         { label: "ACCA: Association of Chartered Certified Accountants", href: "https://www.accaglobal.com/" },
         { label: "ICAS: Institute of Chartered Accountants of Scotland", href: "https://www.icas.com/" },
-        { label: "CIMA: Chartered Institute of Management Accountants", href: "https://www.cimaglobal.com/" },
+        { label: "CIMA: Chartered Institute of Management Accountants", href: "https://www.aicpa-cima.com/" },
         { label: "GOV.UK: audit exemptions for private limited companies", href: "https://www.gov.uk/audit-exemptions-for-private-limited-companies" }
       ]
     },
@@ -1812,7 +1820,7 @@ const blogPosts = [
       text: "For more information on corporate structures and share exchanges, see the official HMRC and GOV.UK guidance.",
       links: [
         { label: "GOV.UK Corporation Tax guidance", href: "https://www.gov.uk/corporation-tax" },
-        { label: "HMRC share-for-share exchange guidance", href: "https://www.gov.uk/guidance/capitals-gains-tax-share-reorganisation-and-takeovers" },
+        { label: "HMRC Capital Gains Manual: share exchanges", href: "https://www.gov.uk/hmrc-internal-manuals/capital-gains-manual/cg52521" },
         { label: "HMRC Substantial Shareholdings Exemption guidance", href: "https://www.gov.uk/hmrc-internal-manuals/capital-gains-manual/cg53005" }
       ]
     },
@@ -1953,7 +1961,6 @@ const imageAlts = {
   "/assets/hull-jt-accountancy.jpg": "Hull Maritime Museum in the city centre",
   "/assets/jt-jordan-desk.jpeg": "Jordan Taylor working at the JT Accountancy office in Hull"
 };
-const serviceImageAlt = (service) => imageAlts[service.image] || service.title;
 const absoluteImage = (src) => src.startsWith("http") ? src : `${siteUrl}${src}`;
 const siteImage = `${siteUrl}/assets/jt-bond-street-team.jpeg`;
 const imageDimensions = {
@@ -2217,11 +2224,11 @@ function serviceCards(items = services) {
   return `<div class="grid cards-3">${items.map((service) => `
     <article class="card service-card service-card-${esc(service.slug)}">
       <a class="card-media card-media-link" href="/services/${service.slug}/" aria-label="View ${esc(service.title)}">
-        <img src="${esc(service.image)}" alt="${esc(serviceImageAlt(service))}"${imageAttrs(service.image)} loading="lazy" decoding="async">
+        <img src="${esc(service.image)}" alt="${esc(service.title)}"${imageAttrs(service.image)} loading="lazy" decoding="async">
       </a>
       <h3><a class="card-title-link" href="/services/${service.slug}/">${esc(service.title)}</a></h3>
       <p>${esc(service.summary)}</p>
-      <a class="text-link" href="/services/${service.slug}/">View service <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+      <a class="text-link" href="/services/${service.slug}/">View ${esc(service.title)} <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
     </article>`).join("")}</div>`;
 }
 
@@ -2247,7 +2254,7 @@ function blogCards(limit = 3) {
 
   return `<div class="grid cards-3 blog-card-grid">${blogPosts.slice(0, limit).map((post) => `
     <article class="card service-card blog-card${post.image ? "" : " blog-card--no-media"}">
-      ${post.image ? `<a class="card-media card-media-link" href="/blog/${post.slug}/" aria-label="Read ${esc(post.title)}"><img src="${esc(post.image)}" alt="${esc(imageAlts[post.image] || post.title)}"${imageAttrs(post.image)} loading="lazy" decoding="async"></a>` : ""}
+      ${post.image ? `<a class="card-media card-media-link" href="/blog/${post.slug}/" aria-label="Read ${esc(post.title)}"><img src="${esc(post.image)}" alt="${esc(post.title)}"${imageAttrs(post.image)} loading="lazy" decoding="async"></a>` : ""}
       <p class="eyebrow">${esc(post.category)}</p>
       <h3><a class="card-title-link" href="/blog/${post.slug}/">${esc(post.title)}</a></h3>
       <p class="muted blog-date">${formatDate(post.date)}</p>
@@ -2354,7 +2361,7 @@ function reviewsBlock(items, { eyebrow = "Client feedback", heading = "What clie
           <h2>${esc(heading)}</h2>
         </div>
         <a class="google-rating" href="${googleMapsUrl}" target="_blank" rel="noopener" aria-label="View JT Accountancy Google reviews">
-          <span class="google-mark" aria-hidden="true"><img src="/assets/google.png" alt=""${imageAttrs("/assets/google.png")}></span>
+          <span class="google-mark" aria-hidden="true"><img src="/assets/google.png" alt="Google"${imageAttrs("/assets/google.png")}></span>
           <span class="google-stars" aria-hidden="true">${starIcons}</span>
           <span class="google-review-count">${googleRating.value} from ${googleRating.count} Google reviews</span>
         </a>
@@ -2585,7 +2592,7 @@ const home = layout({
           <a class="button secondary" href="/services/"><i class="fa-solid fa-list-check" aria-hidden="true"></i> Explore services</a>
         </div>
         <a class="hero-rating" href="${googleMapsUrl}" target="_blank" rel="noopener" aria-label="View JT Accountancy Google reviews">
-          <span class="google-mark" aria-hidden="true"><img src="/assets/google.png" alt=""${imageAttrs("/assets/google.png")}></span>
+          <span class="google-mark" aria-hidden="true"><img src="/assets/google.png" alt="Google"${imageAttrs("/assets/google.png")}></span>
           <span class="google-stars" aria-hidden="true">${starIcons}</span>
           <span>${googleRating.value} from ${googleRating.count} Google reviews</span>
         </a>
@@ -2634,7 +2641,7 @@ const home = layout({
           <h2>What our clients say.</h2>
         </div>
         <a class="google-rating" href="${googleMapsUrl}" target="_blank" rel="noopener" aria-label="View JT Accountancy Google reviews">
-          <span class="google-mark" aria-hidden="true"><img src="/assets/google.png" alt=""${imageAttrs("/assets/google.png")}></span>
+          <span class="google-mark" aria-hidden="true"><img src="/assets/google.png" alt="Google"${imageAttrs("/assets/google.png")}></span>
           <span class="google-stars" aria-hidden="true">${starIcons}</span>
           <span class="google-review-count">${googleRating.value} from ${googleRating.count} Google reviews</span>
         </a>
@@ -3218,7 +3225,7 @@ function areaServicePage(pair) {
       ],
       body: `${pageHero({
         eyebrow: "Local service",
-        title,
+        title: service.slug === "payroll" ? `Payroll services in ${area.place}` : title,
         summary: copy.summary,
         fact: { title: `${service.title} support`, text: `Based at 66 Bond Street in Hull, with remote working available for clients in ${area.place}.` },
         breadcrumbs: [{ label: "Locations", href: "/locations/" }, { label: area.title, href: `/locations/${area.slug}/` }, { label: title }]
