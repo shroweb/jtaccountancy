@@ -181,6 +181,8 @@ const serviceInternalLinks = {
 
 const serviceH1BySlug = {
   "personal-tax-returns": "Self Assessment and Personal Tax Returns",
+  "limited-company-accounts": "Limited company accounts in Hull",
+  "sole-trader-accounts": "Sole trader accounts in Hull",
   payroll: "Payroll services in Hull",
   "vat-returns": "VAT return services in Hull",
   bookkeeping: "Bookkeeping services in Hull",
@@ -2783,8 +2785,8 @@ const about = layout({
 });
 
 const servicesIndex = layout({
-  title: "Accountancy Services in Hull | JT Accountancy",
-  description: "Explore JT Accountancy services in Hull including company accounts, sole trader accounts, bookkeeping, VAT, payroll and tax planning.",
+  title: "Business Accounting Services in Hull | JT Accountancy",
+  description: "Business accounting services in Hull from JT Accountancy: company and sole trader accounts, bookkeeping, VAT, payroll, tax returns and tax planning.",
   pathName: "/services/",
   pageType: "CollectionPage",
   schema: [
@@ -2797,8 +2799,8 @@ const servicesIndex = layout({
   ],
   body: `${pageHero({
     eyebrow: "Services",
-    title: "Accounts, tax and payroll support without the fuss.",
-    summary: "Choose the service you need now, or speak to Jordan if you are not sure where to start. JT Accountancy helps with annual accounts, tax returns, bookkeeping, VAT and payroll.",
+    title: "Business accounting services in Hull",
+    summary: "Accounts, tax and payroll support without the fuss. Choose the service you need now, or speak to Jordan if you are not sure where to start. JT Accountancy helps with annual accounts, tax returns, bookkeeping, VAT and payroll.",
     fact: { title: "Start where you are", text: "Bring the records you have. Jordan will explain what is missing and what needs doing first." }
   })}
   <section class="section services-intro">
@@ -2816,6 +2818,31 @@ const servicesIndex = layout({
         <p>Most clients start with accounts or tax returns, then add bookkeeping, VAT, payroll or planning as the business grows.</p>
       </div>
       ${serviceCards()}
+    </div>
+  </section>
+  <section class="section">
+    <div class="section-inner">
+      <div class="section-head compact-head">
+        <div>
+          <p class="eyebrow">Where to start</p>
+          <h2>Which business accounting service do you need?</h2>
+        </div>
+        <p>It depends on how your business is set up and what is coming up next. If you are unsure, <a href="/contact/">book a free initial chat</a> and Jordan will point you to the right place.</p>
+      </div>
+      <div class="grid cards-3">
+        <article class="card">
+          <h3>Starting out</h3>
+          <p>New sole traders and new companies usually need <a href="/services/sole-trader-accounts/">sole trader accounts</a> or <a href="/services/company-formations/">company formation</a>, plus simple <a href="/services/bookkeeping/">bookkeeping</a> from day one. Our guides on <a href="/blog/register-as-self-employed-uk/">registering as self-employed</a> and a <a href="/blog/limited-company-formation-checklist-hull/">new company checklist</a> cover the first steps.</p>
+        </article>
+        <article class="card">
+          <h3>Running a limited company</h3>
+          <p><a href="/services/limited-company-accounts/">Limited company accounts</a> and <a href="/services/company-tax-returns/">company tax returns</a> cover the year end. Many directors add <a href="/services/payroll/">payroll</a> and <a href="/services/tax-planning/">tax planning</a>, and our guide to <a href="/blog/director-salary-and-dividends/">director salary and dividends</a> explains the choice.</p>
+        </article>
+        <article class="card">
+          <h3>Growing or on site</h3>
+          <p><a href="/services/management-accounts/">Management accounts</a> show how the business is doing during the year, and <a href="/services/vat-returns/">VAT returns</a> keep a registered business on track. Contractors in construction can use our <a href="/services/cis-returns/">CIS returns</a> service. See <a href="/blog/hull-accounting/">our year-round accounting plan</a> for what to do and when.</p>
+        </article>
+      </div>
     </div>
   </section>
   ${cta()}`
