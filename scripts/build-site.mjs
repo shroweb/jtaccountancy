@@ -2332,6 +2332,8 @@ function contactHero() {
 }
 
 const homeFaqs = [
+    ["Where is your Hull accountant office?", "JT Accountancy is at 66 Bond Street, Hull HU1 3EN. You can visit Jordan and the team in the city centre, or work with us remotely."],
+    ["What can an accountant in Hull help me with?", "Year-end accounts, tax returns, bookkeeping, VAT, payroll, CIS returns, company formations and tax planning, for limited companies, sole traders, partnerships and individuals."],
     ["Do I need to be based in Hull?", "No. Many clients are local to Hull and East Yorkshire, but records can also be sent remotely if that is easier."],
     ["Can JT Accountancy take over from my current accountant?", "Yes. Jordan can explain what is needed and contact your previous accountant for the usual professional clearance once you are ready to move."],
     ["What should I send first?", "Start with the basics: what you need help with, your deadline if you know it, and any recent accounts, tax returns, bookkeeping records or HMRC letters."],
@@ -2626,7 +2628,7 @@ const home = layout({
     <div class="section-inner split">
       <div>
         <p class="eyebrow">About JT Accountancy</p>
-          <h2>Personal support from Jordan Taylor.</h2>
+          <h2>A Hull accountant with personal support.</h2>
         <p>JT Accountancy was founded in June 2022 by Jordan Taylor; a local, certified, well-known accountant with over a decade of experience in the accountancy profession. Jordan has built a reputation for providing an excellent service to all clients, regardless of whether they are a multi-million pound turnover corporate client or an individual personal tax client.</p>
         <p>Over the last few years, Jordan has grown the practice to a team of 8 talented, hard working professionals. Clients deal directly with Jordan and the team for accurate work, clear replies and no last-minute rush around deadlines.</p>
         <div class="section-actions"><a class="button" href="/about/"><i class="fa-solid fa-user-tie" aria-hidden="true"></i> Meet JT Accountancy</a></div>
@@ -3116,6 +3118,7 @@ function blogPage(post) {
           <div class="card source-note">
             <h3>Related accountancy help</h3>
             ${relatedServices.map(([label, href]) => `<a class="text-link" href="${href}">${esc(label)} <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>`).join("")}
+            <a class="text-link" href="/">Hull accountant: JT Accountancy <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
             <a class="text-link" href="/locations/accountants-hull/">Accountants in Hull <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
           </div>
           <div class="card source-note">
