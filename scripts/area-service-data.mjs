@@ -350,3 +350,305 @@ export const pairExtras = {
     ]
   }
 };
+
+// Deeper per-page content, written separately for every pair: a paragraph on what
+// matters most for that service and client type in that area, three "worth knowing"
+// points, and two pair-specific questions that lead the FAQ list.
+//
+// Tax dates, rates and thresholds below were checked against GOV.UK in December 2026
+// (2026 to 2027 tax year). Review them each April, and have Jordan check any change.
+export const factsCheckedLabel = "December 2026";
+
+export const pairDepth = {
+  "accountants-willerby|limited-company-accounts": {
+    focus: "For a Willerby consultant or director, the accounts are only half of the job. The other half is the decisions around them: how the company pays you, what the Corporation Tax bill will be and when it falls due, and whether the Companies House record is in order. Jordan works through these with you at the year end, not in the last week before a filing deadline.",
+    points: [
+      "Annual accounts are due at Companies House 9 months after the company's year end. A new company's first accounts are due 21 months after it was registered.",
+      "Corporation Tax is payable 9 months and 1 day after the accounting period ends, which is three months before the Company Tax Return itself is due.",
+      "Since 18 November 2025, new directors have had to verify their identity with Companies House before acting. Existing directors were asked to verify when their company filed its next confirmation statement."
+    ],
+    faqs: [
+      ["I am the only director. Do I still need to verify my identity with Companies House?", "Yes. Identity verification applies to every director, including the sole director of a small consultancy company. It can be done online with Companies House free of charge. If you are not sure whether yours has been done, mention it when you send your year-end records."],
+      ["When will my company's Corporation Tax be due?", "Nine months and one day after the end of the company's accounting period. Because payment comes before the return deadline, the figures are worked out early so you can plan for the bill."]
+    ]
+  },
+  "accountants-willerby|sole-trader-accounts": {
+    focus: "Making Tax Digital for Income Tax is the biggest change most Willerby sole traders will face in the next couple of years. If your gross income from self-employment and property together was over £30,000 in the 2025 to 2026 tax year, quarterly digital updates start from 6 April 2027. Moving your records into compatible software now means the first quarter is routine rather than a rush.",
+    points: [
+      "Making Tax Digital for Income Tax looks at gross self-employment and property income before expenses. Over £50,000 in 2024 to 2025 meant starting in April 2026, over £30,000 in 2025 to 2026 means April 2027, and over £20,000 in 2026 to 2027 means April 2028.",
+      "The online return for the 2025 to 2026 tax year, and any tax owed, are due by 31 January 2027.",
+      "Payments on account are due on 31 January and 31 July, unless last year's bill was under £1,000 or more than 80% of your tax was collected at source."
+    ],
+    faqs: [
+      ["Will I have to send HMRC quarterly updates?", "If your qualifying income is over the threshold for the relevant year, yes. Quarterly updates are short summaries of income and expenses sent through compatible software, not extra tax returns. HMRC writes to people it expects to be affected, but it is still your responsibility to check, so Jordan reviews your figures against each threshold."],
+      ["Why is my January bill bigger than I expected?", "Once payments on account apply, the January payment can include the balance for last year plus the first payment towards this year. Jordan sets out both figures in advance so you know what to put aside."]
+    ]
+  },
+  "accountants-willerby|personal-tax-returns": {
+    focus: "Willerby clients who file a return usually have income from more than one place: a salary or director's pay, dividends from their own company, perhaps rent from a property. Each type is taxed in its own way, and the return is where they are brought together. Jordan checks that allowances and bands are applied correctly across all of it and that nothing is missed or counted twice.",
+    points: [
+      "The online return for the 2025 to 2026 tax year, and any tax owed, are due by 31 January 2027.",
+      "Payments on account are each half of last year's bill, due on 31 January and 31 July. They do not apply if last year's bill was under £1,000 or more than 80% of your tax was collected at source.",
+      "Salary and dividends do not count towards Making Tax Digital for Income Tax. Only gross self-employment and property income does."
+    ],
+    faqs: [
+      ["Does my salary or dividend income bring me into Making Tax Digital?", "No. The thresholds are based on qualifying income, which is gross income from self-employment and property. Salary and dividends are still reported on your return, but they do not count towards the threshold."],
+      ["Why do I have to pay towards next year's tax in advance?", "Payments on account apply when last year's Self Assessment bill was £1,000 or more and less than 80% of your tax was collected at source. Each payment is half of last year's bill. If your income has fallen, Jordan can look at whether asking HMRC to reduce them makes sense."]
+    ]
+  },
+  "accountants-willerby|bookkeeping": {
+    focus: "Good bookkeeping makes every other deadline easier. For a Willerby business that runs payroll or is VAT registered, the same records feed the VAT return, the payroll costs and the year-end accounts. Keeping them reconciled each month means the work is done once, not three times.",
+    points: [
+      "VAT-registered businesses must keep VAT records digitally and submit returns through compatible software under Making Tax Digital for VAT.",
+      "Sole traders and landlords whose gross self-employment and property income was over £30,000 in 2025 to 2026 will need digital records and quarterly updates from 6 April 2027.",
+      "Limited companies must file accounts at Companies House within 9 months of their year end, which is far easier when the books are current all year."
+    ],
+    faqs: [
+      ["Do I need bookkeeping software?", "If you are VAT registered, or you will come into Making Tax Digital for Income Tax, your records need to be kept in compatible software. Jordan can help you choose software that fits how you work and get it set up before the date that applies to you."],
+      ["How often should my books be updated?", "Monthly suits most small businesses and matches the rhythm of payroll. If you send VAT returns or will send quarterly updates under Making Tax Digital, the records need to be complete at least every quarter."]
+    ]
+  },
+  "accountants-willerby|vat-returns": {
+    focus: "For Willerby businesses close to the VAT threshold, registration is a decision to plan for, not just a form. Once registered, the choice of scheme matters too: the Flat Rate Scheme, cash accounting and standard accounting each suit different businesses, depending on your costs and how quickly customers pay.",
+    points: [
+      "You must register for VAT if taxable turnover for the last 12 months goes over £90,000, or you expect it to go over £90,000 in the next 30 days. You can ask to deregister if it falls below £88,000.",
+      "Returns are usually quarterly. The return and payment are both due one calendar month and 7 days after the period ends.",
+      "You can join the Flat Rate Scheme if you expect taxable turnover of £150,000 or less in the next 12 months, and must leave if it goes above £230,000."
+    ],
+    faqs: [
+      ["My turnover is close to £90,000. What should I do?", "Watch the rolling 12-month total, not just the figure for the tax year, because registration is triggered by the last 12 months. Jordan can review your sales month by month so you know when registration is due and can plan prices and invoices around it."],
+      ["Is the Flat Rate Scheme worth it?", "It depends on what you spend. The scheme can make VAT simpler, but it is not right for every business, and once you leave you cannot rejoin for 12 months. Jordan compares it with standard accounting using your own figures before you switch."]
+    ]
+  },
+  "accountants-willerby|payroll": {
+    focus: "Payroll is a deadline that comes round every week or month and cannot slip. For Willerby employers the routine is the same each period: pay calculated, payslips issued, the Full Payment Submission sent to HMRC on or before payday, and PAYE paid by the 22nd of the following tax month.",
+    points: [
+      "The Full Payment Submission must reach HMRC on or before payday. PAYE is due by the 22nd of the next tax month, or the 19th if you pay by post.",
+      "For 2026 to 2027, employer National Insurance is 15% on earnings above £5,000 a year, and eligible employers can claim up to £10,500 of Employment Allowance.",
+      "The National Living Wage is £12.71 an hour for workers aged 21 and over from 1 April 2026."
+    ],
+    faqs: [
+      ["Can I claim the Employment Allowance?", "Many employers can reduce their employer National Insurance by up to £10,500 in the 2026 to 2027 tax year. There are eligibility conditions, so Jordan checks whether it applies to your business before it is claimed through payroll."],
+      ["What happens when the National Living Wage goes up?", "Rates change each April. From 1 April 2026 the National Living Wage is £12.71 an hour for workers aged 21 and over. Pay rates are checked at each change so staff on or near the minimum are paid correctly from the first pay run."]
+    ]
+  },
+
+  "accountants-cottingham|limited-company-accounts": {
+    focus: "Many Cottingham limited companies are contractors working through their own company, or small firms with two or three directors. The questions are usually about timing: when the accounts are due, when the Corporation Tax must be paid, and how much to keep aside so the bill is never a surprise.",
+    points: [
+      "Corporation Tax is due 9 months and 1 day after the accounting period ends, so a company with a 31 March year end pays by 1 January.",
+      "The Company Tax Return is due 12 months after the period ends, and the accounts must reach Companies House within 9 months of the year end.",
+      "Every director must verify their identity with Companies House, including each director of a small family company."
+    ],
+    faqs: [
+      ["We have three directors. Does each of us need to verify our identity?", "Yes. Identity verification is personal to each director. New directors must verify before they act, and existing directors were asked to do so when the company filed its next confirmation statement after 18 November 2025."],
+      ["I contract through my own company. What do you need at the year end?", "The company bank statements, the invoices you raised, costs paid by the company and records of any salary and dividends. If you use your own car for company journeys, a mileage log as well."]
+    ]
+  },
+  "accountants-cottingham|sole-trader-accounts": {
+    focus: "Cottingham sole traders and contractors often run a car or van for work, buy materials and tools, and invoice a small number of regular customers. Claiming those costs correctly, and knowing your profit before the year ends, is what makes the tax bill predictable.",
+    points: [
+      "Under HMRC's simplified expenses, the flat rate for cars and vans is 55p a mile for the first 10,000 business miles and 25p after that for 2026 to 2027. The first-tier rate rose from 45p on 6 April 2026.",
+      "If you started working for yourself, you need to register for Self Assessment by 5 October after the end of the tax year you started in.",
+      "From 6 April 2027, sole traders with gross self-employment and property income over £30,000 in 2025 to 2026 must send quarterly updates under Making Tax Digital."
+    ],
+    faqs: [
+      ["Should I claim mileage or my actual vehicle costs?", "You can use HMRC's flat rate per business mile or claim the business share of actual running costs. Which works out better depends on the vehicle and how much you drive, so Jordan compares both using your own figures before the first claim."],
+      ["What can I claim for tools and materials?", "Materials used on jobs and tools bought for the business are normally allowable costs. Keep the receipt or invoice for each one, even small items, because they add up over a year."]
+    ]
+  },
+  "accountants-cottingham|personal-tax-returns": {
+    focus: "If you let property in or around Cottingham, whether a whole house or a room in your own home, the rental figures are usually the part of the return that needs most care. Contractors with self-employed income alongside rent have a second set of figures to bring in, and both now count towards Making Tax Digital.",
+    points: [
+      "Under the Rent a Room scheme, up to £7,500 a year from letting furnished accommodation in your own home is tax-free, or £3,750 if the income is shared. You only need a return if you earn more.",
+      "Landlords and sole traders with gross property and self-employment income over £30,000 in 2025 to 2026 will send quarterly updates from 6 April 2027.",
+      "The online return for the 2025 to 2026 tax year, and any tax owed, are due by 31 January 2027."
+    ],
+    faqs: [
+      ["Do I need to file if I rent out a room in my home?", "Not if the rent stays within the Rent a Room scheme's £7,500 tax-free threshold, or £3,750 if you share the income with someone else. The relief is automatic below that level. If you earn more, you need to complete a return."],
+      ["I let a property and work as a contractor. Does Making Tax Digital apply to me?", "It can. The threshold adds together your gross self-employment and property income before expenses. If the total was over £30,000 in the 2025 to 2026 tax year, quarterly updates start from 6 April 2027."]
+    ]
+  },
+  "accountants-cottingham|bookkeeping": {
+    focus: "A Cottingham business with a busy week tends to leave the paperwork until the weekend. A simple routine, with receipts captured as they arrive and the bank reconciled monthly, keeps the records usable at any point in the year instead of only after a catch-up.",
+    points: [
+      "Sole traders must keep records for at least 5 years after the 31 January submission deadline for the tax year they relate to.",
+      "VAT-registered businesses must keep VAT records digitally under Making Tax Digital for VAT.",
+      "Sole traders and landlords with gross income over £30,000 in 2025 to 2026 will need digital records from 6 April 2027."
+    ],
+    faqs: [
+      ["How long do I need to keep my records?", "If you are self-employed, for at least 5 years after the 31 January deadline for that year's return. Records for the 2025 to 2026 tax year, filed by 31 January 2027, need keeping until at least January 2032."],
+      ["Can I drop paperwork in rather than scanning it?", "Yes. Cottingham clients can bring records to the Bond Street office by appointment or share them remotely, whichever suits the routine you agree with Jordan."]
+    ]
+  },
+  "accountants-cottingham|vat-returns": {
+    focus: "VAT-registered sole traders and small companies in Cottingham often have a mix of sales and costs where VAT can or cannot be reclaimed. The quarterly return is where that mix has to be right, so the records are checked before anything is submitted, and the scheme you use is reviewed against how your customers pay.",
+    points: [
+      "Under the Cash Accounting Scheme you account for VAT when customers pay you, not when you invoice. You can join if taxable turnover is £1.35 million or less.",
+      "VAT returns and payments are usually due one calendar month and 7 days after the end of each quarter.",
+      "All VAT-registered businesses must keep digital records and file through compatible software, unless HMRC has agreed an exemption."
+    ],
+    faqs: [
+      ["Would cash accounting help my business?", "It can help cash flow if customers take a while to pay, because you do not pay VAT on a sale until you have been paid for it. It also means you reclaim VAT on purchases only when you pay for them. Jordan looks at your own invoices and payment times before recommending it."],
+      ["What if a VAT return is late?", "HMRC can charge penalties and interest on late returns and late payments. Returns are prepared well ahead of the deadline, which is usually one month and 7 days after the quarter ends, so there is time to check the figures with you."]
+    ]
+  },
+  "accountants-cottingham|payroll": {
+    focus: "For a small Cottingham employer taking on a first or second member of staff, payroll brings new duties straight away: running payroll from the first payday, reporting each payment to HMRC and assessing every worker for a workplace pension.",
+    points: [
+      "Staff aged between 22 and State Pension age who earn over £10,000 a year must be automatically enrolled into a workplace pension.",
+      "Every three years, employers must re-enrol eligible staff who have left the pension scheme or reduced their contributions.",
+      "The Full Payment Submission must reach HMRC on or before each payday."
+    ],
+    faqs: [
+      ["Do I have to put my staff in a pension?", "Workers aged 22 to State Pension age earning over £10,000 a year must be enrolled automatically. Others may have the right to join. Jordan assesses each employee when they start and each pay period after that."],
+      ["What is re-enrolment?", "Every three years, employers must put eligible staff who have opted out or reduced their contributions back into the scheme, and confirm to The Pensions Regulator that they have done so. Jordan keeps track of the date for you."]
+    ]
+  },
+
+  "accountants-beverley|limited-company-accounts": {
+    focus: "Beverley's owner-managed companies range from long-established independents to businesses in their first year. A new company has its own first deadlines to learn, while an established one should have a pattern that is predictable. Either way, most of the work is done by phone and secure document exchange, without a trip into Hull.",
+    points: [
+      "A new company's first accounts are due at Companies House 21 months after it was registered. After that, accounts are due 9 months after each year end.",
+      "Corporation Tax is payable 9 months and 1 day after the accounting period ends, and the Company Tax Return is due 12 months after it.",
+      "Anyone appointed as a director must now verify their identity with Companies House before they act."
+    ],
+    faqs: [
+      ["We formed a company this year. When are our first accounts due?", "First accounts are due at Companies House 21 months after the date the company was registered. Corporation Tax for the first accounting period is due 9 months and 1 day after it ends. Jordan maps out both dates as soon as you get in touch."],
+      ["Can the whole job be done without coming to Hull?", "Most of it, yes. Records can be shared securely, questions handled by phone or email, and the accounts approved before filing. The Bond Street office is a direct drive via the A1079 if you would rather meet."]
+    ]
+  },
+  "accountants-beverley|sole-trader-accounts": {
+    focus: "Starting out as a sole trader in Beverley means registering with HMRC, choosing how to keep records and getting used to the Self Assessment calendar. With Making Tax Digital for Income Tax reaching more people from April 2027, it makes sense to keep records in compatible software from the first day of trading.",
+    points: [
+      "You need to register for Self Assessment by 5 October after the end of the tax year in which you started trading.",
+      "Quarterly updates under Making Tax Digital apply from 6 April 2027 if gross self-employment and property income was over £30,000 in 2025 to 2026, and from April 2028 if it was over £20,000 in 2026 to 2027.",
+      "The online return for the 2025 to 2026 tax year, and any tax owed, are due by 31 January 2027."
+    ],
+    faqs: [
+      ["When do I need to register as self-employed?", "By 5 October after the end of the tax year in which you started. If you started trading in the 2026 to 2027 tax year, that means by 5 October 2027. Jordan can handle the registration with you."],
+      ["Is it worth using software from the start?", "Usually, yes. As the Making Tax Digital threshold falls to £20,000 from April 2028, more sole traders will need digital records anyway, and starting that way avoids having to change systems later."]
+    ]
+  },
+  "accountants-beverley|personal-tax-returns": {
+    focus: "For Beverley landlords and people with income alongside a salary, the aim is to file once, correctly, and understand the bill before it arrives. Rental income is the most common thing to sort out: which costs can be deducted, which cannot, and how the result sits with your other income.",
+    points: [
+      "The online return for the 2025 to 2026 tax year, and any tax owed, are due by 31 January 2027.",
+      "Landlords with gross property and self-employment income over £30,000 in 2025 to 2026 will need to send quarterly updates from 6 April 2027.",
+      "Payments on account are due on 31 January and 31 July unless last year's bill was under £1,000 or more than 80% of your tax was collected at source."
+    ],
+    faqs: [
+      ["What property costs can I deduct?", "Day-to-day costs of running the let, such as agent fees, insurance, repairs and maintenance, can normally be deducted. Mortgage interest is treated differently, and improvements are not treated the same way as repairs, so Jordan goes through your list item by item."],
+      ["Will Making Tax Digital affect me as a landlord?", "If your gross rental income, plus any self-employment income, was over £30,000 in the 2025 to 2026 tax year, you will need digital records and quarterly updates from 6 April 2027. The test uses income before expenses, so it can apply even if your profit is much lower."]
+    ]
+  },
+  "accountants-beverley|bookkeeping": {
+    focus: "Independent retailers and service businesses in Beverley take payment in several ways: card terminals, online orders, invoices and some cash. Bookkeeping that matches each payout to the sales behind it is what keeps the VAT return and the year-end accounts accurate.",
+    points: [
+      "Payouts from card and online payment providers usually arrive with fees already taken off, so the gross sales and the fees are recorded separately.",
+      "VAT-registered businesses must keep VAT records digitally and file through compatible software.",
+      "Sole traders with gross income over £30,000 in 2025 to 2026 will need digital records and quarterly updates from 6 April 2027."
+    ],
+    faqs: [
+      ["Can you work with card terminal and online payouts?", "Yes. Each payout is matched to the sales it covers, with the provider's fees recorded as a cost, so your takings and your bank balance agree."],
+      ["Do I need to come into Hull for bookkeeping?", "No. Beverley clients usually share records through cloud software or secure document exchange, with regular reviews by phone or email. Meetings at Bond Street are there if you want one."]
+    ]
+  },
+  "accountants-beverley|vat-returns": {
+    focus: "A Beverley business that is about to pass the VAT threshold, or is thinking about registering early, needs to know when registration is triggered and what it will do to prices. Once registered, returns are prepared with checks before anything goes to HMRC.",
+    points: [
+      "You must register if taxable turnover for the last 12 months goes over £90,000, or if you expect it to go over £90,000 in the next 30 days.",
+      "You can register voluntarily below the threshold.",
+      "Returns are usually quarterly, with the return and payment due one calendar month and 7 days after the period ends."
+    ],
+    faqs: [
+      ["When exactly do I have to register?", "When your taxable turnover for the last 12 months goes over £90,000, or when you expect it to go over £90,000 in the next 30 days alone. The test runs on a rolling basis, so it is worth checking every month as you get close."],
+      ["Should I register voluntarily?", "It can make sense if most of your customers are VAT registered and you pay VAT on your costs. It is less attractive if you sell mainly to the public, who cannot reclaim the VAT you add. Jordan works through the numbers with you first."]
+    ]
+  },
+  "accountants-beverley|payroll": {
+    focus: "Beverley employers can have payroll run entirely remotely. Starter details, hours and changes come through by email, the run is processed, and payslips and HMRC reports go out on time without anyone needing to travel.",
+    points: [
+      "PAYE must be paid to HMRC by the 22nd of the next tax month, or by the 19th if you pay by post.",
+      "The National Living Wage is £12.71 an hour for workers aged 21 and over from 1 April 2026.",
+      "Eligible employers can claim up to £10,500 of Employment Allowance against employer National Insurance in 2026 to 2027."
+    ],
+    faqs: [
+      ["How are starters and leavers handled?", "Send the new starter's details and their P45 or starter information, and they are added from their first payday. Leavers are taken off the payroll with a final payslip and P45."],
+      ["When does the payroll tax need to be paid?", "PAYE and National Insurance for each tax month are due by the 22nd of the following month if you pay electronically. Jordan sends the amount due after each run so it can be paid on time."]
+    ]
+  },
+
+  "accountants-hessle|limited-company-accounts": {
+    focus: "For owner-managed companies in Hessle, including professional services firms, the accounts need to stand up to scrutiny from lenders and clients as well as HMRC. Routine filings can be handled remotely, while the conversations about profit, tax and what the directors take out happen in person in Hull or by phone.",
+    points: [
+      "Accounts are due at Companies House 9 months after the year end, Corporation Tax 9 months and 1 day after it, and the Company Tax Return 12 months after it.",
+      "The confirmation statement is separate from the accounts and confirms the company's details on the register.",
+      "Directors must have verified their identity with Companies House. New directors must do so before acting."
+    ],
+    faqs: [
+      ["Why do you need our Companies House authentication code?", "It lets the accounts and confirmation statement be filed online on the company's behalf. If you cannot find it, Companies House can post a new one to the registered office address."],
+      ["What is the difference between the Companies House and HMRC deadlines?", "Companies House needs the accounts within 9 months of the year end. HMRC needs the Corporation Tax paid 9 months and 1 day after the accounting period ends, and the Company Tax Return within 12 months. Jordan keeps all three dates in the diary."]
+    ]
+  },
+  "accountants-hessle|sole-trader-accounts": {
+    focus: "Hessle trades and self-employed professionals often have materials, tools, a van and mixed income to account for. A clear expenses routine through the year is what keeps the profit figure right and the tax bill expected.",
+    points: [
+      "The simplified expenses flat rate for cars and vans is 55p a mile for the first 10,000 business miles and 25p after that for 2026 to 2027.",
+      "Payments on account are due on 31 January and 31 July unless last year's bill was under £1,000 or more than 80% of your tax was collected at source.",
+      "Sole traders with gross self-employment and property income over £30,000 in 2025 to 2026 must send quarterly updates from 6 April 2027."
+    ],
+    faqs: [
+      ["Can I claim for tools and workwear?", "Tools and equipment you use for the business, and protective clothing or uniforms, are normally allowable. Everyday clothing is not, even if you only wear it for work."],
+      ["How do I claim for my van?", "You can claim a flat rate per business mile or the business share of the actual costs. Which is better depends on the van and the miles you do, so Jordan compares both with your own figures."]
+    ]
+  },
+  "accountants-hessle|personal-tax-returns": {
+    focus: "Hessle landlords, directors and sole traders usually have more than one source of income to bring together on a single return. Getting each one right, and knowing the total bill well before 31 January, matters more than anything else on the form.",
+    points: [
+      "The online return for the 2025 to 2026 tax year, and any tax owed, are due by 31 January 2027.",
+      "A return filed late attracts a £100 penalty even if there is no tax to pay, with further charges the longer it is late.",
+      "From 6 April 2027, landlords and sole traders with gross qualifying income over £30,000 in 2025 to 2026 will send quarterly updates."
+    ],
+    faqs: [
+      ["I am a director and a landlord. What goes on my return?", "Your salary and any dividends from the company, your rental income and allowable property costs, and anything else such as savings interest or pension contributions. Jordan brings it together and explains the total before filing."],
+      ["What happens if I file late?", "There is an initial £100 penalty, even if there is no tax due, and further penalties if it stays outstanding. Interest is also charged on tax paid late. Starting early leaves time to fix any gaps."]
+    ]
+  },
+  "accountants-hessle|bookkeeping": {
+    focus: "Hessle trades and landlords with several jobs or properties on the go need to see each one separately. Bookkeeping that tags income and costs to the job or property they belong to shows which work pays, and keeps the records ready for the year end.",
+    points: [
+      "Most bookkeeping software can track income and costs by job, project or property.",
+      "Sole traders must keep records for at least 5 years after the 31 January submission deadline for the year.",
+      "Landlords and sole traders with gross income over £30,000 in 2025 to 2026 will need digital records from 6 April 2027."
+    ],
+    faqs: [
+      ["Can costs be tracked by job or property?", "Yes. Income and costs can be tagged to each job or property as they are recorded, so you can see profit by job and landlords can report each property correctly."],
+      ["Do I need to keep paper receipts?", "You need to keep records for at least 5 years after the 31 January deadline for that year's return. Clear digital copies kept with your other records are the simplest way to do it."]
+    ]
+  },
+  "accountants-hessle|vat-returns": {
+    focus: "For Hessle trades working in construction, the VAT domestic reverse charge can change who accounts for the VAT. Getting it right on each invoice, alongside the usual input and output VAT checks, is what keeps the quarterly return accurate.",
+    points: [
+      "Since 1 March 2021, the domestic reverse charge applies to most construction services within the Construction Industry Scheme supplied to VAT-registered customers who make onward supplies.",
+      "It does not apply to work for customers who are not VAT registered, such as homeowners, or to end users who have confirmed their status in writing.",
+      "VAT returns and payments are usually due one calendar month and 7 days after each quarter ends."
+    ],
+    faqs: [
+      ["Does the reverse charge apply to my building work?", "It can. When you supply construction services within the Construction Industry Scheme to a VAT-registered contractor who will pass them on, the contractor accounts for the VAT, not you. It does not apply when your customer is a homeowner or has told you in writing that they are an end user."],
+      ["What are input and output VAT checks?", "Output VAT is the VAT on your sales and input VAT is the VAT on your costs. Each quarter, Jordan checks that both are recorded at the right rate, that VAT is only reclaimed where it is allowed, and that reverse charge invoices are treated correctly."]
+    ]
+  },
+  "accountants-hessle|payroll": {
+    focus: "Hessle employers range from small trades teams to professional practices. Whatever the size, payroll needs the same things each period: correct pay, payslips, a report to HMRC on or before payday, and pension contributions sent on time.",
+    points: [
+      "Staff aged between 22 and State Pension age who earn over £10,000 a year must be automatically enrolled into a workplace pension.",
+      "For 2026 to 2027, employer National Insurance is 15% on earnings above £5,000 a year.",
+      "The Full Payment Submission must reach HMRC on or before payday, and PAYE is due by the 22nd of the next tax month."
+    ],
+    faqs: [
+      ["Do you handle the pension side as well?", "Yes. Each employee is assessed for automatic enrolment, contributions are calculated in the payroll run, and the figures are passed to your pension provider each period."],
+      ["We are taking on our first employee. What do we need to do?", "Register as an employer with HMRC before the first payday, then run payroll and report each payment on or before payday. You also need to check the employee's right to work and set up a workplace pension. Jordan takes you through each step."]
+    ]
+  }
+};

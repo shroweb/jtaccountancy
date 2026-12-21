@@ -1,11 +1,12 @@
 import { mkdir, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { pageAreas, pageServices, pairCopy, pairExtras } from "./area-service-data.mjs";
+import { pageAreas, pageServices, pairCopy, pairExtras, pairDepth, factsCheckedLabel } from "./area-service-data.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const siteUrl = "https://jtaccountancy.co.uk";
 const siteUpdated = "2026-12-11";
+const areaServiceUpdated = "2026-12-21";
 const companyNumber = "14191257";
 const companiesHouseUrl = "https://find-and-update.company-information.service.gov.uk/company/14191257";
 const jordanLinkedInUrl = "https://uk.linkedin.com/in/jordan-taylor-8251b1152";
@@ -1461,7 +1462,7 @@ const blogPosts = [
     title: "How to manage self-employment tax when you have a full-time job (UK guide)",
     seoTitle: "Self-Employment Tax With a Full-Time Job",
     date: "2026-10-19",
-    modified: "2026-10-19",
+    modified: "2026-12-21",
     category: "Self Assessment",
     summary: "How PAYE and Self Assessment interact when you run a side business, from tax bands and National Insurance to student loans and HMRC deadlines.",
     image: "/assets/jt-branded-office.jpeg",
@@ -1544,7 +1545,7 @@ const blogPosts = [
       <p>To reduce your taxable net profit, you can deduct costs incurred <strong>wholly and exclusively</strong> for your business:</p>
       <ul class="feature-list">
         <li><strong>Working from home:</strong> claim actual apportioned utility costs, or use HMRC's simplified flat-rate expense (£10 to £26 a month based on hours worked).</li>
-        <li><strong>Travel and vehicles:</strong> claim standard mileage rates (45p per mile for the first 10,000 miles) for client visits or business trips, excluding commuting to your main PAYE job.</li>
+        <li><strong>Travel and vehicles:</strong> claim standard mileage rates (55p per mile for the first 10,000 miles from 6 April 2026, then 25p) for client visits or business trips, excluding commuting to your main PAYE job.</li>
         <li><strong>Equipment and tools:</strong> laptops, phones, software subscriptions, tools and office consumables.</li>
         <li><strong>Professional costs:</strong> marketing, website hosting, accountancy fees and professional indemnity insurance.</li>
       </ul>
@@ -2457,7 +2458,7 @@ function serviceGuides(service) {
   return `
           <div class="card source-note">
     <h2>Related guides</h2>
-    <p>Practical background reading related to ${esc(service.title.toLowerCase())}.</p>
+    <p>Practical background reading related to ${esc(lowerTitle(service.title))}.</p>
     ${guides.map(([label, href]) => `<a class="text-link" href="${href}">${esc(label)} <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>`).join("")}
   </div>`;
 }
@@ -2513,10 +2514,13 @@ const serviceFaqBySlug = {
   ]
 };
 
+// Lower-case a service title for use mid-sentence, keeping acronyms such as VAT and CIS.
+const lowerTitle = (title) => title.toLowerCase().replace(/\b(vat|cis)\b/g, (word) => word.toUpperCase());
+
 function serviceFaqs(service) {
   return [
     ...(serviceFaqBySlug[service.slug] || []),
-    [`Do I need ${service.title.toLowerCase()}?`, `If the records, deadlines or tax questions are taking time away from running things, it is worth getting help before the deadline gets close.`],
+    [`Do I need ${lowerTitle(service.title)}?`, `If the records, deadlines or tax questions are taking time away from running things, it is worth getting help before the deadline gets close.`],
     ["Can JT Accountancy work with my existing records?", "Yes. Jordan can look at what you already have, point out any gaps and explain what is needed to finish the work properly."],
     ["How do I get started?", "Call or email Jordan with the basics. He will confirm what records are needed and whether a meeting, phone call or remote handover makes most sense."]
   ];
@@ -2540,8 +2544,8 @@ function localServiceLinks(place, areaSlug) {
 const areaServicePairs = pageAreas.flatMap((areaSlug) => pageServices.map((entry) => {
   const area = locations.find((item) => item.slug === areaSlug);
   const service = services.find((item) => item.slug === entry.slug);
-  const copy = { ...pairCopy[`${areaSlug}|${entry.slug}`], ...pairExtras[`${areaSlug}|${entry.slug}`] };
-  if (!area || !service || !copy.summary || !copy.suits) throw new Error(`Missing area/service data for ${areaSlug}|${entry.slug}`);
+  const copy = { ...pairCopy[`${areaSlug}|${entry.slug}`], ...pairExtras[`${areaSlug}|${entry.slug}`], ...pairDepth[`${areaSlug}|${entry.slug}`] };
+  if (!area || !service || !copy.summary || !copy.suits || !copy.focus || copy.points?.length !== 3 || copy.faqs?.length !== 2) throw new Error(`Missing area/service data for ${areaSlug}|${entry.slug}`);
   return { area, service, copy, path: `/locations/${area.slug}/${entry.path}/` };
 }));
 
@@ -3023,7 +3027,7 @@ function servicePage(service) {
             <p class="eyebrow">How it works</p>
             <h2>Clear support from first record to final filing.</h2>
             <div class="service-intro-copy">
-              <p>JT Accountancy provides ${esc(serviceH1BySlug[service.slug] ? serviceH1BySlug[service.slug].toLowerCase() : service.title.toLowerCase())} in Hull and across East Yorkshire. ${esc(service.audience)} Jordan will confirm what is needed, check the figures and keep you updated before anything is filed.</p>
+              <p>JT Accountancy provides ${esc(serviceH1BySlug[service.slug] ? lowerTitle(serviceH1BySlug[service.slug]) : lowerTitle(service.title))} in Hull and across East Yorkshire. ${esc(service.audience)} Jordan will confirm what is needed, check the figures and keep you updated before anything is filed.</p>
               <p>${esc(service.title)} work is available for clients in <a href="/locations/accountants-hull/">Hull</a> and across <a href="/locations/accountants-east-yorkshire/">East Yorkshire</a>, with remote working available when it suits better.</p>
               <p>Most clients want the same thing: tidy records, no missed dates and a straight answer when they ask a question.</p>
               ${relatedParagraph}
@@ -3219,7 +3223,7 @@ function areaServicePage(pair) {
   const areaIndex = pageAreas.indexOf(area.slug);
   const allFaqs = serviceFaqs(service);
   const serviceIndex = pageServices.findIndex((entry) => entry.slug === service.slug);
-  const faqs = [allFaqs[(areaIndex + serviceIndex) % allFaqs.length], allFaqs[(areaIndex + serviceIndex + 1) % allFaqs.length]];
+  const faqs = [...copy.faqs, allFaqs[(areaIndex + serviceIndex) % allFaqs.length]];
   if (serviceIndex % 3 === 0) faqs.push(area.localFaq);
   const details = [area.localDetails[serviceIndex % 3], area.localDetails[(serviceIndex + 1) % 3]];
   const reviews = pickReviews(areaServicePairs.indexOf(pair) + 2);
@@ -3265,9 +3269,14 @@ function areaServicePage(pair) {
           <article class="prose">
             <h2>${esc(service.title)} for clients in ${place}</h2>
             <p>${esc(copy.summary)} ${esc(copy.detail)}</p>
-            <p>${esc(service.audience)} Our <a href="/services/${service.slug}/">${esc(service.title.toLowerCase())} service</a> works the same way wherever you are based, so you get the same checks and the same direct contact with Jordan.</p>
+            <p>${esc(service.audience)} Our <a href="/services/${service.slug}/">${esc(lowerTitle(service.title))} service</a> works the same way wherever you are based, so you get the same checks and the same direct contact with Jordan.</p>
+            <h2>What matters most for ${place} clients</h2>
+            <p>${esc(copy.focus)}</p>
             <h2>Who this suits in ${place}</h2>
             <p>${esc(copy.suits)}</p>
+            <h2>Worth knowing</h2>
+            <ul class="check-list">${copy.points.map((item) => `<li>${esc(item)}</li>`).join("")}</ul>
+            <p class="small-print">Dates and figures checked against GOV.UK in ${esc(factsCheckedLabel)} for the 2026 to 2027 tax year. Rules change, so ask about your own position before relying on them.</p>
             <h2>What is included</h2>
             <ul class="feature-list">${service.includes.map((item) => `<li>${esc(item)}</li>`).join("")}</ul>
             <h2>Getting started from ${place}</h2>
@@ -3276,12 +3285,12 @@ function areaServicePage(pair) {
             <ul class="check-list">${copy.ready.map((item) => `<li>${esc(item)}</li>`).join("")}</ul>
             <h2>Working with clients in ${place}</h2>
             <ul class="feature-list">${details.map((detail) => `<li>${esc(detail)}</li>`).join("")}</ul>
-            <h2>Questions about ${esc(service.title.toLowerCase())} in ${place}</h2>
+            <h2>Questions about ${esc(lowerTitle(service.title))} in ${place}</h2>
             <div class="faq-list">
               ${faqs.map(([q, a], index) => `<details${index === 0 ? " open" : ""}><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("")}
             </div>
             <h2>More for ${place}</h2>
-            <p>See the main <a href="/locations/${area.slug}/">accountants in ${place}</a> page, or the full <a href="/services/${service.slug}/">${esc(service.title.toLowerCase())}</a> service.</p>
+            <p>See the main <a href="/locations/${area.slug}/">accountants in ${place}</a> page, or the full <a href="/services/${service.slug}/">${esc(lowerTitle(service.title))}</a> service.</p>
           </article>
           <aside class="sidebar">
             <div class="fact-box">
@@ -3341,7 +3350,7 @@ const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 ${pages.map(([file]) => {
   const pathName = file.replace(/index\.html$/, "");
   const post = blogPosts.find((item) => pathName === `/blog/${item.slug}/`);
-  const lastModified = post ? post.modified || post.date : siteUpdated;
+  const lastModified = post ? post.modified || post.date : areaServicePairs.some((pair) => pair.path === pathName) ? areaServiceUpdated : siteUpdated;
   return `  <url><loc>${url(pathName)}</loc><lastmod>${lastModified}</lastmod></url>`;
 }).join("\n")}
 </urlset>

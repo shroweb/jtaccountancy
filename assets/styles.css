@@ -1449,6 +1449,11 @@ h3 {
   color: #475b66;
 }
 
+.prose .small-print {
+  font-size: .9rem;
+  color: var(--muted);
+}
+
 .visually-hidden {
   position: absolute;
   width: 1px;
