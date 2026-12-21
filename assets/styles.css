@@ -3804,7 +3804,18 @@ h3 {
   .cookie-banner {
     bottom: calc(max(12px, env(safe-area-inset-bottom)) + 76px);
     grid-template-columns: 1fr;
-    padding: 18px;
+    padding: 12px 14px;
+    gap: 10px;
+  }
+
+  .cookie-banner h2 {
+    margin-bottom: 4px;
+    font-size: 1rem;
+  }
+
+  .cookie-banner p {
+    font-size: .8rem;
+    line-height: 1.4;
   }
 
   .cookie-banner-actions {
@@ -3814,6 +3825,10 @@ h3 {
   .cookie-banner-actions .button {
     flex: 1;
     min-width: 0;
+    min-height: 44px;
+    padding: 8px 10px;
+    font-size: .85rem;
+    white-space: nowrap;
   }
 
   .footer-bottom {

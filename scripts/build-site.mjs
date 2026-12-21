@@ -2113,13 +2113,6 @@ function renderLayout({ title, description, pathName, body, schema = [], socialI
       areaServed: ["Hull", "Kirk Ella", "Beverley", "Cottingham", "Hessle", "Anlaby", "Willerby", "Kingswood", "East Yorkshire"],
       founder: { "@id": jordan["@id"] },
       priceRange: "GBP",
-      aggregateRating: {
-        "@type": "AggregateRating",
-        ratingValue: googleRating.value,
-        bestRating: "5",
-        worstRating: "1",
-        reviewCount: googleRating.count
-      },
       openingHoursSpecification,
       knowsAbout: ["Limited company accounts", "Sole trader accounts", "Self Assessment", "Corporation Tax", "VAT returns", "Payroll", "Bookkeeping", "Making Tax Digital"],
       hasOfferCatalog: {
@@ -2377,17 +2370,6 @@ function pickReviews(offset, count = 3) {
   return Array.from({ length: count }, (_, index) => testimonials[(offset + index) % testimonials.length]);
 }
 
-function reviewSchema(items) {
-  return items.map((item) => ({
-    "@type": "Review",
-    itemReviewed: { "@id": `${siteUrl}/#business` },
-    author: { "@type": "Person", name: item.name },
-    reviewBody: item.quote,
-    reviewRating: { "@type": "Rating", ratingValue: 5, bestRating: 5, worstRating: 1 },
-    publisher: { "@type": "Organization", name: "Google" }
-  }));
-}
-
 function reviewsBlock(items, { eyebrow = "Client feedback", heading = "What clients say." } = {}) {
   return `<section class="section reviews-light">
     <div class="section-inner">
@@ -2619,7 +2601,7 @@ const home = layout({
   title: "Accountants in Hull for Small Businesses | JT Accountancy",
   description: "Small business accountants in Hull. JT Accountancy provides accounts, bookkeeping, payroll, VAT and tax returns for limited companies, sole traders and individuals.",
   pathName: "/",
-  schema: [faqSchema(homeFaqs), ...reviewSchema(testimonials.slice(0, 6))],
+  schema: [faqSchema(homeFaqs)],
   body: `<section class="hero">
     <div class="hero-inner">
       <div>
@@ -2986,6 +2968,7 @@ const contact = layout({
         <input type="hidden" name="access_key" value="bb006b3c-616a-4761-9f1c-db830e94fe39">
         <input type="hidden" name="subject" value="New Enquiry from JT Accountancy">
         <input type="hidden" name="from_name" value="JT Accountancy Website">
+        <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
         <label>Name <input name="name" autocomplete="name" required></label>
         <label>Email <input type="email" name="email" autocomplete="email" required></label>
         <label>Service <select name="service">${services.map((service) => `<option>${esc(service.title)}</option>`).join("")}</select></label>
@@ -3042,7 +3025,6 @@ function servicePage(service) {
         offers: { "@type": "Offer", url: url("/contact/"), description: "Free initial consultation" }
       },
       faqSchema(faq),
-      ...reviewSchema(serviceReviews),
       breadcrumbSchema([{ label: "Services", href: "/services/" }, { label: service.title, href: `/services/${service.slug}/` }])
     ],
     body: `${pageHero({
@@ -3196,7 +3178,6 @@ function locationPage(location) {
     schema: [
       localBusinessSchema(location),
       faqSchema([location.localFaq]),
-      ...reviewSchema(locationReviews),
       breadcrumbSchema([{ label: "Locations", href: "/locations/" }, { label: location.title, href: `/locations/${location.slug}/` }])
     ],
     body: `${pageHero({
@@ -3282,7 +3263,6 @@ function areaServicePage(pair) {
           isRelatedTo: { "@id": `${siteUrl}/services/${service.slug}/#service` }
         },
         faqSchema(faqs),
-        ...reviewSchema(reviews),
         breadcrumbSchema([
           { label: "Locations", href: "/locations/" },
           { label: area.title, href: `/locations/${area.slug}/` },
