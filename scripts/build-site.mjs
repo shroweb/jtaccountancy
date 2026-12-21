@@ -1928,6 +1928,41 @@ const testimonials = [
   }
 ];
 
+const gaMeasurementId = "G-SFBVHJBN28";
+const consentStorageKey = "jt-cookie-consent";
+
+// GA4 only loads once the visitor has accepted analytics cookies. The choice
+// lives in localStorage and is handled by assets/main.js.
+const analyticsLoader = `
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    window.jtLoadAnalytics = function () {
+      if (window.jtAnalyticsLoaded) return;
+      window.jtAnalyticsLoaded = true;
+      var s = document.createElement("script");
+      s.async = true;
+      s.src = "https://www.googletagmanager.com/gtag/js?id=${gaMeasurementId}";
+      document.head.appendChild(s);
+      gtag("js", new Date());
+      gtag("config", "${gaMeasurementId}");
+    };
+    try {
+      var c = JSON.parse(localStorage.getItem("${consentStorageKey}") || "null");
+      if (c && c.choice === "accepted" && Date.now() - c.at < 31536000000) window.jtLoadAnalytics();
+    } catch (e) {}
+  `;
+
+const cookieBanner = `<section class="cookie-banner" role="region" aria-label="Cookie choices" data-cookie-banner hidden>
+    <div class="cookie-banner-copy">
+      <h2>Can we use analytics cookies?</h2>
+      <p>We'd like to use Google Analytics cookies to see how people use this site so we can improve it. They're only set if you accept. Read more in our <a href="/privacy/#cookies">privacy policy</a>.</p>
+    </div>
+    <div class="cookie-banner-actions">
+      <button class="button" type="button" data-cookie-accept>Accept analytics</button>
+      <button class="button" type="button" data-cookie-reject>Reject analytics</button>
+    </div>
+  </section>`;
+
 const nav = [
   ["/about/", "About"],
   ["/team/", "Team"],
@@ -2048,7 +2083,7 @@ function localBusinessSchema(location) {
   };
 }
 
-function renderLayout({ title, description, pathName, body, schema = [], socialImage = siteImage, socialType = "website", pageType = "WebPage" }) {
+function renderLayout({ title, description, pathName, body, schema = [], socialImage = siteImage, socialType = "website", pageType = "WebPage", robots = "index,follow", canonical = true }) {
   const current = pathName.split("/")[1];
   const pageDescription = metaDescription(description);
   const schemas = {
@@ -2128,8 +2163,8 @@ function renderLayout({ title, description, pathName, body, schema = [], socialI
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${esc(title)}</title>
   <meta name="description" content="${esc(pageDescription)}">
-  <meta name="robots" content="index,follow">
-  <link rel="canonical" href="${url(pathName)}">
+  <meta name="robots" content="${robots}">
+  ${canonical ? `<link rel="canonical" href="${url(pathName)}">` : ""}
   <link rel="icon" type="image/png" href="/favicon.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <meta name="theme-color" content="#214760">
@@ -2148,13 +2183,7 @@ function renderLayout({ title, description, pathName, body, schema = [], socialI
   <link rel="stylesheet" href="/assets/icons.css">
   <link rel="stylesheet" href="/assets/styles.css">
   <script type="application/ld+json">${JSON.stringify(schemas)}</script>
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-SFBVHJBN28"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-SFBVHJBN28');
-  </script>
+  <script>${analyticsLoader}</script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -2199,6 +2228,7 @@ function renderLayout({ title, description, pathName, body, schema = [], socialI
       </div>
       <div class="footer-bottom">
         <span>&copy; <span data-year></span> JT Accountancy. All rights reserved.</span>
+        <span class="footer-legal"><a href="/privacy/">Privacy policy</a> <button class="footer-link-button" type="button" data-cookie-settings>Cookie settings</button></span>
         <span>Web design in Hull by <a href="https://swift7.co.uk" target="_blank" rel="noopener">Swift7</a>.</span>
       </div>
     </div>
@@ -2207,6 +2237,7 @@ function renderLayout({ title, description, pathName, body, schema = [], socialI
     <a class="mobile-call" href="tel:${phone.replaceAll(" ", "")}"><i class="fa-solid fa-phone" aria-hidden="true"></i> Call us</a>
     <a class="mobile-book" href="/contact/"><i class="fa-regular fa-calendar-check" aria-hidden="true"></i> Book a chat</a>
   </div>
+  ${cookieBanner}
   <script src="/assets/main.js" defer></script>
 </body>
 </html>`;
@@ -2955,6 +2986,7 @@ const contact = layout({
         <label>Email <input type="email" name="email" autocomplete="email" required></label>
         <label>Service <select name="service">${services.map((service) => `<option>${esc(service.title)}</option>`).join("")}</select></label>
         <label>Message <textarea name="message" required></textarea></label>
+        <p class="form-note">We'll only use these details to reply to your enquiry. Our form provider, Web3Forms, passes your message to us by email. See our <a href="/privacy/">privacy policy</a> for how we handle your information.</p>
         <button class="button" type="submit"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i> Send enquiry</button>
       </form>
     </div>
@@ -3307,6 +3339,149 @@ function areaServicePage(pair) {
   };
 }
 
+const privacyUpdated = "21 December 2026";
+
+const privacyPage = layout({
+  title: "Privacy Policy | JT Accountancy Hull",
+  description: "How JT Accountancy Services Limited collects, uses and protects personal information from website visitors and enquiries, including cookies and your rights.",
+  pathName: "/privacy/",
+  schema: [breadcrumbSchema([{ label: "Privacy policy", href: "/privacy/" }])],
+  body: `${pageHero({
+    eyebrow: "Privacy policy",
+    breadcrumbs: [{ label: "Privacy policy" }],
+    title: "How we look after your information.",
+    summary: "This policy explains what personal information we collect through this website and when you get in touch, why we need it, who we share it with and the choices you have.",
+    fact: { title: "Questions about your data?", text: `Email ${email} or write to us at ${address}.`, cta: "Contact us" }
+  })}
+  <section class="section">
+    <div class="section-inner">
+      <article class="prose privacy-prose">
+        <p class="muted">Last updated ${privacyUpdated}.</p>
+
+        <h2 id="who-we-are">Who we are</h2>
+        <p>This website is run by JT Accountancy Services Limited, a company registered in England and Wales (company number <a href="${companiesHouseUrl}" target="_blank" rel="noopener">${companyNumber}</a>), trading as JT Accountancy. Our office is at ${address}.</p>
+        <p>We are the controller of the personal information described in this policy. That means we decide how and why it is used and we are responsible for looking after it under UK data protection law, including the UK GDPR and the Data Protection Act 2018.</p>
+
+        <h2 id="what-we-collect">What we collect</h2>
+        <h3>When you contact us</h3>
+        <p>If you use our enquiry form, we collect your name, email address, the service you are interested in and your message. If you phone or email us, we keep the details you give us, such as your name, phone number, email address and what you need help with.</p>
+        <p>When you send the enquiry form, our form provider also records some technical details about the submission, such as your IP address, browser type, the time you sent it and the page you sent it from. This helps protect the form from spam and misuse.</p>
+        <h3>When you browse the site</h3>
+        <p>If you accept analytics cookies, Google Analytics collects information about how you use the site, such as the pages you visit, how long you stay, how you arrived, your approximate location (town or region, not your exact address) and the type of device and browser you use. We do not use this to identify you.</p>
+        <p>Our hosting provider, Cloudflare, processes basic technical information such as IP addresses to deliver the site and protect it from attacks.</p>
+        <p>Please do not send sensitive personal information, such as health details, or copies of identity documents through the enquiry form. If we need anything like that, we will tell you how to send it safely.</p>
+
+        <h2 id="how-we-use-it">How we use your information</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>What we do</th><th>Lawful basis</th></tr></thead>
+            <tbody>
+              <tr><td>Reply to your enquiry, arrange a consultation and give you a quote</td><td>Our legitimate interests in responding to people who contact us, and taking steps at your request before entering into a contract</td></tr>
+              <tr><td>Keep a record of our correspondence with you</td><td>Our legitimate interests in running our business and dealing with any questions or complaints</td></tr>
+              <tr><td>Protect the website and enquiry form from spam and attacks</td><td>Our legitimate interests in keeping our systems secure</td></tr>
+              <tr><td>Measure how the website is used so we can improve it</td><td>Your consent, which you give by accepting analytics cookies and can withdraw at any time</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>We do not sell your information, and we do not use it for automated decision-making. We will not add you to a marketing list because you sent an enquiry.</p>
+        <p>If you become a client, we will need further information to provide our services and meet our legal duties, such as anti-money laundering checks. We will explain how we handle that information when we take you on.</p>
+
+        <h2 id="sharing">Who we share it with</h2>
+        <p>We only share your information with organisations that help us run the website and our business, and only as much as they need:</p>
+        <ul class="feature-list">
+          <li><strong>Web3Forms</strong> receives enquiry form submissions and passes them to our inbox. It stores submissions on servers in the United States.</li>
+          <li><strong>Google</strong> provides Google Analytics, but only if you accept analytics cookies. The map on our contact page is also provided by Google Maps, which may collect information when you view or use it.</li>
+          <li><strong>Cloudflare</strong> hosts the website and protects it from attacks.</li>
+          <li>Our <strong>email and IT providers</strong>, who store the messages and records we keep.</li>
+        </ul>
+        <p>We may also share information where the law requires it, for example with HMRC, regulators or law enforcement.</p>
+
+        <h2 id="international-transfers">Transfers outside the UK</h2>
+        <p>Some of the providers above, including Web3Forms and Google, process information outside the UK, mainly in the United States. Where that happens, the transfer is protected by safeguards recognised under UK data protection law, such as the UK Extension to the EU-US Data Privacy Framework or the UK's International Data Transfer Agreement.</p>
+
+        <h2 id="how-long">How long we keep it</h2>
+        <ul class="feature-list">
+          <li><strong>Enquiries that do not lead to work:</strong> we delete them within 12 months of our last contact with you.</li>
+          <li><strong>Enquiries that lead to work:</strong> they become part of your client file and are kept for as long as our professional and legal obligations require. We will explain this when you become a client.</li>
+          <li><strong>Google Analytics data:</strong> kept by Google for no more than 14 months.</li>
+        </ul>
+
+        <h2 id="cookies">Cookies</h2>
+        <p>Cookies are small files that a website saves on your device. We only use analytics cookies if you choose to accept them. If you reject them, or ignore the banner, Google Analytics does not load at all.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Name</th><th>Provider</th><th>Purpose</th><th>Expires</th></tr></thead>
+            <tbody>
+              <tr><td><code>_ga</code></td><td>Google Analytics</td><td>Tells one visitor apart from another so we can count visits. Only set if you accept.</td><td>2 years</td></tr>
+              <tr><td><code>_ga_${gaMeasurementId.replace("G-", "")}</code></td><td>Google Analytics</td><td>Keeps track of your visit to this site. Only set if you accept.</td><td>2 years</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>We remember your cookie choice using your browser's local storage (not a cookie) under the name <code>${consentStorageKey}</code>. It stays on your device and we ask again after 12 months.</p>
+        <p>The Google Map on our contact page is provided by Google and may set its own cookies when you view or use it. You can avoid this by using the address and directions links instead, or by blocking third-party cookies in your browser.</p>
+        <p>You can change your mind at any time: <button class="text-button" type="button" data-cookie-settings>change your cookie settings</button>. You can also delete or block cookies in your browser settings.</p>
+
+        <h2 id="your-rights">Your rights</h2>
+        <p>Under UK data protection law you have the right to:</p>
+        <ul class="feature-list">
+          <li>ask for a copy of the personal information we hold about you</li>
+          <li>ask us to correct information that is wrong or incomplete</li>
+          <li>ask us to delete your information</li>
+          <li>ask us to limit how we use your information</li>
+          <li>object to us using your information on the basis of our legitimate interests</li>
+          <li>ask us to transfer information you gave us to another organisation</li>
+          <li>withdraw your consent at any time, where we rely on it</li>
+        </ul>
+        <p>Some of these rights depend on the circumstances. For example, we may need to keep records of client work for legal reasons. To use any of these rights, email <a href="mailto:${email}">${email}</a> or write to us at ${address}. There is normally no charge, and we will reply within one month.</p>
+
+        <h2 id="complaints">Complaints</h2>
+        <p>If you are unhappy with how we have handled your information, please tell us first so we can try to put it right. You also have the right to complain to the Information Commissioner's Office (ICO), the UK data protection regulator, at <a href="https://ico.org.uk/make-a-complaint/" target="_blank" rel="noopener">ico.org.uk/make-a-complaint</a> or on 0303 123 1113.</p>
+
+        <h2 id="changes">Changes to this policy</h2>
+        <p>We may update this policy from time to time. The date at the top shows when it last changed.</p>
+      </article>
+    </div>
+  </section>`
+});
+
+const notFoundPage = layout({
+  title: "Page not found | JT Accountancy Hull",
+  description: "The page you were looking for could not be found. Find JT Accountancy's services, blog and contact details here.",
+  pathName: "/404.html",
+  robots: "noindex,follow",
+  canonical: false,
+  body: `<section class="page-hero not-found-hero">
+    <div class="section-inner">
+      <div class="page-hero-copy">
+        <p class="eyebrow">Error 404</p>
+        <h1>Sorry, we can't find that page.</h1>
+        <p class="page-summary">It may have moved, or the link may be out of date. Try one of the pages below, or get in touch and we will point you in the right direction.</p>
+        <div class="section-actions">
+          <a class="button" href="/"><i class="fa-solid fa-house" aria-hidden="true"></i> Go to the homepage</a>
+          <a class="button secondary" href="/contact/"><i class="fa-solid fa-envelope" aria-hidden="true"></i> Contact us</a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="section-inner">
+      <div class="section-head compact-head">
+        <div>
+          <p class="eyebrow">Popular pages</p>
+          <h2>Our services.</h2>
+        </div>
+        <p>Accounts, tax returns, payroll and bookkeeping for small businesses, sole traders and individuals in Hull and East Yorkshire.</p>
+      </div>
+      ${serviceCards(services.slice(0, 6))}
+      <div class="section-actions">
+        <a class="button secondary" href="/services/">All services</a>
+        <a class="button secondary" href="/blog/">Read the blog</a>
+      </div>
+    </div>
+  </section>
+  ${cta()}`
+});
+
 const pages = [
   ["/index.html", home],
   ["/about/index.html", about],
@@ -3315,6 +3490,7 @@ const pages = [
   ["/locations/index.html", locationsIndex],
   ["/blog/index.html", blogIndex],
   ["/contact/index.html", contact],
+  ["/privacy/index.html", privacyPage],
   ...services.map((service) => [`/services/${service.slug}/index.html`, servicePage(service)]),
   ...locations.map((location) => [`/locations/${location.slug}/index.html`, locationPage(location)]),
   ...areaServicePairs.map((pair) => { const page = areaServicePage(pair); return [page.file, page.html]; }),
@@ -3327,7 +3503,8 @@ await Promise.all([
   rm(path.join(root, "services"), { recursive: true, force: true }),
   rm(path.join(root, "locations"), { recursive: true, force: true }),
   rm(path.join(root, "blog"), { recursive: true, force: true }),
-  rm(path.join(root, "contact"), { recursive: true, force: true })
+  rm(path.join(root, "contact"), { recursive: true, force: true }),
+  rm(path.join(root, "privacy"), { recursive: true, force: true })
 ]);
 
 for (const [file, content] of pages) {
@@ -3335,6 +3512,9 @@ for (const [file, content] of pages) {
   await mkdir(path.dirname(fullPath), { recursive: true });
   await writeFile(fullPath, content);
 }
+
+// Served by Cloudflare for unknown URLs (assets.not_found_handling in wrangler.jsonc). Not in the sitemap.
+await writeFile(path.join(root, "404.html"), notFoundPage);
 
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
